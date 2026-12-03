@@ -879,6 +879,7 @@ html.js .mobile-menu.is-open {
 }
 
 .flow-number {
+  display: inline-block;
   color: var(--accent);
   font: 0.8125rem/1.5 var(--font-mono);
 }
@@ -1024,6 +1025,7 @@ html.js .mobile-menu.is-open {
 }
 
 .speaker-columns strong {
+  display: inline-block;
   color: var(--accent);
 }
 
@@ -1462,6 +1464,52 @@ html.js .mobile-menu.is-open {
 }
 
 
+
+/* The specimens stay visible without JavaScript. Motion adds emphasis only
+   after each detail enters the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  .flow-number.motion-visible,
+  .turn-meta.motion-visible,
+  .speaker-columns strong.motion-visible,
+  .app-specimen picture.motion-visible {
+    animation: detail-arrive 360ms var(--ease-out) backwards;
+  }
+
+  .capture-track.motion-visible::before {
+    transform-origin: left;
+    animation: line-arrive 420ms var(--ease-out) backwards;
+  }
+
+  #find-animation mark.motion-visible {
+    position: relative;
+  }
+
+  #find-animation mark.motion-visible::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -3px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: line-arrive 420ms var(--ease-out) backwards;
+  }
+
+  @media (min-width: 768px) {
+    .flow-sequence li:nth-child(2) .motion-visible { animation-delay: 50ms; }
+    .flow-sequence li:nth-child(3) .motion-visible { animation-delay: 100ms; }
+    .flow-sequence li:nth-child(4) .motion-visible { animation-delay: 150ms; }
+  }
+
+  @keyframes detail-arrive {
+    from { opacity: 0.65; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes line-arrive {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {

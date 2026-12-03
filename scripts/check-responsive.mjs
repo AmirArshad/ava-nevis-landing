@@ -283,6 +283,78 @@ async function checkDownloadCases(browser, baseUrl) {
   await page.close();
 }
 
+async function checkSectionMotion(browser, baseUrl) {
+  const slots = ['flow', 'record', 'transcribe', 'speakers', 'summaries', 'find'];
+  const content = {
+    flow: '.flow-number', record: '.capture-track', transcribe: '.turn-meta',
+    speakers: 'tbody strong', summaries: 'picture', find: 'mark'
+  };
+  for (const mode of ['normal', 'reduced', 'no-js']) {
+    const context = await browser.newContext({
+      viewport: { width: 1024, height: 700 },
+      javaScriptEnabled: mode !== 'no-js',
+      reducedMotion: mode === 'reduced' ? 'reduce' : 'no-preference'
+    });
+    if (mode !== 'no-js') await context.addInitScript(() => {
+      window.sectionAnimationCalls = [];
+      document.addEventListener('animationstart', (event) => {
+        const slot = event.target.closest('[data-anim]');
+        if (slot) window.sectionAnimationCalls.push({
+          slot: slot.dataset.anim,
+          name: event.animationName,
+          pseudo: event.pseudoElement,
+          element: [...slot.querySelectorAll('*')].indexOf(event.target)
+        });
+      });
+    });
+    const page = await context.newPage();
+    await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+    for (const slot of slots) {
+      const element = page.locator(`[data-anim="${slot}"]`);
+      if (await element.count() !== 1) {
+        failures.push(`${mode} motion: expected one ${slot} slot`);
+        continue;
+      }
+      await element.scrollIntoViewIfNeeded();
+      if (mode !== 'no-js') await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      if (mode === 'normal') {
+        try {
+          await page.waitForFunction((name) => window.sectionAnimationCalls.some((call) => call.slot === name), slot, { timeout: 2000 });
+        } catch {
+          failures.push(`normal motion: ${slot} did not animate on entry`);
+        }
+      }
+      if (!await element.isVisible()) failures.push(`${mode} motion: ${slot} content is hidden`);
+      const child = element.locator(content[slot]).first();
+      if (!await child.isVisible()) failures.push(`${mode} motion: ${slot} animated content is hidden`);
+      if (mode === 'no-js' && await child.evaluate((el) => getComputedStyle(el).opacity) !== '1') {
+        failures.push(`JavaScript off: ${slot} animated content is not fully opaque`);
+      }
+    }
+    if (mode !== 'no-js') {
+      const firstPass = await page.evaluate(() => [...window.sectionAnimationCalls]);
+      if (mode === 'normal') {
+        for (const slot of [...slots].reverse()) {
+          await page.locator(`[data-anim="${slot}"]`).scrollIntoViewIfNeeded();
+          await page.waitForTimeout(150);
+        }
+        const secondPass = await page.evaluate(() => [...window.sectionAnimationCalls]);
+        const keys = secondPass.map(({ slot, name, pseudo, element }) => `${slot}:${name}:${pseudo}:${element}`);
+        if (new Set(keys).size !== keys.length) failures.push('normal motion: animation replayed on an element');
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.waitForTimeout(300);
+        const afterPreferenceChange = await page.evaluate(() => window.sectionAnimationCalls.length);
+        if (afterPreferenceChange !== secondPass.length) failures.push('normal motion: animation replayed after changing motion preference');
+      } else if (firstPass.length) {
+        failures.push(`reduced motion: section animations ran for ${firstPass.map((call) => call.slot).join(', ')}`);
+      }
+    }
+    await context.close();
+  }
+}
+
 const server = await serve();
 const port = server.address().port;
 const baseUrl = `http://127.0.0.1:${port}`;
@@ -300,6 +372,7 @@ for (const width of WIDTHS) {
 }
 
 await checkDownloadCases(browser, baseUrl);
+await checkSectionMotion(browser, baseUrl);
 
 await browser.close();
 server.close();
