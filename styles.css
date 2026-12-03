@@ -1468,31 +1468,44 @@ html.js .mobile-menu.is-open {
 /* The text and specimens stay visible without JavaScript. Motion adds emphasis only
    after each detail enters the viewport. */
 @media screen and (prefers-reduced-motion: no-preference) {
+  main {
+    overflow-x: clip;
+  }
+
   [data-motion-copy] {
-    --copy-x: clamp(-48px, -4vw, -16px);
+    --copy-x: clamp(-96px, -8vw, -32px);
   }
 
   .privacy-network[data-motion-copy] {
-    --copy-x: var(--space-5);
+    --copy-x: clamp(32px, 8vw, 96px);
   }
 
+  [data-motion-image].motion-pending,
   [data-motion-copy].motion-pending:not(:focus-within) {
     opacity: 0;
   }
 
   [data-motion-copy].motion-visible {
-    animation: copy-arrive 640ms cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+    animation: copy-arrive 780ms cubic-bezier(0.22, 0.62, 0.22, 1) backwards;
   }
 
   @keyframes copy-arrive {
-    from { opacity: 0; transform: translate(var(--copy-x), 12px); }
+    from { opacity: 0; transform: translate(var(--copy-x), 26px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  [data-motion-image].motion-visible {
+    animation: image-arrive 900ms cubic-bezier(0.22, 0.62, 0.22, 1) backwards;
+  }
+
+  @keyframes image-arrive {
+    from { opacity: 0; transform: translate(clamp(30px, 6vw, 80px), 32px) scale(0.92); }
     to { opacity: 1; transform: none; }
   }
 
   .flow-number.motion-visible,
   .turn-meta.motion-visible,
-  .speaker-columns strong.motion-visible,
-  .app-specimen picture.motion-visible {
+  .speaker-columns strong.motion-visible {
     animation: detail-arrive 360ms var(--ease-out) backwards;
   }
 

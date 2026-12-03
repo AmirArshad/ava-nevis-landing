@@ -78,7 +78,7 @@
     var targets = document.querySelectorAll(
       '#flow-animation .flow-number, #record-animation .capture-track, ' +
       '#transcribe-animation .turn-meta, #speakers-animation tbody strong, ' +
-      '#summaries-animation picture, #find-animation mark, [data-motion-copy]'
+      '#find-animation mark, [data-motion-copy], [data-motion-image]'
     );
     if (!targets.length) return;
 
@@ -109,7 +109,7 @@
     }, { threshold: 0.1 });
     targets.forEach(function (target) {
       observer.observe(target);
-      if (!preference.matches && target.hasAttribute('data-motion-copy')) {
+      if (!preference.matches && target.matches('[data-motion-copy], [data-motion-image]')) {
         target.classList.add('motion-pending');
       }
     });
