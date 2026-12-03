@@ -1,0 +1,44 @@
+# AvaNevis
+
+> AvaNevis is a free, open-source audio recorder and transcription app for Windows, macOS and Linux (Core Beta). Recording, transcription and search run on your device. Installed add-ons also run locally. No account, no audio uploads, no telemetry.
+
+Record your microphone and computer audio, or import a file. AvaNevis transcribes it on your device. Free for Windows, macOS and Linux. No audio uploads.
+
+Transcription uses Whisper on your device. Optional Summaries & Chat offers 11 local models and 11 summary languages. Transcripts export as Markdown, text, JSON, SRT and VTT. The app is free under the MIT licence.
+
+- [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, privacy details, SHA-256 hashes and FAQ.
+
+## Download
+
+- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.exe): Windows 10 and 11, x64. Installer, 265 MiB.
+- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.dmg): macOS 15 and later, Apple Silicon. Disk image, 944 MiB.
+- [macOS (.zip)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.zip): macOS 15 and later, Apple Silicon. Alternate archive, 913 MiB.
+- [Linux Core Beta (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.AppImage): x86_64, 380 MiB. Supported on Omarchy 4 and CachyOS with Hyprland/Wayland and PipeWire. Other distributions and desktops are experimental.
+- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.deb): x86_64, 281 MiB, experimental.
+- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.pkg.tar.zst): Arch, CachyOS and Omarchy, 344 MiB.
+- [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
+- [All v0.4.1 downloads](https://avanevis.com/#download): every installer. First-time setup separately downloads about 500 MB for the default Whisper model.
+
+## Features
+
+- [How it works](https://avanevis.com/#how-it-works): capture or import, transcribe, search and export.
+- [Record](https://avanevis.com/#record): microphone and computer audio in parallel, mixed after recording stops.
+- [Transcribe](https://avanevis.com/#transcribe): Whisper on your device, with optional Parakeet v2 for English.
+- [Speakers](https://avanevis.com/#speakers): speaker identification with names you can change.
+- [Summaries](https://avanevis.com/#summaries): structured local summaries in 11 languages, using recording-type formats and 11 local models.
+- [Search and export](https://avanevis.com/#find): full-text search across transcripts, export in five formats.
+- [Chat](https://avanevis.com/#chat): ask across all recordings or a single recording, with saved local threads, on-demand model loading and verified citations.
+
+## Privacy
+
+- [Privacy](https://avanevis.com/#privacy): recording, transcription, search and storage stay on your computer. Installed speaker identification and Summaries & Chat also run locally. No account, audio uploads or telemetry.
+- [Privacy policy](https://avanevis.com/privacy.html#recording-storage): storage and deletion. The network is used for initial model downloads, optional add-on setup and update checks.
+
+## FAQ
+
+- [Before you install](https://avanevis.com/#faq): file imports, audio uploads, platform requirements, download sizes, installer warnings, offline use, transcript search and deletion.
+
+## Optional
+
+- [Source code on GitHub](https://github.com/AmirArshad/ava-nevis): the app is free and open source under the MIT licence.
+- [Release notes for v0.4.1](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.4.1): what changed in the current release.
