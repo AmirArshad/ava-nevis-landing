@@ -399,12 +399,13 @@ test('robots.txt allows search and AI crawlers and declares the sitemap', async 
   const robots = await read('robots.txt');
   assert.ok(robots.includes('Sitemap: https://avanevis.com/sitemap.xml'), 'sitemap declared');
   assert.ok(!robots.includes('Disallow: /'), 'nothing disallowed');
-  for (const bot of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web',
+  for (const bot of ['*', 'Googlebot', 'Bingbot', 'DuckDuckBot', 'Applebot',
+    'Meta-ExternalAgent', 'Meta-WebIndexer', 'Meta-ExternalFetcher', 'FacebookBot', 'facebookexternalhit',
+    'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web',
     'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'CCBot',
     'cohere-ai', 'Applebot-Extended']) {
-    assert.ok(robots.includes(`User-agent: ${bot}\nAllow: /`), `AI crawler allowed: ${bot}`);
+    assert.ok(robots.includes(`User-agent: ${bot}\nAllow: /`), `crawler allowed: ${bot}`);
   }
-  assert.ok(!/\b(Muse|Meta)\b/.test(robots), 'no assistant or company references in robots.txt');
 });
 
 test('sitemap.xml lists the canonical pages', async () => {
@@ -459,7 +460,10 @@ test('repo audit: no private info and no assistant or company references', async
       if (entry.isDirectory()) {
         if (!skipDirs.has(entry.name)) await walk(rel);
       } else if (!skipExts.has(extname(entry.name))) {
-        const text = await read(rel);
+        let text = await read(rel);
+        if (rel === 'robots.txt') {
+          text = text.replace(/^User-agent: Meta-(?:ExternalAgent|WebIndexer|ExternalFetcher)$/gm, '');
+        }
         for (const pattern of forbidden) {
           assert.ok(!pattern.test(text), `${rel}: no ${pattern}`);
         }
