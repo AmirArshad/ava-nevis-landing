@@ -1,0 +1,129 @@
+# AvaNevis
+
+> AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux (Core Beta).
+
+Record your microphone and computer audio, or import a file. AvaNevis transcribes it on your device. Free for Windows, macOS and Linux. No audio uploads.
+
+## Transcribe audio on your own computer.
+
+Record your microphone and computer audio, or import a WAV, MP3 or Opus file.
+
+Sample transcript from AvaNevis, “Project planning”:
+
+- 00:00, Speaker 1: Let’s start by outlining the goals for the next milestone. We want to make the experience easier to use and keep the work focused on the essentials.
+- 00:32, Speaker 2: That sounds good. I’ll gather feedback from the team and share a short summary before our next meeting.
+- 01:04, Speaker 1: Great. We can review the results together and agree on the next steps.
+
+## Your recording stays on this computer.
+
+Recording, transcription, search and storage stay inside the app’s data folder on your disk. If you install speaker identification or Summaries & Chat, both run locally too.
+
+When AvaNevis uses the network:
+
+- First-time setup downloads the default transcription model.
+- Optional add-on setup downloads models and the software they need.
+- AvaNevis checks GitHub Releases for updates, and update checks can happen automatically. These requests never send audio or transcripts.
+
+No account. No audio uploads. No telemetry.
+
+Where recordings are stored and how to delete them: https://avanevis.com/privacy.html#recording-storage.
+
+## From recording to transcript.
+
+Use the same steps for voice notes, interviews or audio you already have.
+
+1. Capture or import. A recording in your library. This example is titled “Project planning”.
+2. Transcribe. Timestamped text. At 00:32, Speaker 2 mentions feedback.
+3. Search. A match for “feedback” in the transcript. Search is built in. Summaries & Chat is optional.
+4. Export. Save the “Project planning” transcript as Markdown, plain text, JSON, SRT or VTT.
+
+## Two tracks, recorded at once.
+
+Record your microphone and computer audio together. You can also import a WAV, MP3 or Opus file.
+
+AvaNevis writes both tracks to disk as you record. If the app closes during capture, it can recover the audio already written. After you stop recording, both tracks mix into one recording.
+
+## Turn speech into timestamped text.
+
+Whisper transcribes on your device. Parakeet v2 is an optional English transcription model for compatible hardware.
+
+## Give speakers names.
+
+Optional speaker identification groups turns by voice. Rename a speaker once and the name updates on all their turns.
+
+Speakrs runs locally without a token. Pyannote on Windows and macOS requires a Hugging Face token. On Linux, speaker identification uses Speakrs and requires CUDA.
+
+In the illustrative rename, Speaker 1 becomes Alex at 00:00 and 01:04. Speaker 2 stays the same at 00:32.
+
+## Structured summaries on your device.
+
+Summaries & Chat is an optional local add-on. Generate structured summaries from any recording using formats tailored to the recording type, such as Topics, Decisions and Action items for meetings, with timestamps linked back to the transcript.
+
+The 11 summary languages are English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean and Portuguese.
+
+The 11 catalog models: Qwen qwen3.5-9b-q4-k-m, qwen3.5-4b-q4-k-m and qwen3.8-27b; Gemma gemma-4-e4b, gemma-4-12b and gemma-4-26b-a4b; Bonsai bonsai-2-9b-q2-0, bonsai-2-27b-q2-0 and bonsai-2.5-27b-q2-0; Ministral ministral-3-14b; Inkling inkling-2-mini. One runs in memory at a time.
+
+## Find the words you remember.
+
+Search a transcript for a word or phrase. Select a timestamp in the app to hear it in the recording. In the sample transcript, “feedback” matches the turn at 00:32.
+
+Export as Markdown, plain text, JSON, SRT or VTT.
+
+## Ask questions with verified citations.
+
+Ask across all recordings, filter by tag or date, or open a single recording from History with Ask in Chat.
+
+AvaNevis saves threads on your disk and checks every citation against your transcripts. Select a citation to jump straight to that passage and timestamp. Local models load on demand when search finds matching passages, and unload when idle or when you click Unload.
+
+In the sample Chat thread for “Project planning”, asking “What follow-up did Speaker 2 commit to?” returns “Speaker 2 agreed to gather feedback from the team and share a short summary before the next meeting” with a verified citation to “Project planning” at 00:32 (Speaker 2).
+
+## Download
+
+Version 0.4.1. First-time setup downloads about 500 MB for the default Whisper model, separately from the installer.
+
+Windows 10 and 11, x64. Unsigned installer. Windows SmartScreen may show a warning. Installation guidance: https://github.com/AmirArshad/ava-nevis/releases/tag/v0.4.1.
+
+- AvaNevis-Setup-0.4.1.exe, 265 MiB. SHA-256: ccb1dd48018f96a53cc8d6628b4ae274009db47baaadc7aac2450c5f7f44397c. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.exe
+
+macOS 15 and later, Apple Silicon. Ad-hoc signed app. macOS may ask you to approve it in Privacy & Security. Installation guidance: https://github.com/AmirArshad/ava-nevis/blob/master/docs/guides/MACOS_INSTALLATION.md.
+
+- AvaNevis-Setup-0.4.1.dmg, 944 MiB. SHA-256: b88ed5c6f4f3bb33e9930eb5016f9a51063237bc757ffecaf5b8463ef27ba364. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.dmg
+- AvaNevis-Setup-0.4.1.zip, 913 MiB, alternate. SHA-256: 55f17f86fcbe031685655492f1a0e6795b1150e547182774c158c8218cee4135. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.zip
+
+Linux (Core Beta), x86_64. Omarchy 4 and CachyOS on Hyprland with Wayland and PipeWire are supported. Other Linux desktops and distributions are experimental.
+
+- AvaNevis-Setup-0.4.1.AppImage, 380 MiB. SHA-256: dbed57ffb315a38777cf331ad9d64c35418c95aea3a7e7ef4a8f98562a9e7692. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.AppImage
+- AvaNevis-Setup-0.4.1.deb, 281 MiB, experimental. SHA-256: a776d8c6c10f4fd18eec706a800d22022ccad74d4079c3b1c74bdaae5e3f6abe. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.deb
+- AvaNevis-Setup-0.4.1.pkg.tar.zst, 344 MiB, Arch, CachyOS and Omarchy. SHA-256: d20454593647aae782a510d9f041c4ab7a3dd832af67841dc6d414e3186bbc97. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.pkg.tar.zst
+
+Installers include the required runtime, so you do not need a system Python installation. Bundled ffmpeg 8.1.2 runs as a separate subprocess under GPLv3; see https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/THIRD_PARTY_NOTICES.md.
+
+## Before you install
+
+Can I transcribe a file I already have?
+Yes. Import a WAV, MP3 or Opus file. AvaNevis transcribes it on your device.
+
+Does AvaNevis upload my audio?
+No. Recordings and transcripts stay on your device. AvaNevis has no accounts and collects no telemetry.
+
+Will it run on my computer?
+AvaNevis runs on Windows 10 and 11 (x64), macOS 15 and later (Apple Silicon), and Linux (x86_64, Core Beta). Linux support covers Omarchy 4 and CachyOS on Hyprland with Wayland and PipeWire. Other Linux desktops and distributions are experimental. There is no mobile app.
+
+How much will I need to download?
+The Windows installer is 265 MiB, the macOS disk image is 944 MiB and the Linux AppImage is 380 MiB. First-time setup downloads about 500 MB more for the default Whisper model.
+
+Why does my computer warn me about the installer?
+The Windows installer is unsigned, so SmartScreen may warn you. The macOS app is ad-hoc signed, so macOS may ask you to approve it in Privacy & Security.
+
+Can I transcribe offline?
+Yes. After you download the model, recording, transcription and search work offline. Installed add-ons also run locally. AvaNevis uses the network for model downloads, optional add-on setup and update checks.
+
+Do I need Summaries & Chat to search a transcript?
+No. Transcript search is built in. Select a timestamp in the app to hear that part of the recording.
+
+What happens when I delete a recording?
+AvaNevis deletes its copy of the audio, the transcript and associated data such as summaries and speaker labels. Files you imported or exported outside the app stay where you saved them. Uninstalling AvaNevis may leave the app’s data folder on disk.
+
+## Source
+
+AvaNevis is free and open source under the MIT licence. The source code is at https://github.com/AmirArshad/ava-nevis. Release notes for v0.4.1 are at https://github.com/AmirArshad/ava-nevis/releases/tag/v0.4.1.

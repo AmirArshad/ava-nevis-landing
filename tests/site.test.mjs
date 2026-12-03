@@ -1,0 +1,473 @@
+/**
+ * Site checks for the AvaNevis landing page.
+ *
+ * Run with: npm test
+ *
+ * Covers: files exist, internal links resolve, assets are valid images,
+ * meta tags, the 15 section ids and the animation slots, download links
+ * and SHA-256 values, copy rules (no em dashes, no banned words, no
+ * placeholder text), design tokens and breakpoints, main.js syntax,
+ * SEO (titles, descriptions, canonicals, social cards, structured data,
+ * robots.txt, sitemap.xml, llms.txt) and the repo audit (no private info,
+ * no assistant or company references).
+ *
+ * The responsive layout check lives in scripts/check-responsive.mjs and
+ * runs in CI with a real browser.
+ */
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, stat, readdir } from 'node:fs/promises';
+import { join, dirname, resolve, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+async function read(rel) {
+  return readFile(join(ROOT, rel), 'utf8');
+}
+
+async function exists(rel) {
+  try {
+    await stat(join(ROOT, rel));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/* PNG width and height from the IHDR chunk, no dependencies. */
+function pngSize(buffer) {
+  assert.deepEqual(
+    [...buffer.subarray(0, 8)],
+    [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+    'PNG signature'
+  );
+  assert.equal(buffer.toString('ascii', 12, 16), 'IHDR', 'IHDR chunk');
+  return {
+    width: buffer.readUInt32BE(16),
+    height: buffer.readUInt32BE(20)
+  };
+}
+
+const SITE_FILES = ['index.html', 'privacy.html', '404.html', 'styles.css', 'main.js'];
+
+test('site files exist', async () => {
+  for (const file of [...SITE_FILES, 'README.md', 'AGENTS.md', '.gitignore']) {
+    assert.ok(await exists(file), `${file} exists`);
+  }
+});
+
+test('required assets exist and are valid images', async () => {
+  const pngs = {
+    'assets/logo-1024.png': { width: 1024, height: 1024 },
+    'assets/logo-256.png': { width: 256, height: 256 },
+    'assets/og-image.png': { width: 1200, height: 630 },
+    'assets/record-screen.png': { width: 1272, height: 650 },
+    'assets/history-screen.png': { width: 1272, height: 700 },
+    'assets/hero-history-desktop.png': { width: 664, height: 701 },
+    'assets/hero-history-mobile.png': { width: 584, height: 515 },
+    'assets/summary-panel-desktop.png': { width: 664, height: 725 },
+    'assets/summary-panel-mobile.png': { width: 582, height: 628 },
+    'assets/chat-workspace-desktop.png': { width: 690, height: 505 },
+    'assets/chat-workspace-mobile.png': { width: 572, height: 381 }
+  };
+  for (const [rel, expected] of Object.entries(pngs)) {
+    const buffer = await readFile(join(ROOT, rel));
+    const size = pngSize(buffer);
+    assert.deepEqual(size, expected, `${rel} is ${expected.width}x${expected.height}`);
+  }
+  for (const rel of ['assets/icon-16.png', 'assets/icon-32.png', 'assets/icon-48.png',
+    'assets/icon-64.png', 'assets/icon-128.png', 'assets/icon-256.png',
+    'assets/icon-512.png', 'assets/icon-1024.png']) {
+    const buffer = await readFile(join(ROOT, rel));
+    pngSize(buffer);
+  }
+  const ico = await readFile(join(ROOT, 'assets/favicon.ico'));
+  assert.deepEqual([...ico.subarray(0, 4)], [0x00, 0x00, 0x01, 0x00], 'favicon.ico header');
+});
+
+test('self-hosted fonts exist and are valid woff2 files', async () => {
+  for (const rel of ['assets/fonts/fraunces-var.woff2',
+    'assets/fonts/instrument-sans-var.woff2',
+    'assets/fonts/plex-mono-400.woff2',
+    'assets/fonts/plex-mono-500.woff2']) {
+    const buffer = await readFile(join(ROOT, rel));
+    assert.equal(buffer.toString('ascii', 0, 4), 'wOF2', `${rel} is a woff2 file`);
+    assert.ok(buffer.length > 10000, `${rel} is not empty`);
+  }
+  const css = await read('styles.css');
+  assert.ok(css.includes('assets/fonts/fraunces-var.woff2'), 'Fraunces is self-hosted');
+  assert.ok(css.includes('assets/fonts/instrument-sans-var.woff2'), 'Instrument Sans is self-hosted');
+  assert.ok(css.includes('assets/fonts/plex-mono-400.woff2'), 'IBM Plex Mono is self-hosted');
+});
+
+test('meta tags are present', async () => {
+  const html = await read('index.html');
+  assert.match(html, /<title>[^<]+<\/title>/, 'title present');
+  assert.match(html, /<meta name="description" content="[^"]{40,}">/, 'description present');
+  assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/, 'viewport present');
+  assert.match(html, /<meta name="theme-color" content="#101214">/, 'theme colour present');
+  assert.match(html, /<link rel="icon" href="assets\/favicon\.ico"/, 'favicon link present');
+  assert.match(html, /<meta property="og:title"/, 'Open Graph title present');
+  assert.match(html, /<html lang="en">/, 'language set');
+});
+
+test('all 16 sections and the animation slots exist', async () => {
+  const html = await read('index.html');
+  const sectionIds = [
+    'top', 'hero', 'proof', 'how-it-works', 'record', 'transcribe',
+    'speakers', 'summaries', 'find', 'chat', 'privacy', 'download',
+    'open-source', 'faq', 'closing', 'footer'
+  ];
+  for (const id of sectionIds) {
+    assert.ok(html.includes(`id="${id}"`), `section #${id} present`);
+  }
+  assert.ok(html.indexOf('id="hero"') < html.indexOf('id="privacy"') && html.indexOf('id="privacy"') < html.indexOf('id="proof"'), 'privacy follows the hero before proof');
+  assert.ok(html.indexOf('id="summaries"') < html.indexOf('id="find"') && html.indexOf('id="find"') < html.indexOf('id="chat"') && html.indexOf('id="chat"') < html.indexOf('id="download"'), 'chat follows find before download');
+  const animSlots = [
+    'hero-animation', 'flow-animation', 'record-animation',
+    'transcribe-animation', 'speakers-animation', 'summaries-animation',
+    'find-animation'
+  ];
+  for (const id of animSlots) {
+    assert.ok(html.includes(`id="${id}"`), `animation slot #${id} present`);
+    const tag = html.match(new RegExp(`<[^>]*id="${id}"[^>]*>`))?.[0];
+    assert.ok(tag && /data-anim=/.test(tag), `animation slot #${id} is marked`);
+  }
+  const heroSlot = html.match(/<div id="hero-animation"[^>]*>[\s\S]*?<\/figure>\s*<\/div>/)?.[0] || '';
+  assert.ok(heroSlot.includes('Sample transcript from AvaNevis'), 'hero caption is present');
+  assert.ok(heroSlot.includes('That sounds good.') && heroSlot.includes('Speaker 2'), 'hero includes accessible transcript text');
+
+  const summarySection = html.match(/<section[^>]*id="summaries"[\s\S]*?<\/section>/)?.[0] || '';
+  assert.ok(summarySection.includes('assets/summary-panel-desktop.png') && summarySection.includes('assets/summary-panel-mobile.png'), 'summaries section includes desktop and mobile captures');
+  assert.ok(summarySection.includes('Summary for Project planning') && summarySection.includes('Speaker 2'), 'summaries section includes accessible summary text');
+
+  const chatSection = html.match(/<section[^>]*id="chat"[\s\S]*?<\/section>/)?.[0] || '';
+  assert.ok(chatSection.includes('assets/chat-workspace-desktop.png') && chatSection.includes('assets/chat-workspace-mobile.png'), 'chat section includes desktop and mobile captures');
+  assert.ok(chatSection.includes('What follow-up did Speaker 2 commit to?') && chatSection.includes('00:32'), 'chat section includes accessible Q&A and citation text');
+});
+
+test('header navigation is in top-to-bottom page order without duplicate download link', async () => {
+  const expected = ['#privacy', '#how-it-works', '#record', '#transcribe', '#summaries', '#chat', '#faq'];
+  for (const [page, prefix] of [['index.html', ''], ['privacy.html', 'index.html'], ['404.html', '/index.html']]) {
+    const html = await read(page);
+    const navLinks = html.match(/<nav class="nav-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+    const navHrefs = [...navLinks.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(navHrefs, expected.map((h) => prefix + h), `${page}: .nav-links order`);
+    assert.ok(!navHrefs.some((h) => h.endsWith('#download')), `${page}: no duplicate #download in .nav-links`);
+
+    const mobileMenu = html.match(/<nav class="mobile-menu"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+    const mobileHrefs = [...mobileMenu.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(
+      mobileHrefs,
+      [...expected.map((h) => prefix + h), 'https://github.com/AmirArshad/ava-nevis'],
+      `${page}: #mobile-menu order`
+    );
+  }
+});
+
+test('internal links and asset references resolve', async () => {
+  for (const page of ['index.html', 'privacy.html']) {
+    const html = await read(page);
+    const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
+
+    for (const match of html.matchAll(/href="([^"]+)"/g)) {
+      const href = match[1];
+      if (/^(https?:)?\/\//.test(href) || href.startsWith('mailto:')) {
+        assert.ok(/^https:\/\//.test(href), `${page}: external link uses https: ${href}`);
+        continue;
+      }
+      const [filePart, fragment] = href.split('#');
+      const targetPage = filePart === '' ? page : filePart;
+      assert.ok(await exists(targetPage), `${page}: link target exists: ${href}`);
+      if (fragment) {
+        const targetHtml = targetPage === page ? html : await read(targetPage);
+        const targetIds = targetPage === page
+          ? ids
+          : new Set([...targetHtml.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
+        assert.ok(targetIds.has(fragment), `${page}: anchor #${fragment} exists in ${targetPage}`);
+      }
+    }
+
+    for (const match of html.matchAll(/src="([^"]+)"/g)) {
+      const src = match[1];
+      if (/^(https?:)?\/\//.test(src)) continue;
+      assert.ok(await exists(src), `${page}: asset exists: ${src}`);
+    }
+  }
+});
+
+test('download links and SHA-256 values are the real v0.4.1 release files', async () => {
+  const html = await read('index.html');
+  const base = 'https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/';
+  const assets = {
+    'AvaNevis-Setup-0.4.1.exe': 'ccb1dd48018f96a53cc8d6628b4ae274009db47baaadc7aac2450c5f7f44397c',
+    'AvaNevis-Setup-0.4.1.dmg': 'b88ed5c6f4f3bb33e9930eb5016f9a51063237bc757ffecaf5b8463ef27ba364',
+    'AvaNevis-Setup-0.4.1.zip': '55f17f86fcbe031685655492f1a0e6795b1150e547182774c158c8218cee4135',
+    'AvaNevis-Setup-0.4.1.AppImage': 'dbed57ffb315a38777cf331ad9d64c35418c95aea3a7e7ef4a8f98562a9e7692',
+    'AvaNevis-Setup-0.4.1.deb': 'a776d8c6c10f4fd18eec706a800d22022ccad74d4079c3b1c74bdaae5e3f6abe',
+    'AvaNevis-Setup-0.4.1.pkg.tar.zst': 'd20454593647aae782a510d9f041c4ab7a3dd832af67841dc6d414e3186bbc97'
+  };
+  for (const [file, sha] of Object.entries(assets)) {
+    assert.ok(html.includes(base + file), `download link present: ${file}`);
+    assert.ok(html.includes(`data-sha="${sha}"`), `SHA-256 present for ${file}`);
+    assert.match(sha, /^[0-9a-f]{64}$/, `SHA-256 is 64 hex chars: ${file}`);
+  }
+  for (const size of ['265 MiB', '944 MiB', '913 MiB', '380 MiB', '281 MiB', '344 MiB']) {
+    assert.ok(html.includes(size), `size shown: ${size}`);
+  }
+});
+
+test('download choices have stable destinations and readable digests', async () => {
+  const html = await read('index.html');
+  for (const platform of ['windows', 'macos', 'linux']) {
+    assert.ok(html.includes(`id="download-${platform}"`), `${platform} group anchor present`);
+  }
+  const ctas = [...html.matchAll(/<a\b[^>]*data-download-cta[^>]*>[\s\S]*?<\/a>/g)];
+  assert.equal(ctas.length, 2, 'hero and closing download CTAs present');
+  for (const [cta] of ctas) {
+    assert.match(cta, /href="#download"/, 'CTA defaults to all downloads without JavaScript');
+    assert.match(cta, /Choose a desktop download/, 'CTA describes its fallback destination');
+  }
+  for (const [, sha] of html.matchAll(/data-sha="([0-9a-f]{64})"/g)) {
+    assert.ok(html.includes(`>${sha}<`), `complete SHA-256 is in readable markup: ${sha.slice(0, 12)}`);
+  }
+  assert.ok(!html.includes('id="flow-play"'), 'retired flow player absent');
+});
+
+test('copy rules: no em dashes, no banned words, no placeholder text', async () => {
+  const banned = /\b(easy|simple|quick|very|just|really|simply|supercharge|elevate|seamless|unlock|revolutioni[sz]e|next-gen|all-in-one|effortless)\b/i;
+  for (const file of ['index.html', 'privacy.html', '404.html', 'main.js', 'llms.txt', 'llms-full.txt']) {
+    const text = await read(file);
+    assert.ok(!text.includes('\u2014'), `${file}: no em dashes`);
+    assert.ok(!banned.test(text), `${file}: no banned words (easy, simple, quick, very, just, really, simply, supercharge, elevate, seamless, unlock, revolutionize, next-gen, all-in-one, effortless)`);
+    assert.ok(!/lorem|TODO|FIXME/i.test(text), `${file}: no placeholder text`);
+  }
+  for (const file of ['README.md', 'AGENTS.md', 'styles.css']) {
+    const text = await read(file);
+    assert.ok(!text.includes('\u2014'), `${file}: no em dashes`);
+  }
+});
+
+test('design tokens and breakpoints are in the stylesheet', async () => {
+  const css = await read('styles.css');
+  assert.ok(css.includes('--bg: #101214'), 'single background token');
+  assert.ok(css.includes('--accent: #b8a8c9'), 'dusty lilac accent token');
+  assert.ok(css.includes('--ink: #e7e9e6'), 'primary ink token');
+  assert.ok(css.includes('--font-display: "Fraunces"'), 'Fraunces display face');
+  assert.ok(css.includes('--font-body: "Instrument Sans"'), 'Instrument Sans body face');
+  for (const breakpoint of ['768px', '1024px', '1440px']) {
+    assert.ok(css.includes(`min-width: ${breakpoint}`), `breakpoint ${breakpoint} present`);
+  }
+  assert.ok(css.includes('prefers-reduced-motion'), 'reduced motion handled');
+  assert.ok(!css.includes('100vw'), 'no 100vw widths (overflow risk)');
+});
+
+test('anti-slop: no gradients, blur, shadows or pill radii in the stylesheet', async () => {
+  const css = await read('styles.css');
+  assert.ok(!css.includes('radial-gradient'), 'no radial gradients (no ambient orbs)');
+  assert.ok(!css.includes('linear-gradient'), 'no linear gradients');
+  assert.ok(!css.includes('backdrop-filter'), 'no glass blur');
+  assert.ok(!css.includes('blur('), 'no blur anywhere');
+  assert.ok(!css.includes('999px'), 'no pill radii');
+  assert.ok(!css.includes('drop-shadow'), 'no drop shadows');
+  /* The only box-shadow is the focus ring. */
+  assert.equal((css.match(/box-shadow/g) || []).length, 1, 'one box-shadow only, the focus ring');
+  assert.ok(css.includes('--focus-ring: 0 0 0 3px rgba(184, 168, 201, 0.34)'), 'focus ring token defined');
+  assert.ok(css.includes('box-shadow: var(--focus-ring)'), 'that box-shadow is the focus ring');
+  assert.ok(!css.includes('--accent-glow'), 'no glow token');
+  assert.ok(!css.includes('--accent-soft'), 'no soft-fill token');
+  assert.ok(!css.includes('--text-quaternary'), 'no failing-contrast quaternary text');
+});
+
+test('every class main.js toggles has a matching selector in the stylesheet', async () => {
+  const js = await read('main.js');
+  const css = await read('styles.css');
+  const toggled = new Set(
+    [...js.matchAll(/classList\.(?:toggle|add|remove)\('([^']+)'/g)].map((m) => m[1])
+  );
+  /* 'js' is added to documentElement and matched by the html.js selector. */
+  toggled.delete('js');
+  assert.ok(toggled.size >= 1, `main.js toggles classes: ${[...toggled].join(', ')}`);
+  for (const name of toggled) {
+    assert.ok(
+      new RegExp(`\\.${name}(?![\\w-])`).test(css),
+      `styles.css has a .${name} selector for the class main.js toggles`
+    );
+  }
+});
+
+test('main.js parses and makes zero third-party requests', async () => {
+  const js = await read('main.js');
+  new vm.Script(js, { filename: 'main.js' });
+  assert.ok(js.includes('data-download-cta'), 'download CTA enhancement present');
+  assert.ok(!js.includes('flow-play'), 'retired flow player removed');
+  assert.ok(js.includes('sha-copy'), 'SHA copy present');
+  assert.ok(!js.includes('api.github.com'), 'no api.github.com fetch in main.js');
+  assert.ok(!js.includes('data-stars'), 'no data-stars in main.js');
+  for (const page of ['index.html', 'privacy.html']) {
+    const html = await read(page);
+    assert.ok(!html.includes('data-stars'), `${page}: no data-stars`);
+  }
+});
+
+test('content is visible without reveal scripts and motion can be reduced', async () => {
+  const css = await read('styles.css');
+  const html = await read('index.html');
+  assert.ok(!/class="[^"]*\breveal\b/.test(html), 'homepage uses no reveal classes');
+  assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'), 'CSS respects reduced motion');
+});
+
+test('privacy page has shared nav wrapper and links back to the home page', async () => {
+  const html = await read('privacy.html');
+  assert.ok(html.includes('class="site-nav-inner"'), 'privacy.html uses site-nav-inner');
+  assert.ok(html.includes('href="index.html"'), 'link back to index.html');
+  assert.ok(html.includes('href="index.html#download"'), 'download link back to home');
+  assert.ok(html.includes('no account system, no telemetry'), 'privacy claim present');
+});
+
+test('SEO: titles, descriptions, canonicals and social cards', async () => {
+  const pages = {
+    'index.html': { url: 'https://avanevis.com/', title: 'Transcribe audio on your computer | AvaNevis' },
+    'privacy.html': { url: 'https://avanevis.com/privacy.html', title: 'Privacy Policy | AvaNevis' }
+  };
+  for (const [page, expected] of Object.entries(pages)) {
+    const html = await read(page);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    assert.equal(title, expected.title, `${page}: title`);
+    assert.ok(title.length <= 60, `${page}: title under 60 characters (${title.length})`);
+    const description = html.match(/<meta name="description" content="([^"]+)">/)[1];
+    assert.ok(description.length >= 120 && description.length <= 160, `${page}: description 120-160 characters (${description.length})`);
+    assert.ok(html.includes(`<link rel="canonical" href="${expected.url}">`), `${page}: self-referential canonical`);
+    assert.ok(html.includes('<meta name="robots" content="index, follow, max-image-preview:large">'), `${page}: robots meta allows indexing and large previews`);
+    assert.ok(html.includes('<meta property="og:site_name" content="AvaNevis">'), `${page}: og:site_name`);
+    assert.ok(html.includes('<meta property="og:locale" content="en_GB">'), `${page}: og:locale`);
+    assert.ok(html.includes('<meta property="og:image" content="https://avanevis.com/assets/og-image.png">'), `${page}: absolute og:image`);
+    assert.ok(html.includes('<meta property="og:image:width" content="1200">'), `${page}: og:image width`);
+    assert.ok(html.includes('<meta property="og:image:height" content="630">'), `${page}: og:image height`);
+    assert.ok(html.includes(`<meta property="og:url" content="${expected.url}">`), `${page}: og:url matches canonical`);
+    assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'), `${page}: Twitter large card`);
+    assert.ok(html.includes('<meta name="twitter:image" content="https://avanevis.com/assets/og-image.png">'), `${page}: Twitter image`);
+    assert.ok(html.includes('<link rel="describedby" type="text/markdown" href="https://avanevis.com/llms.txt">'), `${page}: absolute llms.txt discoverability link`);
+  }
+});
+
+test('SEO: structured data parses and matches the visible page', async () => {
+  const html = await read('index.html');
+  const htmlDecoded = html.replace(/&amp;/g, '&');
+  const llmsFull = await read('llms-full.txt');
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => JSON.parse(m[1]));
+  assert.equal(blocks.length, 1, 'one JSON-LD block on index.html');
+  const graph = blocks[0]['@graph'];
+  const byType = (type) => graph.find((node) => node['@type'] === type);
+  const app = byType('SoftwareApplication');
+  assert.equal(app.name, 'AvaNevis', 'app name');
+  assert.equal(app.offers.price, '0', 'free offer');
+  assert.equal(app.isAccessibleForFree, true, 'accessible for free');
+  assert.ok(app.applicationSubCategory, 'application sub-category');
+  assert.ok(app.featureList.length > 50, 'feature list present');
+  assert.ok(app.screenshot.startsWith('https://avanevis.com/'), 'absolute screenshot URL');
+  assert.equal(app.datePublished, '2026-12-02', 'datePublished present');
+  assert.equal(app.dateModified, '2026-12-03', 'dateModified present');
+  assert.equal(app.releaseNotes, 'https://github.com/AmirArshad/ava-nevis/releases/tag/v0.4.1', 'releaseNotes present');
+  assert.equal(app.codeRepository, 'https://github.com/AmirArshad/ava-nevis', 'codeRepository present');
+  const org = byType('Organization');
+  assert.deepEqual(org.sameAs, ['https://github.com/AmirArshad/ava-nevis'], 'organisation sameAs GitHub');
+  const faq = byType('FAQPage');
+  assert.equal(faq.mainEntity.length, 8, 'eight FAQ entries');
+  const visibleFaq = [...htmlDecoded.matchAll(/<summary>([^<]+)<\/summary>\s*<p>([^<]+)<\/p>/g)]
+    .map(([, question, answer]) => [question, answer]);
+  assert.equal(visibleFaq.length, 8, 'eight visible FAQ questions and answers');
+  assert.deepEqual(faq.mainEntity.map((item) => [item.name, item.acceptedAnswer.text]), visibleFaq);
+  const crawlerFaq = llmsFull.split('## Before you install\n\n')[1].split('\n\n## ')[0];
+  assert.equal(crawlerFaq, visibleFaq.map((entry) => entry.join('\n')).join('\n\n'));
+
+  const privacy = await read('privacy.html');
+  const privacyBlocks = [...privacy.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => JSON.parse(m[1]));
+  assert.equal(privacyBlocks.length, 1, 'one JSON-LD block on privacy.html');
+  assert.equal(privacyBlocks[0]['@type'], 'WebPage', 'privacy page type');
+  assert.equal(privacyBlocks[0].url, 'https://avanevis.com/privacy.html', 'privacy canonical URL');
+  assert.equal(privacyBlocks[0].dateModified, '2026-12-03', 'privacy dateModified matches the visible last-updated date');
+  assert.ok(privacy.includes('Last updated: 3 December 2026'), 'visible last-updated date');
+});
+
+test('robots.txt allows search and AI crawlers and declares the sitemap', async () => {
+  const robots = await read('robots.txt');
+  assert.ok(robots.includes('Sitemap: https://avanevis.com/sitemap.xml'), 'sitemap declared');
+  assert.ok(!robots.includes('Disallow: /'), 'nothing disallowed');
+  for (const bot of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web',
+    'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'CCBot',
+    'cohere-ai', 'Applebot-Extended']) {
+    assert.ok(robots.includes(`User-agent: ${bot}\nAllow: /`), `AI crawler allowed: ${bot}`);
+  }
+  assert.ok(!/\b(Muse|Meta)\b/.test(robots), 'no assistant or company references in robots.txt');
+});
+
+test('sitemap.xml lists the canonical pages', async () => {
+  const sitemap = await read('sitemap.xml');
+  assert.ok(sitemap.includes('<loc>https://avanevis.com/</loc>'), 'home URL listed');
+  assert.ok(sitemap.includes('<loc>https://avanevis.com/privacy.html</loc>'), 'privacy URL listed');
+  assert.ok(sitemap.includes('<lastmod>2026-12-03</lastmod>'), 'lastmod present');
+  assert.ok(!/<loc>\//.test(sitemap), 'no relative URLs in the sitemap');
+});
+
+test('llms.txt and llms-full.txt are curated and clean', async () => {
+  const llms = await read('llms.txt');
+  assert.ok(llms.includes('https://avanevis.com/llms-full.txt'), 'llms.txt links to llms-full.txt');
+  for (const file of ['llms.txt', 'llms-full.txt']) {
+    const text = await read(file);
+    assert.ok(text.startsWith('# AvaNevis\n'), `${file}: H1 is the product name`);
+    assert.ok(text.includes('> AvaNevis is a free, open-source audio recorder'), `${file}: blockquote summary`);
+    for (const match of text.matchAll(/\]\(([^)]+)\)/g)) {
+      const url = match[1];
+      assert.ok(
+        url.startsWith('https://avanevis.com/') || url.startsWith('https://github.com/AmirArshad/ava-nevis'),
+        `${file}: absolute link: ${url}`
+      );
+    }
+  }
+  const full = await read('llms-full.txt');
+  for (const sha of [
+    'ccb1dd48018f96a53cc8d6628b4ae274009db47baaadc7aac2450c5f7f44397c',
+    'b88ed5c6f4f3bb33e9930eb5016f9a51063237bc757ffecaf5b8463ef27ba364'
+  ]) {
+    assert.ok(full.includes(sha), `llms-full.txt carries the release SHA-256: ${sha.slice(0, 12)}`);
+  }
+});
+
+test('repo audit: no private info and no assistant or company references', async () => {
+  const forbidden = [
+    /\bMuse\b/,
+    /\bMeta\b/,
+    /Arshadnejad/,
+    /hotmail|gmail|yahoo\.com/,
+    /\bFACEIT\b/,
+    /\bSpotify\b/,
+    /Yasaman|Jabbari/,
+    /\bPetra\b/,
+    /facebook\.com|instagram\.com|whatsapp/
+  ];
+  const skipDirs = new Set(['.git', 'node_modules', 'tests', '.browser']);
+  const skipExts = new Set(['.png', '.ico', '.woff2']);
+  async function walk(dir) {
+    for (const entry of await readdir(join(ROOT, dir), { withFileTypes: true })) {
+      const rel = dir ? `${dir}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) {
+        if (!skipDirs.has(entry.name)) await walk(rel);
+      } else if (!skipExts.has(extname(entry.name))) {
+        const text = await read(rel);
+        for (const pattern of forbidden) {
+          assert.ok(!pattern.test(text), `${rel}: no ${pattern}`);
+        }
+      }
+    }
+  }
+  await walk('');
+  /* The landing page itself carries no personal name at all. */
+  const index = await read('index.html');
+  assert.ok(!/\bAmir\b/.test(index), 'index.html: no personal name in the page copy');
+});

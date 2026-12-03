@@ -1,0 +1,15 @@
+{
+  "description": "Landing page for AvaNevis, a local audio recorder and transcriber.",
+  "name": "ava-nevis-landing",
+  "private": true,
+  "scripts": {
+    "check:responsive": "node scripts/check-responsive.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/site.test.mjs"
+  },
+  "type": "module",
+  "version": "0.4.1",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "skills": {
+    "brand-avanevis": {
+      "source": "AmirArshad/ava-nevis",
+      "sourceType": "github",
+      "skillPath": "src/renderer/styles.css",
+      "computedHash": "0003716261af5af261ab36698df5fd5a9ab1fbc3994ffc8f9f1c29fd75aab1f3",
+      "localModified": true
+    },
+    "emil-design-eng": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "computedHash": "de6a8f1d44279931aaf7c88a4029ae2d6bd31f3fc69d6fcb0ffdf74efdf7ae26",
+      "localModified": true
+    },
+    "executing-plans": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/executing-plans/SKILL.md",
+      "computedHash": "0691649e82744cd7bfc817ad856677ea8ee0a6cd0b6ffa110203187b2c6fc378",
+      "localModified": true
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "78fecf558fbc841282a3dd7fa46059497a646daccf02795f3413e9f7bcd9850f",
+      "localModified": true
+    },
+    "gh-address-comments": {
+      "source": "openai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/.curated/gh-address-comments/SKILL.md",
+      "computedHash": "77389eefd3fb6584210668ca8e43f4b8de87e7722ddd953474bc9e24cdfaaedd"
+    },
+    "gh-fix-ci": {
+      "source": "openai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/.curated/gh-fix-ci/SKILL.md",
+      "computedHash": "ff4e4bed2eff80a97485fd45038b23b6d571ba2d25a981ee4c5e3ed9d9284797",
+      "localModified": true
+    },
+    "grill-me": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "computedHash": "8b76e7c27e4a4f76337318b69a8ca258a89d401034704aeb918bd6e7fa397ca3",
+      "localModified": true
+    },
+    "grill-with-docs": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "computedHash": "2a44847e516276b363cf81b1c28a6d0bdd3d4a6d7dfac2118e07eb44c3049660",
+      "localModified": true
+    },
+    "handoff": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/productivity/handoff/SKILL.md",
+      "computedHash": "4318532b7221d2e043168b33df36d40a86700605c21933d7d66776d6e3faf7c6",
+      "localModified": true
+    },
+    "landing-page-design": {
+      "source": "elayadesign/ai-design-skills",
+      "sourceType": "github",
+      "skillPath": "skills/landing-page-design/SKILL.md",
+      "computedHash": "39d52c8314f212f2ee34768e3affacbb2e5549bbfc9033bc53908e641d2ff3ea",
+      "localModified": true
+    },
+    "playwright": {
+      "source": "openai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/.curated/playwright/SKILL.md",
+      "computedHash": "58c7b6a458097d5021d8a593583c9da75bc9ce154c529b5aefd9598aea325d6f",
+      "localModified": true
+    },
+    "prototype": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/prototype/SKILL.md",
+      "computedHash": "84e0ae8c69043e254eb9aeeb747c59ee7c4c1593d36b1da42e3f1cf0b0d898cc",
+      "localModified": true
+    },
+    "research": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/research/SKILL.md",
+      "computedHash": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33"
+    },
+    "security-best-practices": {
+      "source": "openai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/.curated/security-best-practices/SKILL.md",
+      "computedHash": "e051df132d406256829c1db0a99d0d29940d5a99f53ce8ca367ae7d037e297ee",
+      "localModified": true
+    },
+    "security-threat-model": {
+      "source": "openai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/.curated/security-threat-model/SKILL.md",
+      "computedHash": "410e9bf4499e3fd6c85583e5677326f028d2734f1a2ecd8698217d329a5020a8",
+      "localModified": true
+    },
+    "skill-creator": {
+      "source": "openai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/.system/skill-creator/SKILL.md",
+      "computedHash": "7598d6607d9d1a409b3c347bb0d4b1d7b019d5118ffcea3313cd932d9104a819",
+      "localModified": true
+    },
+    "systematic-debugging": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/systematic-debugging/SKILL.md",
+      "computedHash": "bd8879690a0932176c58549fab5b74077696f9850c52f7a5237688d9c64b4a26",
+      "localModified": true
+    },
+    "to-spec": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/to-spec/SKILL.md",
+      "computedHash": "772be77d24dce0f2c296aaf9a0e2e8d4332e22df31e19e20c5869462d3bdb021",
+      "localModified": true
+    },
+    "vercel-deploy": {
+      "source": "openai/plugins",
+      "sourceType": "github",
+      "skillPath": "plugins/vercel/skills/deployments-cicd/SKILL.md",
+      "computedHash": "efb8b49c91e4aac9023d842f841530d6fb08ba1b138bef0bec556dbe73000990",
+      "localModified": true
+    },
+    "verification-before-completion": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/verification-before-completion/SKILL.md",
+      "computedHash": "5d68654eb2a6e4aa32c78cbc27b439fa6e7896597b6d3f6d92e28bcfe2507c10",
+      "localModified": true
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "computedHash": "cc14033e2ec2d3366191b97ec30fe1900e7ab76faffb320d19aebf9e735f46ee",
+      "localModified": true
+    },
+    "writing-beats": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/in-progress/writing-beats/SKILL.md",
+      "computedHash": "0f74d0f727066bd3b44a7409940bf17f13273c50bb52e47e4336e8618c16d359",
+      "localModified": true
+    },
+    "writing-for-agents": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "computedHash": "d6ea2b3e73e8599c207c0d54745230367c741517dcc2cdad0e0c78e4ddc2ba6b",
+      "localModified": true
+    },
+    "writing-fragments": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/in-progress/writing-fragments/SKILL.md",
+      "computedHash": "355cbc77d0d50c362dfa7764fd3453a58876e905dacee92724024a47de4a3c25",
+      "localModified": true
+    },
+    "writing-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/writing-guidelines/SKILL.md",
+      "computedHash": "7438b78c9c52ef64b6b20c0063e9e0e811575dd81f35e9062bf14a3dd9f99d7a",
+      "localModified": true
+    },
+    "writing-plans": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/writing-plans/SKILL.md",
+      "computedHash": "5b7b02e617a6b931e5b779eb3ccac5a906ae64b913949b0cfbbe50d03b645308",
+      "localModified": true
+    },
+    "writing-shape": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/in-progress/writing-shape/SKILL.md",
+      "computedHash": "bcfd5a81e3f2d14b3897c0cdf7aac3a5823a4808332b00e0823ee96c4a43fc14",
+      "localModified": true
+    }
+  }
+}

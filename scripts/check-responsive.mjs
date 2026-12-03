@@ -1,0 +1,312 @@
+/**
+ * Responsive check for the AvaNevis landing page.
+ *
+ * Serves the site on localhost, opens it in headless Chromium at five
+ * widths, and fails on horizontal overflow, console errors, failed or
+ * third-party requests, or broken interactions (mobile menu, download destinations,
+ * SHA copy).
+ *
+ * Usage:
+ *   node scripts/check-responsive.mjs
+ *
+ * The browser comes from Playwright. In CI, run
+ * `npx playwright install chromium` first. To point at a local Chrome
+ * binary instead, set CHROME_PATH.
+ *
+ * Screenshots go to tests/screenshots/ for review. That directory is
+ * gitignored.
+ */
+
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile, mkdir } from 'node:fs/promises';
+import { join, dirname, extname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const WIDTHS = [360, 768, 1024, 1440, 1920];
+const SCREENSHOT_DIR = join(ROOT, 'tests', 'screenshots');
+
+const MIME = {
+  '.html': 'text/html',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.json': 'application/json',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain',
+  '.xml': 'application/xml'
+};
+
+function serve() {
+  return new Promise((resolveServer) => {
+    const server = createServer(async (req, res) => {
+      try {
+        const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+        const rel = url === '/' ? 'index.html' : url.replace(/^\/+/, '');
+        const path = join(ROOT, rel);
+        const data = await readFile(path);
+        res.writeHead(200, { 'Content-Type': MIME[extname(path)] || 'application/octet-stream' });
+        res.end(data);
+      } catch {
+        res.writeHead(404);
+        res.end('Not found');
+      }
+    });
+    server.listen(0, '127.0.0.1', () => resolveServer(server));
+  });
+}
+
+const failures = [];
+
+function attachListeners(page, baseUrl, label, errors, failedRequests, thirdPartyRequests) {
+  page.on('pageerror', (err) => errors.push(`${label}: ${err}`));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(`${label}: ${msg.text()}`);
+  });
+  page.on('request', (req) => {
+    const url = req.url();
+    if (!url.startsWith(baseUrl) && !url.startsWith('data:') && !url.startsWith('blob:')) {
+      thirdPartyRequests.push(`${label}: ${url}`);
+    }
+  });
+  page.on('requestfailed', (req) => {
+    failedRequests.push(`${label}: ${req.url()}`);
+  });
+  page.on('response', (res) => {
+    if (res.status() >= 400) {
+      failedRequests.push(`${label}: ${res.status()} ${res.url()}`);
+    }
+  });
+}
+
+async function checkWidth(browser, baseUrl, width) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  const errors = [];
+  const failedRequests = [];
+  const thirdPartyRequests = [];
+  attachListeners(page, baseUrl, `${width}px`, errors, failedRequests, thirdPartyRequests);
+
+  await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(400);
+
+  /* Load the below-fold transcript image before capturing the full page.
+     Instant scrolling keeps this step independent of CSS smooth scrolling. */
+  await page.evaluate(async () => {
+    const height = document.body.scrollHeight;
+    for (let y = 0; y < height; y += 600) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  await page.waitForTimeout(500);
+
+  const overflow = await page.evaluate(() => {
+    return {
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      overflowing: [...document.querySelectorAll('*')]
+        .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1)
+        .slice(0, 5)
+        .map((el) => `${el.tagName}.${String(el.className).split(' ')[0]} right=${Math.round(el.getBoundingClientRect().right)}`)
+    };
+  });
+  if (overflow.scrollWidth > overflow.innerWidth) {
+    failures.push(`${width}px: horizontal overflow, scrollWidth ${overflow.scrollWidth} > ${overflow.innerWidth}: ${overflow.overflowing.join('; ')}`);
+  }
+
+  await page.screenshot({ path: join(SCREENSHOT_DIR, `home-${width}.png`), fullPage: true });
+
+  if (width === 360) {
+    /* Mobile menu opens, closes on Escape, and returns focus to toggle. */
+    await page.click('.menu-toggle');
+    await page.waitForTimeout(220);
+    const menuOpen = await page.evaluate(() => document.getElementById('mobile-menu').classList.contains('is-open'));
+    if (!menuOpen) failures.push('360px: mobile menu did not open');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(220);
+    const menuState = await page.evaluate(() => ({
+      open: document.getElementById('mobile-menu').classList.contains('is-open'),
+      focused: document.activeElement?.classList.contains('menu-toggle')
+    }));
+    if (menuState.open) failures.push('360px: mobile menu did not close on Escape');
+    if (!menuState.focused) failures.push('360px: Escape did not return focus to .menu-toggle');
+
+    /* Model table has zero overflow at 360px. */
+    const modelTableRight = await page.evaluate(() => document.querySelector('.model-table').getBoundingClientRect().right);
+    if (modelTableRight > 361) failures.push(`360px: .model-table overflows (${Math.round(modelTableRight)} > 360)`);
+
+    /* SHA copy button copies the hash. */
+    const copied = await page.evaluate(async () => {
+      const button = document.querySelector('.sha-copy');
+      button.click();
+      await new Promise((r) => setTimeout(r, 300));
+      return button.textContent;
+    });
+    if (copied !== 'Copied') failures.push(`360px: SHA copy button did not confirm, got "${copied}"`);
+
+    /* Privacy page renders cleanly as a single-row 64px header at mobile width. */
+    await page.goto(`${baseUrl}/privacy.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const privacyMetrics = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      navHeight: document.querySelector('.site-nav').getBoundingClientRect().height
+    }));
+    if (privacyMetrics.overflow > 0) failures.push(`360px: privacy.html overflows by ${privacyMetrics.overflow}px`);
+    if (privacyMetrics.navHeight > 66) failures.push(`360px: privacy.html .site-nav height is ${privacyMetrics.navHeight}px (> 66px)`);
+    await page.screenshot({ path: join(SCREENSHOT_DIR, 'privacy-360.png'), fullPage: true });
+  }
+
+  if (width === 1440) {
+    /* Privacy page renders cleanly as a single-row 64px header at desktop width. */
+    await page.goto(`${baseUrl}/privacy.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const privacyDesktop = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      navHeight: document.querySelector('.site-nav').getBoundingClientRect().height
+    }));
+    if (privacyDesktop.overflow > 0) failures.push(`1440px: privacy.html overflows by ${privacyDesktop.overflow}px`);
+    if (privacyDesktop.navHeight > 66) failures.push(`1440px: privacy.html .site-nav height is ${privacyDesktop.navHeight}px (> 66px)`);
+
+    /* 404 page loads cleanly without errors or third-party requests. */
+    await page.goto(`${baseUrl}/404.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(200);
+    const notFoundOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (notFoundOverflow > 0) failures.push(`1440px: 404.html overflows by ${notFoundOverflow}px`);
+  }
+
+  if (errors.length > 0) failures.push(`${width}px: console/page errors: ${errors.join('; ')}`);
+  if (failedRequests.length > 0) failures.push(`${width}px: failed requests: ${failedRequests.join('; ')}`);
+  if (thirdPartyRequests.length > 0) failures.push(`${width}px: third-party requests: ${thirdPartyRequests.join('; ')}`);
+
+  await page.close();
+  console.log(`  ${width}px: ${failures.length === 0 ? 'ok' : 'see failures below'}`);
+}
+
+async function checkDownloadCases(browser, baseUrl) {
+  const cases = [
+    { name: 'Windows', platform: 'Win32', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', target: 'windows', label: 'Windows' },
+    { name: 'macOS', platform: 'MacIntel', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 15_0)', target: 'macos', label: 'macOS' },
+    { name: 'Linux', platform: 'Linux x86_64', ua: 'Mozilla/5.0 (X11; Linux x86_64)', target: 'linux', label: 'Linux' },
+    { name: 'Windows client hint', hints: { platform: 'Windows', mobile: false }, ua: 'Unknown', target: 'windows', label: 'Windows' },
+    { name: 'unknown', hints: { platform: 'Chrome OS', mobile: false }, ua: 'Mozilla/5.0 (X11; CrOS x86_64; Linux)', target: '', label: 'desktop' },
+    { name: 'mobile', platform: 'Linux armv8l', ua: 'Mozilla/5.0 (Linux; Android 13; Mobile)', target: '', label: 'desktop', mobile: true },
+    { name: 'iPad with desktop user agent', platform: 'MacIntel', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 15_0)', touches: 5, target: '', label: 'desktop', mobile: true },
+    { name: 'JavaScript off', target: '', label: 'desktop', mobile: true, noJS: true },
+    { name: 'reduced motion', platform: 'Win32', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', target: 'windows', label: 'Windows', reduced: true }
+  ];
+  for (const item of cases) {
+    const context = await browser.newContext({
+      viewport: { width: item.mobile ? 390 : 1440, height: 900 },
+      javaScriptEnabled: !item.noJS,
+      reducedMotion: item.reduced ? 'reduce' : 'no-preference',
+      ...(item.ua ? { userAgent: item.ua } : {})
+    });
+    if (item.platform || item.hints) await context.addInitScript(({ platform, hints, touches }) => {
+      Object.defineProperty(navigator, 'platform', { get: () => platform });
+      Object.defineProperty(navigator, 'userAgentData', { get: () => hints });
+      if (touches) Object.defineProperty(navigator, 'maxTouchPoints', { get: () => touches });
+    }, item);
+    const page = await context.newPage();
+    const errors = [], failedRequests = [], thirdPartyRequests = [];
+    attachListeners(page, baseUrl, item.name, errors, failedRequests, thirdPartyRequests);
+    await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+    const expectedHref = item.target ? `#download-${item.target}` : '#download';
+    const expectedText = `Choose a ${item.label} download`;
+    const ctas = await page.locator('[data-download-cta]').all();
+    if (ctas.length !== 2) failures.push(`${item.name}: expected two download CTAs, got ${ctas.length}`);
+    for (const cta of ctas) {
+      const href = await cta.getAttribute('href');
+      const text = (await cta.innerText()).trim();
+      if (href !== expectedHref || text !== expectedText) failures.push(`${item.name}: expected ${expectedText} -> ${expectedHref}, got ${text} -> ${href}`);
+    }
+    if (item.target && ctas.length) {
+      await ctas[0].click();
+      await page.waitForTimeout(1400);
+      const group = page.locator(expectedHref);
+      const platformDetails = group.locator('.ledger-os-head');
+      const bounds = await platformDetails.boundingBox();
+      const header = await page.locator('.site-nav').boundingBox();
+      if (!bounds || bounds.y < header.y + header.height - 2 || bounds.y + bounds.height > 900) {
+        failures.push(`${item.name}: platform requirements or warnings outside the viewport`);
+      }
+      const requirement = {
+        windows: /Windows 10 and 11, x64/,
+        macos: /macOS 15 and later, Apple Silicon/,
+        linux: /Linux \(Core Beta\).*?x86_64/s
+      }[item.target];
+      const text = await platformDetails.innerText();
+      if (!requirement.test(text)) failures.push(`${item.name}: platform requirement missing from group`);
+      if (!text.includes('500 MB')) failures.push(`${item.name}: setup download size missing from group`);
+      if (item.target !== 'linux' && !/warning|Privacy & Security/i.test(text)) failures.push(`${item.name}: installer warning missing from group`);
+      const releaseFile = await group.getByRole('link', { name: /^Download / }).first().getAttribute('href');
+      if (!releaseFile.startsWith('https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/')) {
+        failures.push(`${item.name}: platform download does not lead to a release file`);
+      }
+    }
+    if (item.noJS) {
+      const digest = page.locator('.ledger-sha code').first();
+      if (!await digest.isVisible() || !/^[a-f0-9]{64}$/.test(await digest.innerText())) {
+        failures.push('JavaScript off: complete SHA-256 is not readable');
+      }
+      if (await page.locator('.sha-copy').first().isVisible()) failures.push('JavaScript off: copy button is visible');
+      if (!await page.locator('#mobile-menu').isVisible()) failures.push('JavaScript off: mobile links are hidden');
+    }
+    if (item.reduced && await page.locator('html').evaluate((root) => getComputedStyle(root).scrollBehavior) !== 'auto') {
+      failures.push('reduced motion: smooth scrolling still enabled');
+    }
+    if (errors.length || failedRequests.length || thirdPartyRequests.length) failures.push(`${item.name}: ${[...errors, ...failedRequests, ...thirdPartyRequests].join('; ')}`);
+    await context.close();
+  }
+  const page = await browser.newPage();
+  await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+  await page.keyboard.press('Tab');
+  const focused = await page.evaluate(() => document.activeElement?.classList.contains('skip-link'));
+  if (!focused) failures.push('keyboard: Tab did not focus the skip link first');
+  await page.keyboard.press('Enter');
+  if (!page.url().endsWith('#hero')) failures.push('keyboard: skip link did not reach the hero');
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: () => Promise.reject(new Error('Clipboard denied')) }
+    });
+    document.execCommand = () => false;
+  });
+  const copy = page.locator('.sha-copy').first();
+  await copy.click();
+  await page.waitForFunction(() => document.querySelector('.sha-copy').textContent === 'Copy failed');
+  const digest = page.locator('.ledger-sha code').first();
+  if (!await digest.isVisible() || !/^[a-f0-9]{64}$/.test(await digest.innerText())) {
+    failures.push('clipboard denied: the manual copy fallback has no complete visible digest');
+  }
+  await page.close();
+}
+
+const server = await serve();
+const port = server.address().port;
+const baseUrl = `http://127.0.0.1:${port}`;
+await mkdir(SCREENSHOT_DIR, { recursive: true });
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH || undefined,
+  /* Container flags: no user namespaces or D-Bus here, and /dev/shm is small. */
+  args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
+});
+
+console.log(`Serving ${ROOT} at ${baseUrl}`);
+for (const width of WIDTHS) {
+  await checkWidth(browser, baseUrl, width);
+}
+
+await checkDownloadCases(browser, baseUrl);
+
+await browser.close();
+server.close();
+
+if (failures.length > 0) {
+  console.error('\nResponsive check FAILED:');
+  for (const failure of failures) console.error(`  - ${failure}`);
+  process.exit(1);
+}
+console.log('\nResponsive check passed at 360, 768, 1024, 1440 and 1920px.');
