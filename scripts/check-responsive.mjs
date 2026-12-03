@@ -355,6 +355,82 @@ async function checkSectionMotion(browser, baseUrl) {
   }
 }
 
+async function checkCopyMotion(browser, baseUrl) {
+  for (const mode of ['normal', 'reduced', 'no-js']) {
+    const context = await browser.newContext({
+      viewport: { width: 1024, height: 700 },
+      javaScriptEnabled: mode !== 'no-js',
+      reducedMotion: mode === 'reduced' ? 'reduce' : 'no-preference'
+    });
+    if (mode !== 'no-js') await context.addInitScript(() => {
+      window.copyAnimationCalls = [];
+      document.addEventListener('animationstart', (event) => {
+        if (event.animationName !== 'copy-arrive' || !event.target.matches('[data-motion-copy]')) return;
+        const animation = event.target.getAnimations().find((item) => item.animationName === event.animationName);
+        window.copyAnimationCalls.push({
+          index: [...document.querySelectorAll('[data-motion-copy]')].indexOf(event.target),
+          frames: animation?.effect.getKeyframes() || []
+        });
+      });
+    });
+    const page = await context.newPage();
+    await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+    const blocks = page.locator('[data-motion-copy]');
+    const count = await blocks.count();
+    if (!count) failures.push(`${mode} copy motion: no copy blocks found`);
+    for (let index = 0; index < count; index++) {
+      const block = blocks.nth(index);
+      await block.scrollIntoViewIfNeeded();
+      if (mode === 'normal') {
+        try {
+          await page.waitForFunction((number) => window.copyAnimationCalls.some((call) => call.index === number), index, { timeout: 2000 });
+        } catch {
+          failures.push(`normal copy motion: block ${index} did not animate on entry`);
+        }
+      } else if (mode === 'reduced') {
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      }
+      if (!await block.isVisible()) failures.push(`${mode} copy motion: block ${index} is hidden`);
+      if (mode === 'no-js' && await block.evaluate((el) => getComputedStyle(el).opacity) !== '1') {
+        failures.push(`JavaScript off: copy block ${index} is not fully opaque`);
+      }
+    }
+    if (mode === 'normal') {
+      const hasMotion = await page.evaluate(() => {
+        const call = window.copyAnimationCalls[0];
+        const frames = call?.frames || [];
+        const probe = document.createElement('span');
+        document.querySelectorAll('[data-motion-copy]')[call?.index]?.appendChild(probe);
+        const horizontal = frames.some((frame) => {
+          try {
+            probe.style.transform = frame.transform || 'none';
+            return new DOMMatrixReadOnly(getComputedStyle(probe).transform).m41 !== 0;
+          } catch { return false; }
+        });
+        probe.remove();
+        return horizontal && frames.some((frame) => frame.opacity !== undefined && Number(frame.opacity) < 1);
+      });
+      if (!hasMotion) {
+        failures.push('normal copy motion: keyframes must include horizontal movement and an opacity change');
+      }
+      for (let index = count - 1; index >= 0; index--) {
+        await blocks.nth(index).scrollIntoViewIfNeeded();
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      }
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.waitForTimeout(300);
+      const indices = await page.evaluate(() => window.copyAnimationCalls.map((call) => call.index));
+      if (new Set(indices).size !== indices.length) failures.push('normal copy motion: a block animated more than once');
+    } else if (mode === 'reduced') {
+      const calls = await page.evaluate(() => window.copyAnimationCalls.length);
+      if (calls) failures.push(`reduced motion: ${calls} copy animations ran`);
+    }
+    await context.close();
+  }
+}
+
 const server = await serve();
 const port = server.address().port;
 const baseUrl = `http://127.0.0.1:${port}`;
@@ -373,6 +449,7 @@ for (const width of WIDTHS) {
 
 await checkDownloadCases(browser, baseUrl);
 await checkSectionMotion(browser, baseUrl);
+await checkCopyMotion(browser, baseUrl);
 
 await browser.close();
 server.close();

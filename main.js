@@ -72,13 +72,13 @@
     }
   }
 
-  /* Each product detail gets one entrance. The HTML supplies its resting state. */
+  /* Each text block and product detail gets one entrance. The HTML supplies its resting state. */
   function initSectionMotion() {
     if (!('IntersectionObserver' in window)) return;
     var targets = document.querySelectorAll(
       '#flow-animation .flow-number, #record-animation .capture-track, ' +
       '#transcribe-animation .turn-meta, #speakers-animation tbody strong, ' +
-      '#summaries-animation picture, #find-animation mark'
+      '#summaries-animation picture, #find-animation mark, [data-motion-copy]'
     );
     if (!targets.length) return;
 
@@ -97,21 +97,27 @@
     var observer = new IntersectionObserver(function (entries) {
       var anchor = document.querySelector(':target');
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.1) return;
         var target = entry.target;
         observer.unobserve(target);
-        var slot = target.closest('[data-anim]');
+        target.classList.remove('motion-pending');
+        var slot = target.closest('[data-anim]') || target;
         if (preference.matches || keyboardNavigation || slot.contains(document.activeElement) ||
             (anchor && (anchor.contains(slot) || slot.contains(anchor)))) return;
         target.classList.add('motion-visible');
       });
-    }, { threshold: 0.15 });
-    targets.forEach(function (target) { observer.observe(target); });
+    }, { threshold: 0.1 });
+    targets.forEach(function (target) {
+      observer.observe(target);
+      if (!preference.matches && target.hasAttribute('data-motion-copy')) {
+        target.classList.add('motion-pending');
+      }
+    });
 
     // Clearing played effects prevents a replay when motion is enabled again.
     preference.addEventListener('change', function () {
-      document.querySelectorAll('.motion-visible').forEach(function (target) {
-        target.classList.remove('motion-visible');
+      document.querySelectorAll('.motion-visible, .motion-pending').forEach(function (target) {
+        target.classList.remove('motion-visible', 'motion-pending');
       });
     });
   }

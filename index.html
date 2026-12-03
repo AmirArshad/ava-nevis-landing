@@ -163,8 +163,8 @@
   <section class="hero" id="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1>Transcribe audio on your own computer.</h1>
-        <p class="hero-sub">Record your microphone and computer audio, or import a WAV, MP3 or Opus file.</p>
+        <h1 data-motion-copy>Transcribe audio on your own computer.</h1>
+        <p class="hero-sub" data-motion-copy>Record your microphone and computer audio, or import a WAV, MP3 or Opus file.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" id="hero-download" href="#download" data-download-cta>Choose a desktop download</a>
           <p class="download-note" data-download-note>v0.4.1 · Windows, macOS and Linux (Core Beta)</p>
@@ -192,12 +192,12 @@
 
   <section class="section privacy-brief" id="privacy">
     <div class="wrap privacy-grid">
-      <div class="privacy-local">
+      <div class="privacy-local" data-motion-copy>
         <h2>Your recording stays on this computer.</h2>
         <p class="privacy-lead">Recording, transcription, search and storage stay inside the app’s data folder on your disk.</p>
         <p class="privacy-detail">If you install speaker identification or Summaries &amp; Chat, both run locally too.</p>
       </div>
-      <aside class="privacy-network" aria-label="Network activity">
+      <aside class="privacy-network" data-motion-copy aria-label="Network activity">
         <h3>When AvaNevis uses the network</h3>
         <p>First-time setup downloads the default transcription model. Optional add-on setup downloads models and the software they need.</p>
         <p>AvaNevis checks GitHub Releases for updates, and update checks can happen automatically. These requests never send audio or transcripts.</p>
@@ -224,7 +224,7 @@
 
   <section class="section" id="how-it-works">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-motion-copy>
         <h2>From recording to transcript.</h2>
         <p>Use the same steps for voice notes, interviews or audio you already have.</p>
       </div>
@@ -240,7 +240,7 @@
 
   <section class="section" id="record">
     <div class="wrap feature">
-      <div class="feature-copy">
+      <div class="feature-copy" data-motion-copy>
         <h2>Two tracks, recorded at once.</h2>
         <p>Record your microphone and computer audio together. You can also import a WAV, MP3 or Opus file.</p>
         <p>AvaNevis writes both tracks to disk as you record. If the app closes during capture, it can recover the audio already written.</p>
@@ -260,7 +260,7 @@
 
   <section class="section" id="transcribe">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-motion-copy>
         <h2>Turn speech into timestamped text.</h2>
         <p>Whisper transcribes on your device. Parakeet v2 is an optional English transcription model for compatible hardware.</p>
       </div>
@@ -291,7 +291,7 @@
 
   <section class="section" id="speakers">
     <div class="wrap feature">
-      <div class="feature-copy">
+      <div class="feature-copy" data-motion-copy>
         <h2>Give speakers names.</h2>
         <p>Optional speaker identification groups turns by voice. Rename a speaker once and the name updates on all their turns.</p>
         <p>Speakrs runs locally without a token. Pyannote on Windows and macOS requires a Hugging Face token. On Linux, speaker identification uses Speakrs and requires CUDA.</p>
@@ -312,7 +312,7 @@
 
   <section class="section" id="summaries">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-motion-copy>
         <h2>Structured summaries on your device.</h2>
         <p>Summaries &amp; Chat is an optional local add-on. Generate structured summaries from any recording using formats tailored to the recording type.</p>
       </div>
@@ -333,15 +333,15 @@
           </figure>
         </div>
         <div class="summary-meta">
-          <div class="summary-meta-block">
+          <div class="summary-meta-block" data-motion-copy>
             <h3>Recording-type formats</h3>
             <p>Each recording tag uses its own template, such as Topics, Decisions and Action items for meetings, with timestamps linked back to the transcript.</p>
           </div>
-          <div class="summary-meta-block" id="summary-languages">
+          <div class="summary-meta-block" data-motion-copy id="summary-languages">
             <h3>11 summary languages</h3>
             <p>English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean and Portuguese.</p>
           </div>
-          <div class="summary-meta-block">
+          <div class="summary-meta-block" data-motion-copy>
             <h3>One local model at a time</h3>
             <p>Choose from 11 local models across five families. Only one model runs in memory at a time.</p>
           </div>
@@ -366,7 +366,7 @@
 
   <section class="section" id="find">
     <div class="wrap feature">
-      <div class="feature-copy">
+      <div class="feature-copy" data-motion-copy>
         <h2>Find the words you remember.</h2>
         <p>Search a transcript for a word or phrase. Select a timestamp in the app to hear it in the recording.</p>
         <p>Export as Markdown, plain text, JSON, SRT or VTT.</p>
@@ -384,7 +384,7 @@
 
   <section class="section" id="chat">
     <div class="wrap feature chat-feature">
-      <div class="feature-copy">
+      <div class="feature-copy" data-motion-copy>
         <h2>Ask questions with verified citations.</h2>
         <p>Ask across all recordings, filter by tag or date, or open a single recording from History with <strong>Ask in Chat</strong>.</p>
         <p>AvaNevis saves threads on your disk and checks every citation against your transcripts. Select a citation to jump straight to that passage and timestamp.</p>
@@ -409,7 +409,7 @@
 
   <section class="section" id="download">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-motion-copy>
         <h2>Download AvaNevis v0.4.1</h2>
         <p>Choose the installer for your computer. The links open the release files on GitHub.</p>
         <nav class="platform-links" aria-label="Download platforms">
@@ -531,7 +531,7 @@
 
   <section class="section section--tight open-source" id="open-source">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-motion-copy>
         <h2>Free, and the code is public.</h2>
         <p>AvaNevis is free and open source under the MIT licence. Read the code, report an issue, or contribute.</p>
       </div>
@@ -545,7 +545,7 @@
 
   <section class="section" id="faq">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-motion-copy>
         <h2>Before you install</h2>
       </div>
       <div class="faq-list">
@@ -588,7 +588,7 @@
   <section class="closing" id="closing">
     <div class="wrap">
       <img class="closing-mark" src="assets/logo-256.png" alt="" width="40" height="40" loading="lazy" decoding="async">
-      <h2>Record audio or import a file. Keep the transcript.</h2>
+      <h2 data-motion-copy>Record audio or import a file. Keep the transcript.</h2>
       <p>Free and open source.</p>
       <div class="closing-cta">
         <a class="btn btn-primary" id="closing-download" href="#download" data-download-cta>Choose a desktop download</a>
