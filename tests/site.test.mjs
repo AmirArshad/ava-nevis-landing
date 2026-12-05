@@ -330,7 +330,7 @@ test('privacy page has shared nav wrapper and links back to the home page', asyn
 
 test('SEO: titles, descriptions, canonicals and social cards', async () => {
   const pages = {
-    'index.html': { url: 'https://avanevis.com/', title: 'Transcribe audio on your computer | AvaNevis' },
+    'index.html': { url: 'https://avanevis.com/', title: 'Offline meeting and audio transcription | AvaNevis' },
     'privacy.html': { url: 'https://avanevis.com/privacy.html', title: 'Privacy Policy | AvaNevis' }
   };
   for (const [page, expected] of Object.entries(pages)) {
@@ -377,12 +377,12 @@ test('SEO: structured data parses and matches the visible page', async () => {
   const org = byType('Organization');
   assert.deepEqual(org.sameAs, ['https://github.com/AmirArshad/ava-nevis'], 'organisation sameAs GitHub');
   const faq = byType('FAQPage');
-  assert.equal(faq.mainEntity.length, 8, 'eight FAQ entries');
+  assert.ok(faq.mainEntity.some((item) => item.name === 'What is Summaries & Chat?'), 'FAQ covers the local AI add-on');
   const visibleFaq = [...htmlDecoded.matchAll(/<summary>([^<]+)<\/summary>\s*<p>([^<]+)<\/p>/g)]
     .map(([, question, answer]) => [question, answer]);
-  assert.equal(visibleFaq.length, 8, 'eight visible FAQ questions and answers');
+  assert.equal(visibleFaq.length, faq.mainEntity.length, 'visible FAQ count matches structured data');
   assert.deepEqual(faq.mainEntity.map((item) => [item.name, item.acceptedAnswer.text]), visibleFaq);
-  const crawlerFaq = llmsFull.split('## Before you install\n\n')[1].split('\n\n## ')[0];
+  const crawlerFaq = llmsFull.split('## Frequently asked questions\n\n')[1].split('\n\n## ')[0];
   assert.equal(crawlerFaq, visibleFaq.map((entry) => entry.join('\n')).join('\n\n'));
 
   const privacy = await read('privacy.html');

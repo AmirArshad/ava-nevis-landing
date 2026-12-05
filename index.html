@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transcribe audio on your computer | AvaNevis</title>
+<title>Offline meeting and audio transcription | AvaNevis</title>
 <meta name="description" content="Record your microphone and computer audio, or import a file. AvaNevis transcribes it on your device. Free for Windows, macOS and Linux. No audio uploads.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://avanevis.com/">
@@ -106,6 +106,46 @@
         },
         {
           "@type": "Question",
+          "name": "What is Summaries & Chat?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Summaries & Chat is an optional add-on that uses a local language model to summarise recordings and answer questions about them."}
+        },
+        {
+          "@type": "Question",
+          "name": "Do summaries and chat run on my computer?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Summaries and chat run locally after you install the add-on and a model. Setup requires additional downloads."}
+        },
+        {
+          "@type": "Question",
+          "name": "Which local language models can I use?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Choose from the models listed in the Summaries section. Model availability depends on your computer and its available memory."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does Summaries & Chat require a GPU?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Requirements depend on your computer and the model. On Linux, Summaries & Chat requires a compatible NVIDIA GPU and managed CUDA. There is no CPU or cloud fallback on Linux."}
+        },
+        {
+          "@type": "Question",
+          "name": "What can a meeting summary include?",
+          "acceptedAnswer": {"@type": "Answer", "text": "A meeting summary can include topics, decisions and action items, with timestamps linked to the transcript. Its contents depend on the recording."}
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages can I use for summaries?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Summaries are available in English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean and Portuguese. Model and hardware requirements still apply."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I ask questions about more than one recording?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chat can search across recordings, filter by tag or date, or focus on one recording."}
+        },
+        {
+          "@type": "Question",
+          "name": "How can I check a chat answer?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Select a citation to open the transcript passage and timestamp. Review the answer against the source recording and transcript."}
+        },
+        {
+          "@type": "Question",
           "name": "Do I need Summaries & Chat to search a transcript?",
           "acceptedAnswer": {"@type": "Answer", "text": "No. Transcript search is built in. Select a timestamp in the app to hear that part of the recording."}
         },
@@ -164,7 +204,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 data-motion-copy>Transcribe audio on your own computer.</h1>
-        <p class="hero-sub" data-motion-copy>Record your microphone and computer audio, or import a WAV, MP3 or Opus file.</p>
+        <p class="hero-sub" data-motion-copy>Record meetings or import a WAV, MP3 or Opus file. Transcribe on your computer, with optional local summaries and chat.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" id="hero-download" href="#download" data-download-cta>Choose a desktop download</a>
           <p class="download-note" data-download-note>v0.4.1 · Windows, macOS and Linux (Core Beta)</p>
@@ -313,7 +353,7 @@
   <section class="section" id="summaries">
     <div class="wrap">
       <div class="section-head" data-motion-copy>
-        <h2>Structured summaries on your device.</h2>
+        <h2>Summarise recordings with a local model.</h2>
         <p>Summaries &amp; Chat is an optional local add-on. Generate structured summaries from any recording using formats tailored to the recording type.</p>
       </div>
       <div class="summary-showcase">
@@ -385,7 +425,7 @@
   <section class="section" id="chat">
     <div class="wrap feature chat-feature">
       <div class="feature-copy" data-motion-copy>
-        <h2>Ask questions with verified citations.</h2>
+        <h2>Ask questions about your recordings.</h2>
         <p>Ask across all recordings, filter by tag or date, or open a single recording from History with <strong>Ask in Chat</strong>.</p>
         <p>AvaNevis saves threads on your disk and checks every citation against your transcripts. Select a citation to jump straight to that passage and timestamp.</p>
         <p>Local models load on demand when search finds matching passages, and unload when idle or when you click <strong>Unload</strong>.</p>
@@ -546,7 +586,7 @@
   <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head" data-motion-copy>
-        <h2>Before you install</h2>
+        <h2>Frequently asked questions</h2>
       </div>
       <div class="faq-list">
         <details>
@@ -572,6 +612,38 @@
         <details>
           <summary>Can I transcribe offline?</summary>
           <p>Yes. After you download the model, recording, transcription and search work offline. Installed add-ons also run locally. AvaNevis uses the network for model downloads, optional add-on setup and update checks.</p>
+        </details>
+        <details>
+          <summary>What is Summaries &amp; Chat?</summary>
+          <p>Summaries &amp; Chat is an optional add-on that uses a local language model to summarise recordings and answer questions about them.</p>
+        </details>
+        <details>
+          <summary>Do summaries and chat run on my computer?</summary>
+          <p>Yes. Summaries and chat run locally after you install the add-on and a model. Setup requires additional downloads.</p>
+        </details>
+        <details>
+          <summary>Which local language models can I use?</summary>
+          <p>Choose from the models listed in the Summaries section. Model availability depends on your computer and its available memory.</p>
+        </details>
+        <details>
+          <summary>Does Summaries &amp; Chat require a GPU?</summary>
+          <p>Requirements depend on your computer and the model. On Linux, Summaries &amp; Chat requires a compatible NVIDIA GPU and managed CUDA. There is no CPU or cloud fallback on Linux.</p>
+        </details>
+        <details>
+          <summary>What can a meeting summary include?</summary>
+          <p>A meeting summary can include topics, decisions and action items, with timestamps linked to the transcript. Its contents depend on the recording.</p>
+        </details>
+        <details>
+          <summary>Which languages can I use for summaries?</summary>
+          <p>Summaries are available in English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean and Portuguese. Model and hardware requirements still apply.</p>
+        </details>
+        <details>
+          <summary>Can I ask questions about more than one recording?</summary>
+          <p>Yes. Chat can search across recordings, filter by tag or date, or focus on one recording.</p>
+        </details>
+        <details>
+          <summary>How can I check a chat answer?</summary>
+          <p>Select a citation to open the transcript passage and timestamp. Review the answer against the source recording and transcript.</p>
         </details>
         <details>
           <summary>Do I need Summaries &amp; Chat to search a transcript?</summary>
