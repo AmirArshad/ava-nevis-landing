@@ -4,7 +4,7 @@
 
 Record your microphone and computer audio, or import a file. AvaNevis transcribes it on your device. Free for Windows, macOS and Linux. No audio uploads.
 
-Transcription uses Whisper on your device. Optional Summaries & Chat uses local language models to summarise recordings and answer questions about them. It offers 11 local models and 11 summary languages. The add-on requires compatible hardware and additional downloads; on Linux it requires a compatible NVIDIA GPU and managed CUDA. Transcripts export as Markdown, text, JSON, SRT and VTT. The app is free under the MIT licence.
+Transcription uses Whisper on your device. Optional Summaries & Chat uses local large language models (LLMs) to summarise recordings and answer questions about them. It offers 11 local models and 11 summary languages. The add-on requires compatible hardware and additional downloads; on Linux it requires a compatible NVIDIA GPU and managed CUDA. Transcripts export as Markdown, text, JSON, SRT and VTT. The app is free under the MIT licence.
 
 - [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, privacy details, SHA-256 hashes and FAQ.
 
@@ -13,7 +13,7 @@ Transcription uses Whisper on your device. Optional Summaries & Chat uses local 
 - [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.exe): Windows 10 and 11, x64. Installer, 265 MiB.
 - [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.dmg): macOS 15 and later, Apple Silicon. Disk image, 944 MiB.
 - [macOS (.zip)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.zip): macOS 15 and later, Apple Silicon. Alternate archive, 913 MiB.
-- [Linux Core Beta (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.AppImage): x86_64, 380 MiB. Supported on Omarchy 4 and CachyOS with Hyprland/Wayland and PipeWire. Other distributions and desktops are experimental.
+- [Linux Core Beta (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.AppImage): x86_64, 380 MiB. Supported on Omarchy 4 and CachyOS with Hyprland/Wayland and PipeWire. Vanilla Arch Linux and other distributions and desktops are experimental.
 - [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.deb): x86_64, 281 MiB, experimental.
 - [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.pkg.tar.zst): Arch, CachyOS and Omarchy, 344 MiB.
 - [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
