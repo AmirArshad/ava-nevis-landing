@@ -4,7 +4,7 @@
 
 Record your microphone and computer audio, or import a file. AvaNevis transcribes it on your device. Free for Windows, macOS and Linux. No audio uploads.
 
-Transcription uses Whisper on your device. Optional Summaries & Chat offers 11 local models and 11 summary languages. Transcripts export as Markdown, text, JSON, SRT and VTT. The app is free under the MIT licence.
+Transcription uses Whisper on your device. Optional Summaries & Chat uses local language models to summarise recordings and answer questions about them. It offers 11 local models and 11 summary languages. The add-on requires compatible hardware and additional downloads; on Linux it requires a compatible NVIDIA GPU and managed CUDA. Transcripts export as Markdown, text, JSON, SRT and VTT. The app is free under the MIT licence.
 
 - [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, privacy details, SHA-256 hashes and FAQ.
 
@@ -36,7 +36,7 @@ Transcription uses Whisper on your device. Optional Summaries & Chat offers 11 l
 
 ## FAQ
 
-- [Before you install](https://avanevis.com/#faq): file imports, audio uploads, platform requirements, download sizes, installer warnings, offline use, transcript search and deletion.
+- [Frequently asked questions](https://avanevis.com/#faq): imports, offline use, local models, summary languages, chat citations, hardware requirements, transcript search and deletion.
 
 ## Optional
 
