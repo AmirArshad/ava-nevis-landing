@@ -6,7 +6,7 @@ Record your microphone and computer audio, or import a file. AvaNevis transcribe
 
 ## Transcribe audio on your own computer.
 
-Record meetings or import a WAV, MP3 or Opus file. Transcribe on your computer, with optional local summaries and chat.
+A free offline audio transcriber for meetings and recordings. Import a WAV, MP3 or Opus file, or record on your computer.
 
 Sample transcript from AvaNevis, “Project planning”:
 
@@ -57,7 +57,7 @@ In the illustrative rename, Speaker 1 becomes Alex at 00:00 and 01:04. Speaker 2
 
 ## Summarise recordings with a local model.
 
-Summaries & Chat is an optional local add-on. Generate structured summaries from any recording using formats tailored to the recording type, such as Topics, Decisions and Action items for meetings, with timestamps linked back to the transcript.
+Summaries & Chat is an optional local AI add-on. Use a local large language model (LLM) to summarise a transcript using a format for the recording type. Meeting summaries can include Topics, Decisions and Action items, with timestamps linked back to the transcript.
 
 The 11 summary languages are English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean and Portuguese.
 
@@ -90,7 +90,7 @@ macOS 15 and later, Apple Silicon. Ad-hoc signed app. macOS may ask you to appro
 - AvaNevis-Setup-0.4.1.dmg, 944 MiB. SHA-256: b88ed5c6f4f3bb33e9930eb5016f9a51063237bc757ffecaf5b8463ef27ba364. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.dmg
 - AvaNevis-Setup-0.4.1.zip, 913 MiB, alternate. SHA-256: 55f17f86fcbe031685655492f1a0e6795b1150e547182774c158c8218cee4135. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.zip
 
-Linux (Core Beta), x86_64. Omarchy 4 and CachyOS on Hyprland with Wayland and PipeWire are supported. Other Linux desktops and distributions are experimental.
+Linux (Core Beta), x86_64. Omarchy 4 and CachyOS on Hyprland with Wayland and PipeWire are supported. Vanilla Arch Linux and other Linux desktops and distributions are experimental.
 
 - AvaNevis-Setup-0.4.1.AppImage, 380 MiB. SHA-256: dbed57ffb315a38777cf331ad9d64c35418c95aea3a7e7ef4a8f98562a9e7692. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.AppImage
 - AvaNevis-Setup-0.4.1.deb, 281 MiB, experimental. SHA-256: a776d8c6c10f4fd18eec706a800d22022ccad74d4079c3b1c74bdaae5e3f6abe. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.deb
