@@ -6,7 +6,7 @@ Record your microphone and computer audio, or import a file. AvaNevis transcribe
 
 ## Transcribe audio on your own computer.
 
-A free offline audio transcriber for meetings and recordings. Import a WAV, MP3 or Opus file, or record on your computer.
+Record meetings or import a WAV, MP3 or Opus file. AvaNevis transcribes audio offline on your computer.
 
 Sample transcript from AvaNevis, “Project planning”:
 
@@ -57,7 +57,7 @@ In the illustrative rename, Speaker 1 becomes Alex at 00:00 and 01:04. Speaker 2
 
 ## Summarise recordings with a local model.
 
-Summaries & Chat is an optional local AI add-on. Use a local large language model (LLM) to summarise a transcript using a format for the recording type. Meeting summaries can include Topics, Decisions and Action items, with timestamps linked back to the transcript.
+Summaries & Chat is an optional add-on. Use a local large language model (LLM) to summarise a transcript in a format suited to the recording. Meeting summaries can include Topics, Decisions and Action items, with timestamps linked back to the transcript.
 
 The 11 summary languages are English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean and Portuguese.
 
