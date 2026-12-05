@@ -175,7 +175,11 @@ test('internal links and asset references resolve', async () => {
 
     for (const match of html.matchAll(/href="([^"]+)"/g)) {
       const href = match[1];
-      if (/^(https?:)?\/\//.test(href) || href.startsWith('mailto:')) {
+      if (href.startsWith('mailto:')) {
+        assert.match(href, /^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/, `${page}: valid email link: ${href}`);
+        continue;
+      }
+      if (/^(https?:)?\/\//.test(href)) {
         assert.ok(/^https:\/\//.test(href), `${page}: external link uses https: ${href}`);
         continue;
       }
