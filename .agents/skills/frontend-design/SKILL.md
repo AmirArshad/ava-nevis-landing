@@ -12,6 +12,16 @@ metadata:
 
 This copy is adapted for AvaNevis: the project AGENTS.md and the `brand-avanevis`, `landing-page-design`, `emil-design-eng`, and `writing-guidelines` skills take precedence where their requirements conflict with this guidance. In particular, retain the prescribed self-hosted fonts, brand tokens, static stack, animation slots, and no-third-party-requests rule.
 
+## Working with the existing site
+
+Start with the current layout, typography, spacing, interactions, and tone. Preserve established patterns unless the request or a demonstrated problem calls for changing them. Use the options below to improve the requested work, not as a reason to redesign unrelated areas.
+
+Spend visual emphasis deliberately. Keep surrounding elements restrained, and add decoration or motion only when it serves the content or clarifies an action. Labels, dividers, and numbering should convey real structure or meaning.
+
+Write from the visitor's perspective. Keep action names consistent throughout a flow, describe what controls do, and make errors and empty states explain what happened and what to do next. Follow `writing-guidelines` for site copy.
+
+Treat the numerical design suggestions and example compositions below as starting points, not requirements. Existing project patterns, the brief, accessibility, and the user's request take precedence. Apply the checklist in that context; it is not a mandate to change unrelated parts of the site.
+
 Strong web design commits to an unmistakable visual point of view, opens with a
 first screen tailored to the page's true purpose, and lets **typography,
 proportion, color, imagery, and motion** carry the entire experience rather than
@@ -51,11 +61,13 @@ finishing.
         surface, primary text, muted text (meeting WCAG AA `4.5:1` contrast),
         and one deliberate accent. Reserve extra status colors for genuine
         interactive or semantic state.
--   **Typography with strict 3-size body discipline & above-the-fold freedom**:
-    -   Use **at most 2 font families** across the project: either **1 versatile
+-   **Typography with a coherent scale & above-the-fold freedom**:
+    -   For a new design without established type rules, consider **up to 2 font
+        families**: either **1 versatile
         sans family across weights** or a purposeful **2-font pairing** loaded
         cleanly via `<link rel="preconnect">`, `@font-face`, or `next/font`. Do
-        **not** add a 3rd monospace font for prices, timers, or counts - use
+        **not** add a 3rd monospace font solely for prices, timers, or counts;
+        consider
         `font-variant-numeric: tabular-nums` on your body font unless building a
         code, documentation, or terminal tool.
     -   **Intentional typeface selection**: Choose typefaces that fit the
@@ -63,16 +75,14 @@ finishing.
         brief to a display serif paired with a generic sans; geometric,
         neo-grotesk, or expressive sans display faces can be the stronger
         primary choice.
-    -   Lock **at most 3 font sizes across the body of the page** (e.g.,
+    -   Consider a compact scale of **3 font sizes across the body of the page**
+        (e.g.,
         `--text-heading`, `--text-body`, `--text-sm`, or 3 consistent utility
         scale steps), differentiating subheadings (`<h3>`), buttons, and labels
         via **weight, font family, and text color** rather than inventing
-        intermediate `20px-24px` steps (allow a 4th compact step only when the
-        user explicitly requests a dense dashboard or multi-column data table).
-        **Above-the-fold hero display type (or the page's primary `<h1>`) and
-        the navbar brand wordmark do not count against this 3-size limit**, so
-        give them bold, architectural scale, while **never placing tiny `< 13px`
-        (`0.8125rem`) text above the fold**.
+        unnecessary intermediate steps. Use additional sizes when the content or
+        established design calls for them. Give hero and wordmark type an
+        appropriate scale and keep text legible above the fold.
     -   **Keep body prose & lists at one consistent scale**: Render all body
         paragraphs and body bullet/numbered lists at the same body scale - do
         not split consecutive paragraphs into an oversized `.lead` paragraph
@@ -92,8 +102,9 @@ finishing.
     banner. Let bold masthead/title proportion, crisp grid tension, and lead
     imagery carry the opening viewport instead.
 -   **When a page calls for a hero (brands, products, storefronts, events,
-    portfolios, long-form stories), abandon the `50/50` split template**: Do
-    **not** split the opening hero into a two-column `left-aligned H1 + long
+    portfolios, long-form stories), consider alternatives to the `50/50` split
+    template**: Avoid mechanically splitting the opening hero into a two-column
+    `left-aligned H1 + long
     paragraph + button + underlined link + horizontal rule + 3-4 bottom stat
     columns` beside a right-hand media box. Trapping `<h1>` in a half-width
     column shrinks its presence and makes every site read like the same
@@ -102,8 +113,9 @@ finishing.
 -   **Keep hero copy razor-sharp so scale can lead**: On hero-led pages, let
     oversized display type (`clamp(3.5rem, 7.5vw, 8rem)` with tight `0.9-1.0`
     line-height when word count allows) or full-bleed imagery do the heavy
-    lifting. Pair the `<h1>` with **at most 1-2 short lines of supporting copy
-    (`<= 25` words)** and one clear primary action (or an immediate interactive
+    lifting. Pair the `<h1>` with **1-2 short lines of supporting copy
+    (around `25` words or fewer when appropriate)** and one clear primary action
+    (or an immediate interactive
     canvas) - **never** append a `3-4` item KPI/spec footer strip or horizontal
     divider row to the bottom of the hero.
 -   **Sample hero spatial directions (adapt, combine, or invent freely - never
@@ -209,16 +221,12 @@ finishing.
 1.  **Audit your code and copy against every item before finishing**:
     -   [ ] **Opening format fit**: Content/workspace formats (news, blogs,
         docs, dashboards, tools, resumes) open directly into live content with
-        zero marketing hero banner; hero-led pages use a bold non-split
-        composition bleeding to `y = 0` with `<= 25` words of supporting copy,
-        one primary action, and no bottom KPI/spec strip.
-    -   [ ] **Typography discipline**: At most `2` font families (`tabular-nums`
-        instead of a 3rd monospace font unless building a code, documentation,
-        or terminal tool), at most `3` distinct body font-size steps below the
-        hero (`4` only when a dense dashboard/table was requested; hero `<h1>`
-        and navbar brand wordmark exempt), consistent body sizing across all
-        paragraphs and lists, sentence-case UI labels, and zero `< 13px`
-        (`0.8125rem`) text above the fold.
+        zero marketing hero banner; hero-led pages use a composition and amount of
+        supporting copy suited to the brief and existing site, with clear actions
+        and no decorative spec strip.
+    -   [ ] **Typography discipline**: Follow established typefaces and scales;
+        use a coherent hierarchy, readable body text, and sentence-case labels.
+        Check that text remains legible at every viewport.
     -   [ ] **Zero decorative UI clutter**: Sections start directly with
         `<h1>`/`<h2>` (zero eyebrow kickers), zero decorative non-interactive
         chips, badges, or category tags of any shape (rounded or
@@ -241,7 +249,7 @@ finishing.
         viewport height) and `390x844` mobile views**, and inspect the rendered
         screenshots directly.
     -   Verify single-line desktop navigation, clean scrolled header separation,
-        zero text/visual collisions, sustained visual ambition and 3-size body
-        hierarchy all the way to the footer, and zero horizontal overflow or
+        zero text/visual collisions, a consistent visual hierarchy all the way to
+        the footer, and zero horizontal overflow or
         clipped display words on desktop and mobile. Apply any fixes in a single
         focused pass.
