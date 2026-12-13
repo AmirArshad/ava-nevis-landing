@@ -5,6 +5,8 @@
   "scripts": {
     "check:responsive": "node scripts/check-responsive.mjs",
     "serve": "node scripts/serve.mjs",
+    "sponsors:disable": "node scripts/toggle-sponsors.mjs disable",
+    "sponsors:enable": "node scripts/toggle-sponsors.mjs enable",
     "test": "node --test tests/site.test.mjs"
   },
   "type": "module",

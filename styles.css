@@ -381,6 +381,30 @@ code {
   }
 }
 
+.nav-sponsor {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.nav-sponsor:hover {
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--surface);
+}
+
+@media (min-width: 1024px) {
+  .nav-sponsor {
+    display: inline-flex;
+  }
+}
+
 .nav-github {
   display: none;
   align-items: center;
@@ -1458,6 +1482,12 @@ html.js .mobile-menu.is-open {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+}
+
+.os-sponsors {
+  margin-top: var(--space-4);
+  color: var(--ink-2);
+  font-size: 15px;
 }
 
 /* FAQ */
