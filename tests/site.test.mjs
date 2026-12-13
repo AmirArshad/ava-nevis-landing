@@ -174,9 +174,13 @@ test('header navigation is in top-to-bottom page order without duplicate downloa
 
     const mobileMenu = html.match(/<nav class="mobile-menu"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
     const mobileHrefs = [...mobileMenu.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    const expectedMobile = [...expected.map((h) => prefix + h), 'https://github.com/AmirArshad/ava-nevis'];
+    if (mobileHrefs.includes('https://github.com/sponsors/AmirArshad')) {
+      expectedMobile.push('https://github.com/sponsors/AmirArshad');
+    }
     assert.deepEqual(
       mobileHrefs,
-      [...expected.map((h) => prefix + h), 'https://github.com/AmirArshad/ava-nevis'],
+      expectedMobile,
       `${page}: #mobile-menu order`
     );
   }
@@ -574,4 +578,33 @@ test('0.5.0 preview describes local processing and the active model tiers', asyn
   assert.match(html, /Mute mic.*Mute desktop/);
   assert.match(html, /Developer ID signed and Apple notarized/);
   assert.doesNotMatch(html, /releases\/download\/v0\.5\.0/);
+});
+
+test('GitHub Sponsors placements are either cleanly inactive or cleanly active', async () => {
+  const sponsorsUrl = 'https://github.com/sponsors/AmirArshad';
+  const allPages = ['index.html', 'privacy.html', '404.html', ...COMPARE_FILES];
+  const indexHtml = await read('index.html');
+  const active = indexHtml.includes(sponsorsUrl);
+
+  for (const page of allPages) {
+    const html = await read(page);
+    const expectedMarkers = page === 'index.html'
+      ? ['<!-- sponsors:nav -->', '<!-- sponsors:mobile-nav -->', '<!-- sponsors:open-source -->', '<!-- sponsors:footer -->']
+      : ['<!-- sponsors:nav -->', '<!-- sponsors:mobile-nav -->', '<!-- sponsors:footer -->'];
+    const sponsorMatches = html.match(new RegExp(sponsorsUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || [];
+
+    if (active) {
+      for (const marker of expectedMarkers) {
+        assert.ok(!html.includes(marker), `${page}: no leftover ${marker} when active`);
+      }
+      assert.equal(sponsorMatches.length, expectedMarkers.length, `${page}: exact sponsor link count when active`);
+      assert.ok(html.includes(`class="nav-sponsor" href="${sponsorsUrl}" target="_blank" rel="noopener">Sponsor</a>`), `${page}: nav sponsor link`);
+      assert.ok(html.includes(`href="${sponsorsUrl}" target="_blank" rel="noopener">Support AvaNevis</a>`), `${page}: canonical Support AvaNevis label`);
+    } else {
+      assert.equal(sponsorMatches.length, 0, `${page}: zero sponsor links while inactive`);
+      for (const marker of expectedMarkers) {
+        assert.ok(html.includes(marker), `${page}: marker present (${marker})`);
+      }
+    }
+  }
 });
