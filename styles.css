@@ -655,27 +655,6 @@ html.js .mobile-menu.is-open {
   object-fit: contain;
 }
 
-.stage-record {
-  display: grid;
-  align-content: center;
-  gap: var(--space-6);
-}
-
-/* Detail of the two mute controls in the full recording capture. */
-.stage-detail {
-  position: relative;
-  aspect-ratio: 850 / 96;
-  overflow: hidden;
-}
-
-.stage-record .stage-detail img {
-  position: absolute;
-  max-width: none;
-  width: 149.65%;
-  left: -46%;
-  top: -235%;
-}
-
 .stage-frame,
 .app-specimen picture {
   display: block;
