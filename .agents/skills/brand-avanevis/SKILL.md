@@ -5,7 +5,7 @@ description: The AvaNevis brand source of truth for the landing page. Use whenev
 
 # Brand: AvaNevis
 
-AvaNevis is a free, open-source local audio recorder and transcription app for Windows, macOS and Linux (Core Beta). The landing page must look like the app: a calm, local-first recording workspace. Dark only. The colour theme must match the app and its logo.
+AvaNevis is a free, open-source local audio recorder and transcription app for Windows, macOS and Linux. The landing page must look like the app: a calm, local-first recording workspace. Dark only. The colour theme must match the app and its logo.
 
 Canonical one-liner: "Local audio recorder and transcription app for microphone, desktop audio, and audio files."
 
@@ -104,7 +104,7 @@ Application rules:
 - Product name is **AvaNevis**. macOS display name is "AvaNevis Audio Recorder & Transcriber".
 - House copy rule from the app: use `recording` / `audio` / `Summaries & Chat` in plain copy. Keep `meetings.json`, `meeting_*` and `AI sidecars` internal. Use `summaries and speaker labels` for the last term.
 - Privacy posture, stated plainly: recording, transcription, speaker identification, summaries, and Chat run locally. No telemetry, no background audio uploads, no account required. First-Time Setup downloads the default transcription model. Optional add-ons and their models are downloaded when you start setup. Update checks also use the network.
-- Platforms: Windows 10/11 x64, macOS 15 or later on Apple Silicon, Linux x86_64 (Core Beta).
+- Platforms: Windows 10/11 x64, macOS 15 or later on Apple Silicon, Linux x86_64 (Arch-based distributions primary and tested; other Linux distributions untested).
 - Download links point at the GitHub release: https://github.com/AmirArshad/ava-nevis/releases/latest
 - Never invent facts. Prices, guarantees, statistics, customer counts and testimonials come from a real source; a missing fact is a marked placeholder such as `{{price}}`, never an invention.
 

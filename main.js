@@ -289,7 +289,7 @@
     },
     linux: {
       label: 'Linux',
-      note: 'v0.4.1 · 380 MiB AppImage · Linux x86_64, Core Beta'
+      note: 'v0.4.1 · 380 MiB AppImage · Linux x86_64 (Arch-based primary)'
     }
   };
 
