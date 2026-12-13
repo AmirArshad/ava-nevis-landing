@@ -142,9 +142,6 @@ On Windows, the unsigned installer may trigger a SmartScreen warning. On macOS, 
 Which languages can I transcribe?
 Parakeet v3 automatically recognises 25 European languages in the v0.5.0 preview. You can still read, search and export your existing Whisper transcripts.
 
-Do I need a token to identify speakers?
-No. Once you install Speakrs in the v0.5.0 preview, you can label speakers offline without a token.
-
 Can I transcribe offline?
 Yes. Download the transcription model first, then disconnect to record, transcribe and search. Install any optional add-ons and their models before you go offline.
 
