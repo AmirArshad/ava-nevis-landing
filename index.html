@@ -213,8 +213,8 @@
   <section class="hero" id="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 data-motion-copy>Transcribe and summarise meetings on your own computer.</h1>
-        <p class="hero-sub" data-motion-copy>AvaNevis records your microphone and desktop on separate tracks and transcribes the audio offline. Use local AI to ask questions across recordings and check answers against verified transcript citations.</p>
+        <h1>Transcribe and summarise meetings on your own computer.</h1>
+        <p class="hero-sub">AvaNevis records your microphone and desktop on separate tracks and transcribes the audio offline. Use local AI to ask questions across recordings and check answers against verified transcript citations.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" id="hero-download" href="#download" data-download-cta>Choose a desktop download</a>
           <p class="download-note" data-download-note>v0.4.1 · Windows, macOS and Linux (Core Beta)</p>
@@ -223,10 +223,30 @@
       </div>
       <div id="hero-animation" data-anim="hero">
         <figure class="hero-specimen">
-          <picture data-motion-image>
-            <source media="(max-width: 767px)" srcset="assets/hero-history-mobile.png" width="584" height="515">
-            <img src="assets/hero-history-desktop.png" alt="AvaNevis History view showing the Project planning recording on the Transcript tab, with timestamped turns from Speaker 1 and Speaker 2" width="664" height="701" fetchpriority="high" decoding="async">
-          </picture>
+          <div class="stage-controls" role="group" aria-label="AvaNevis views" hidden>
+            <button type="button" aria-pressed="true"><span>01</span> Transcript</button>
+            <button type="button" aria-pressed="false"><span>02</span> Record</button>
+            <button type="button" aria-pressed="false"><span>03</span> Summary</button>
+            <button type="button" aria-pressed="false"><span>04</span> Chat</button>
+          </div>
+          <div class="stage-frame">
+            <picture data-caption="Sample transcript from AvaNevis">
+              <source media="(max-width: 767px)" srcset="assets/hero-history-mobile.png" width="584" height="515">
+              <img src="assets/hero-history-desktop.png" alt="AvaNevis History view showing the Project planning recording on the Transcript tab, with timestamped turns from Speaker 1 and Speaker 2" width="664" height="701" fetchpriority="high" decoding="async">
+            </picture>
+            <div class="stage-record" data-caption="Microphone and desktop audio" aria-hidden="true">
+              <img src="assets/record-screen.png" alt="AvaNevis recording with separate Mute mic and Mute desktop controls" width="1272" height="650" fetchpriority="low" decoding="async">
+              <div class="stage-detail"><img src="assets/record-screen.png" alt="" width="1272" height="650" fetchpriority="low" decoding="async"></div>
+            </div>
+            <picture data-caption="Project planning summary" aria-hidden="true">
+              <source media="(max-width: 767px)" srcset="assets/summary-panel-mobile.png" width="582" height="628">
+              <img src="assets/summary-panel-desktop.png" alt="Project planning summary with topics and decisions" width="664" height="725" fetchpriority="low" decoding="async">
+            </picture>
+            <picture data-caption="Chat with a verified citation" aria-hidden="true">
+              <source media="(max-width: 767px)" srcset="assets/chat-workspace-mobile.png" width="572" height="381">
+              <img src="assets/chat-workspace-desktop.png" alt="Chat answer citing Speaker 2 at 00:32" width="690" height="505" fetchpriority="low" decoding="async">
+            </picture>
+          </div>
           <figcaption>Sample transcript from AvaNevis</figcaption>
           <div class="sr-only">
             <p>Sample transcript from AvaNevis, Project planning:</p>
@@ -320,8 +340,8 @@
       <figure class="capture-diagram" id="record-animation" data-anim="record">
         <div class="capture-live">
           <strong>While recording</strong>
-          <div class="capture-track"><span>Microphone</span><span>Written to disk</span></div>
-          <div class="capture-track"><span>Computer audio</span><span>Written to disk</span></div>
+          <div class="capture-track"><span>Microphone</span><span class="wave" aria-hidden="true"></span><span>Written to disk</span></div>
+          <div class="capture-track"><span>Computer audio</span><span class="wave" aria-hidden="true"></span><span>Written to disk</span></div>
         </div>
         <div class="capture-stop"><span>Stop recording</span></div>
         <div class="capture-mix"><strong>After recording</strong><span>Both tracks mix into one recording</span></div>

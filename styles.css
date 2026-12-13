@@ -264,6 +264,16 @@ code {
   transition: border-color 160ms ease;
 }
 
+.site-nav::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--read, 0));
+  transform-origin: left;
+}
+
 .site-nav.is-scrolled {
   background: var(--bg);
   border-bottom-color: var(--line-soft);
@@ -576,7 +586,97 @@ html.js .mobile-menu.is-open {
   margin: 0;
 }
 
-.hero-specimen picture,
+.stage-controls:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.stage-controls button {
+  position: relative;
+  min-height: 52px;
+  padding: 0 0 var(--space-2);
+  text-align: left;
+  font: 600 0.875rem/1.4 var(--font-body);
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  cursor: pointer;
+}
+
+.stage-controls span {
+  display: block;
+  color: var(--ink-3);
+  font: 500 0.75rem/1.5 var(--font-mono);
+}
+
+.stage-controls [aria-pressed="true"],
+.stage-controls [aria-pressed="true"] span {
+  color: var(--accent);
+}
+
+.stage-controls i {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage-controls button:hover { color: var(--accent-hover); }
+}
+
+.stage-frame {
+  position: relative;
+  aspect-ratio: 584 / 515;
+}
+
+@media (min-width: 768px) {
+  .stage-frame { aspect-ratio: 664 / 701; }
+  .stage-controls span { display: inline; margin-right: var(--space-1); }
+  .stage-controls button { min-height: 44px; font-size: 1rem; }
+}
+
+.stage-frame > * {
+  position: absolute;
+  inset: 0;
+}
+
+.stage-frame [aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage-frame picture img {
+  height: 100%;
+  object-fit: contain;
+}
+
+.stage-record {
+  display: grid;
+  align-content: center;
+  gap: var(--space-6);
+}
+
+/* Detail of the two mute controls in the full recording capture. */
+.stage-detail {
+  position: relative;
+  aspect-ratio: 850 / 96;
+  overflow: hidden;
+}
+
+.stage-record .stage-detail img {
+  position: absolute;
+  max-width: none;
+  width: 149.65%;
+  left: -46%;
+  top: -235%;
+}
+
+.stage-frame,
 .app-specimen picture {
   display: block;
   border: 1px solid var(--line);
@@ -878,6 +978,7 @@ html.js .mobile-menu.is-open {
 }
 
 .outputs [role="tablist"] {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
 }
@@ -898,18 +999,16 @@ html.js .mobile-menu.is-open {
   color: var(--accent);
 }
 
-.outputs [role="tab"]::after {
+.outputs [role="tablist"]::after {
   content: "";
   position: absolute;
-  inset: auto 0 -2px;
+  inset: 0 auto auto 0;
+  width: 1px;
   height: 2px;
   background: var(--accent);
-  transform: scaleX(0);
+  transform: translateX(var(--tab-x)) translateY(var(--tab-y)) scaleX(var(--tab-width));
   transform-origin: left;
-}
-
-.outputs [aria-selected="true"]::after {
-  transform: scaleX(1);
+  pointer-events: none;
 }
 
 .outputs small {
@@ -924,7 +1023,19 @@ html.js .mobile-menu.is-open {
   border-top: 1px solid var(--line);
 }
 
+/* Let the tallest specimen reserve space even when another tab is open. */
+.outputs:has([role="tablist"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.output-panel[role="tabpanel"][hidden] {
+  display: block;
+  visibility: hidden;
+}
+
 .output-panel[role="tabpanel"] {
+  grid-area: 2 / 1;
   border: 0;
   min-height: 15rem;
 }
@@ -1045,7 +1156,7 @@ html.js .mobile-menu.is-open {
 
 .capture-track {
   display: grid;
-  grid-template-columns: auto minmax(12px, 1fr) auto;
+  grid-template-columns: 8em minmax(12px, 1fr) auto;
   gap: var(--space-2);
   align-items: center;
   margin: var(--space-2) 0;
@@ -1053,17 +1164,18 @@ html.js .mobile-menu.is-open {
   font-size: 0.875rem;
 }
 
-.capture-track::before {
-  content: "";
-  grid-column: 2;
-  grid-row: 1;
-  border-top: 1px solid var(--accent);
+.wave {
+  display: flex;
+  gap: 3px;
+  height: var(--space-8);
+  align-items: center;
+  overflow: hidden;
+  color: var(--accent);
 }
 
-.capture-track span:first-child {
-  grid-column: 1;
-  grid-row: 1;
-}
+.capture-track:last-child .wave { color: var(--teal); }
+.wave:empty { background: currentColor; height: 2px; }
+.wave i { flex: 0 0 2px; background: currentColor; }
 
 .capture-stop {
   padding: var(--space-2) 0;
@@ -1678,29 +1790,31 @@ html.js .mobile-menu.is-open {
 
 
 
-/* Entrances are one-shot accents. The resting layout is always readable. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  :is(.btn, .menu-toggle, .nav-github, .sha-copy, .outputs [role="tab"]):active:not(:focus-visible) {
-    transform: scale(0.98);
+  :is(.btn, .menu-toggle, .nav-github, .sha-copy, .stage-controls button, .outputs [role="tab"]):active:not(:focus-visible) {
+    transform: scale(0.97);
   }
 
-  .outputs [role="tab"] {
+  .stage-controls button, .outputs [role="tab"] {
     transition: transform 120ms var(--ease-out), color 160ms ease;
   }
 
-  .outputs[data-switching] [role="tab"]::after {
-    transition: transform 180ms var(--ease-out);
+  .stage-frame > * {
+    transition: opacity 320ms ease, transform 420ms var(--ease-out);
   }
 
-  .outputs[data-switching] .output-panel {
-    transition: opacity 160ms ease, transform 200ms var(--ease-out);
+  .stage-frame [aria-hidden="true"] { transform: translateX(12px); }
+
+  .outputs[data-switching] [role="tablist"]::after {
+    transition: transform 280ms cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  @starting-style {
-    .outputs[data-switching] .output-panel:not([hidden]) {
-      opacity: 0;
-      transform: translateY(6px);
-    }
+  .outputs[data-switching] .output-panel:not([hidden]) {
+    animation: panel-enter 280ms var(--ease-out);
+  }
+
+  @keyframes panel-enter {
+    from { opacity: 0; transform: translateX(14px); }
   }
 
   .outputs[data-switching] p:target::after {
@@ -1708,56 +1822,58 @@ html.js .mobile-menu.is-open {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: var(--accent);
+    border: 2px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
     opacity: 0;
-    animation: citation 900ms ease-out;
+    animation: citation 1.2s ease-out;
   }
 
   @keyframes citation {
-    0%, 42% { opacity: 0.24; }
+    0%, 45% { opacity: 1; }
     100% { opacity: 0; }
   }
 
   .faq-list details[open]:not(:has(summary:focus-visible)) p {
-    animation: settle 200ms var(--ease-out);
+    animation: panel-enter 200ms var(--ease-out);
   }
 
-  [data-motion-copy].motion-visible {
-    animation: copy-arrive 340ms var(--ease-out) var(--delay, 0ms) backwards;
+  .motion-pending:not(:focus-within, :target) {
+    opacity: 0;
+    transform: translateY(24px);
   }
 
-  .hero [data-motion-copy].motion-visible {
-    --entry-opacity: 0.94;
-    --entry-y: 0px;
-    animation-duration: 260ms;
+  .motion-visible {
+    animation: copy-arrive 520ms var(--ease-out) var(--delay, 0ms) backwards;
   }
 
-  .hero-sub, .privacy-network, .summary-meta-block:nth-child(2) { --delay: 55ms; }
-  .summary-meta-block:nth-child(3) { --delay: 110ms; }
+  .privacy-network, .summary-meta-block:nth-child(2), .flow-sequence li:nth-child(2),
+  .feature figure, .transcribe-sample figure { --delay: 85ms; }
+  .summary-meta-block:nth-child(3), .flow-sequence li:nth-child(3) { --delay: 170ms; }
+  .flow-sequence li:nth-child(4) { --delay: 255ms; }
 
   @keyframes copy-arrive {
-    from { opacity: var(--entry-opacity, 0.72); transform: translate(-8px, var(--entry-y, 6px)); }
+    from { opacity: 0; transform: translate(-6px, 24px); }
     to { opacity: 1; transform: none; }
   }
 
-  [data-motion-image].motion-visible {
-    animation: settle 400ms var(--ease-out);
+  .motion-visible h2 {
+    animation: heading-enter 520ms var(--ease-out) backwards;
   }
 
-  @keyframes settle {
-    from { opacity: 0.65; transform: translateY(8px); }
-    to { opacity: 1; transform: none; }
+  @keyframes heading-enter {
+    from { clip-path: inset(0 0 100%); transform: translateY(16px); }
+    to { clip-path: inset(-10%); transform: none; }
+  }
+
+  figure.motion-visible { animation-name: specimen-enter; }
+
+  @keyframes specimen-enter {
+    from { opacity: 0; transform: scale(0.975) translateY(20px); }
   }
 
   .flow-sequence li.motion-visible {
     position: relative;
-    animation: settle 320ms var(--ease-out) var(--delay, 0ms) backwards;
-  }
-
-  @media (min-width: 768px) {
-    .flow-sequence li:nth-child(2) { --delay: 55ms; }
-    .flow-sequence li:nth-child(3) { --delay: 110ms; }
-    .flow-sequence li:nth-child(4) { --delay: 165ms; }
+    border-color: transparent;
   }
 
   .flow-sequence li.motion-visible::before,
@@ -1768,46 +1884,33 @@ html.js .mobile-menu.is-open {
     height: 1px;
     background: var(--accent);
     transform-origin: left;
-    opacity: 0;
-    animation: trace 420ms var(--ease-out) var(--delay, 0ms) backwards;
+    animation: draw 640ms var(--ease-out) var(--delay, 0ms) backwards;
   }
 
-  @keyframes trace {
-    from { transform: scaleX(0); opacity: 1; }
-    55% { transform: scaleX(1); opacity: 1; }
-    to { transform: scaleX(1); opacity: 0; }
+  @keyframes draw {
+    from { transform: scaleX(0); }
   }
 
-  /* The two writes share a start and finish, with independent pulses between. */
-  .capture-diagram.motion-visible .capture-track::before {
-    transform-origin: left;
-    animation: write-track 680ms linear;
+  [data-meter] .wave i {
+    animation: amplitude 1s ease-in-out infinite paused;
   }
 
-  .capture-track:last-child { --first-level: 0.35; --second-level: 1; }
+  [data-playing] .wave i { animation-play-state: running; }
 
-  @keyframes write-track {
-    from { transform: scaleX(0.08); opacity: 0.5; }
-    30% { transform: scaleX(0.43); opacity: var(--first-level, 1); }
-    48% { transform: scaleX(0.51); opacity: var(--second-level, 0.45); }
-    74% { transform: scaleX(0.86); opacity: var(--first-level, 1); }
-    to { transform: scaleX(1); opacity: 1; }
+  @keyframes amplitude {
+    0%, 100% { transform: scaleY(0.25); }
+    25% { transform: scaleY(1); }
+    60% { transform: scaleY(0.15); }
+    80% { transform: scaleY(0.7); }
   }
 
-  .capture-diagram.motion-visible .capture-stop {
-    animation: settle 260ms var(--ease-out) 580ms backwards;
+  .transcribe-sample .motion-visible .sample-turn {
+    --delay: 160ms;
+    animation: copy-arrive 520ms var(--ease-out) var(--delay) backwards;
   }
 
-  .capture-diagram.motion-visible .capture-mix {
-    animation: settle 320ms var(--ease-out) 740ms backwards;
-  }
-
-  .transcribe-sample .sample-turn.motion-visible {
-    animation: settle 340ms var(--ease-out) var(--delay, 0ms) backwards;
-  }
-
-  .transcribe-sample .sample-turn:nth-child(2) { --delay: 60ms; }
-  .transcribe-sample .sample-turn:nth-child(3) { --delay: 120ms; }
+  .transcribe-sample .motion-visible .sample-turn:nth-child(2) { --delay: 330ms; }
+  .transcribe-sample .motion-visible .sample-turn:nth-child(3) { --delay: 500ms; }
 
   .transcribe-sample .motion-visible .turn-time {
     position: relative;
@@ -1816,32 +1919,50 @@ html.js .mobile-menu.is-open {
 
   .transcribe-sample .motion-visible .turn-time::after {
     inset: auto 0 0;
-    animation-delay: calc(var(--delay, 0ms) + 80ms);
+    height: 2px;
+    animation-delay: calc(var(--delay) + 100ms);
   }
 
   .speaker-example.motion-visible tbody strong {
-    animation: rename 360ms var(--ease-out) 80ms backwards;
+    animation: panel-enter 400ms var(--ease-out) 470ms backwards;
   }
+
+  .speaker-example.motion-visible tbody tr:has(strong) td {
+    position: relative;
+  }
+
+  .speaker-example.motion-visible tbody tr:has(strong) td::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    opacity: 0;
+    transform-origin: left;
+    animation: rename 900ms var(--ease-out) 200ms;
+  }
+
+  .speaker-example.motion-visible tbody tr td:last-child::after { animation-delay: 470ms; }
 
   @keyframes rename {
-    from { opacity: 0.45; transform: translateX(-10px); clip-path: inset(0 95% 0 0); }
-    to { opacity: 1; transform: none; clip-path: inset(0); }
+    from { transform: scaleX(0); opacity: 0.35; }
+    45% { transform: scaleX(1); opacity: 0.28; }
+    to { opacity: 0; }
   }
 
-  #find-animation mark.motion-visible {
+  #find-animation.motion-visible mark {
     position: relative;
     background: transparent;
     color: inherit;
   }
 
-  #find-animation mark.motion-visible::after {
+  #find-animation.motion-visible mark::after {
     content: attr(data-match) / "";
     position: absolute;
     inset: 0;
     color: var(--bg);
     background: var(--accent);
     pointer-events: none;
-    animation: highlight 400ms var(--ease-out);
+    animation: highlight 600ms var(--ease-out) 400ms backwards;
   }
 
   @keyframes highlight {
