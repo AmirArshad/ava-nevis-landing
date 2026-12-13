@@ -84,10 +84,25 @@ Application rules:
 - The lilac accent is the interactive accent everywhere else.
 - Logo assets in the repo: `assets/master-icon.png` (1024px, hero and favicon source), `assets/logo.png` (256px), and `assets/icons/*` sizes as needed.
 
+## Landing page patterns
+
+- Lead the hero with “No bot joins your call.” Follow with what stays on the computer during recording and transcription. Name the audio, transcripts and summaries so the claim leaves room for setup downloads and update checks.
+- Place a one-line compatibility strip below the hero. Name supported call and browser audio sources, then list WAV, MP3 and Opus imports.
+- Show one synthetic recording in a tabbed specimen. Use sentence-case headings `Transcript`, `Speakers`, `Local summary` and `Chat and citations`. Link citations to the matching transcript turns. Render all four panels in reading order before JavaScript adds tabs.
+
+## Product facts for v0.5.0
+
+- Mute the microphone or desktop audio independently during recording. Both tracks stay in sync.
+- The sole transcription engine detects 25 European languages automatically. Check the exact v3 engine identifier in `index.html#transcribe`.
+- Speakrs identifies speakers locally without a token.
+- Summaries & Chat offers 11 curated local models across Compact, Balanced and High-Capability. Check the High-Capability row in `index.html` and its download note for the two-part 35B model.
+- Portable ZIP64 Export saves the recording library with a SHA-256 manifest.
+- AvaNevis disables Electron spellcheck dictionary downloads in every session.
+
 ## Copy rules
 
 - Product name is **AvaNevis**. macOS display name is "AvaNevis Audio Recorder & Transcriber".
-- House copy rule from the app: use `recording` / `audio` / `Summaries & Chat` in plain copy. Internal names (`meetings.json`, `meeting_*`) never appear on the page.
+- House copy rule from the app: use `recording` / `audio` / `Summaries & Chat` in plain copy. Keep `meetings.json`, `meeting_*` and `AI sidecars` internal. Use `summaries and speaker labels` for the last term.
 - Privacy posture, stated plainly: recording, transcription, speaker identification, summaries, and Chat run locally. No telemetry, no background audio uploads, no account required. First-Time Setup downloads the default transcription model. Optional add-ons and their models are downloaded when you start setup. Update checks also use the network.
 - Platforms: Windows 10/11 x64, macOS 15 or later on Apple Silicon, Linux x86_64 (Core Beta).
 - Download links point at the GitHub release: https://github.com/AmirArshad/ava-nevis/releases/latest

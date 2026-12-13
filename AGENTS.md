@@ -16,8 +16,12 @@ Site copy is plain and direct. Rules:
 - No em dashes. Use a period, a comma or a colon.
 - No banned words: easy, simple, quick, very, just, really, simply, supercharge, elevate, seamless, unlock, revolutionize, revolutionise, next-gen, all-in-one, effortless.
 - No metaphors, no consultant jargon, no rhetorical questions, no stock phrases.
-- Use `recording` and `audio` in plain copy. Use `Summaries & Chat` for the feature name. Internal names stay internal.
-- Every claim must match the app repo. The version, download links, sizes, SHA-256 values, model list and platform support come from the release page and the app docs. Never invent a link, a size or a hash.
+- Use `recording` and `audio` in plain copy. Use `Summaries & Chat` for the feature name. Keep internal names out of plain copy. Write `summaries and speaker labels` for `AI sidecars`.
+- Every claim must match the app repo. The version, download links, sizes, SHA-256 values, model list and platform support come from the release page and the app docs. Never invent a link, size or SHA-256 value.
+
+### Pre-release staging
+
+Label preview features by version. While the site still links to the older installer, keep its signing and SmartScreen warnings, first-time model download sizes and privacy policy version scope. Once the new release is tagged and its assets are published, replace the download links, sizes and SHA-256 values together and revise the disclosures for that version.
 
 ## Design
 
@@ -30,7 +34,8 @@ Skills: `.agents/skills/brand-avanevis/` holds the brand tokens and house copy r
 
 ## Structure
 
-- `index.html`: 15 sections with stable ids.
+- `index.html`: keep section ids stable.
+- `compare/`: link the comparison hub from the footer and each tool page from the hub. Keep comparisons out of the top navigation.
 - `privacy.html`: privacy policy, adapted from the app's privacy statements.
 - `styles.css`: design tokens at the top, mobile first, breakpoints at 768, 1024 and 1440px.
 - `main.js`: progressive enhancement only. The page is complete without it.
@@ -45,6 +50,8 @@ The site is built to be found by search engines and AI answer engines. Keep thes
 
 - Titles under 60 characters, descriptions 120 to 160 characters, one self-referential canonical per page, absolute Open Graph image (1200x630 `assets/og-image.png`).
 - Structured data lives in the pages: `SoftwareApplication`, `WebSite` and `Organization` plus `FAQPage` on `index.html`, `WebPage` on `privacy.html`. The FAQPage questions and answers must match the visible FAQ word for word. The test suite checks this.
+- Use `WebPage` and `BreadcrumbList` JSON-LD on the comparison hub and each tool page. Keep both in sync with `sitemap.xml`, `llms.txt` and `llms-full.txt`.
+- On each tool page, explain architectural trade-offs in practical terms, link to primary sources for both tools and include a section on where the other tool fits better.
 - `sitemap.xml` lists every canonical page with absolute URLs and a real `lastmod`. `robots.txt` declares the sitemap and allows the search and AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-Web, PerplexityBot, Google-Extended, CCBot and others). That allowlist is deliberate: it is what lets AI chats cite the site, and it also allows training use. The user can reverse it.
 - `llms.txt` is the curated index for AI crawlers (H1, blockquote summary, H2 sections, absolute links). `llms-full.txt` is the full page content in Markdown, including download sizes and SHA-256 values.
 - When the FAQ changes, update the FAQPage JSON-LD and `llms-full.txt`. When a page is added, update `sitemap.xml`, `llms.txt` and the `lastmod` dates. When the version changes, update the JSON-LD version and the download facts in `llms.txt` and `llms-full.txt`.

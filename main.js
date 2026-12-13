@@ -124,6 +124,66 @@
 
   initSectionMotion();
 
+  /* Build the tabs from the headings so the unenhanced page reads in order. */
+  document.querySelectorAll('.outputs').forEach(function (group) {
+    var panels = Array.from(group.querySelectorAll('.output-panel'));
+    var list = document.createElement('div');
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', group.getAttribute('aria-label'));
+
+    function selectPanel(index) {
+      tabs.forEach(function (tab, i) {
+        var selected = index === i;
+        tab.tabIndex = selected ? 0 : -1;
+        tab.setAttribute('aria-selected', String(selected));
+        panels[i].hidden = !selected;
+      });
+    }
+
+    var tabs = panels.map(function (panel, index) {
+      var heading = panel.querySelector('h3');
+      var tab = document.createElement('button');
+      tab.type = 'button';
+      tab.id = panel.id + '-tab';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      tab.append(...heading.childNodes);
+      heading.remove();
+      list.append(tab);
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      tab.addEventListener('click', function () {
+        selectPanel(index);
+        tab.focus();
+      });
+      tab.addEventListener('keydown', function (event) {
+        var count = panels.length;
+        var next;
+        switch (event.key) {
+          case 'ArrowLeft': next = (index + count - 1) % count; break;
+          case 'ArrowRight': next = (index + 1) % count; break;
+          case 'Home': next = 0; break;
+          case 'End': next = count - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        selectPanel(next);
+        tabs[next].focus();
+      });
+      return tab;
+    });
+    group.prepend(list);
+    selectPanel(0);
+
+    /* Expose the transcript before native fragment navigation moves focus. */
+    group.querySelectorAll('a[href^="#turn-"]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) selectPanel(0);
+      });
+    });
+  });
+
   /* Tailor the destination to the OS family. The ledger lists hardware requirements. */
   var DOWNLOADS = {
     windows: {

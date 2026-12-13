@@ -75,6 +75,11 @@ Banned filler phrases: "revolutionize", "supercharge", "cutting edge", "effortle
 - No periods at the end of list items unless they are full sentences.
 - Bold/description format: `- **Term**: description here` (colon after bold term).
 
+## Release and comparison checks
+
+- For previews, check signing warnings, setup download sizes and privacy scope against the version the download link serves.
+- For comparisons, apply the same criteria to both tools. Cite each claim and name a use case where the other tool fits better.
+
 ## Placeholders
 
 - Text placeholders: `snake_case`, descriptive: `your_access_token_here` (so a reader can double-click to select before pasting).

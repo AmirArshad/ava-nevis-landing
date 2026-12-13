@@ -177,6 +177,20 @@ async function checkWidth(browser, baseUrl, width) {
     if (notFoundOverflow > 0) failures.push(`1440px: 404.html overflows by ${notFoundOverflow}px`);
   }
 
+  for (const slug of ['index', 'otter', 'granola', 'fireflies', 'macwhisper', 'fathom']) {
+    const path = `compare/${slug}.html`;
+    await page.goto(`${baseUrl}/${path}`);
+    const excess = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return Math.max(document.documentElement.scrollWidth - window.innerWidth,
+        ...[...document.querySelectorAll('th, td')].map(cell => cell.scrollWidth - cell.clientWidth));
+    });
+    if (excess > 0) failures.push(`${width}px: ${path} overflows by ${excess}px`);
+    if (slug === 'index' || slug === 'otter') {
+      await page.screenshot({ path: join(SCREENSHOT_DIR, `compare-${slug}-${width}.png`), fullPage: true });
+    }
+  }
+
   if (errors.length > 0) failures.push(`${width}px: console/page errors: ${errors.join('; ')}`);
   if (failedRequests.length > 0) failures.push(`${width}px: failed requests: ${failedRequests.join('; ')}`);
   if (thirdPartyRequests.length > 0) failures.push(`${width}px: third-party requests: ${thirdPartyRequests.join('; ')}`);
