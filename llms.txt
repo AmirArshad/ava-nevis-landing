@@ -26,7 +26,7 @@ Windows SmartScreen may warn you about the unsigned installer. The v0.4.1 macOS 
 ## Features in the v0.5.0 preview
 
 - [How it works](https://avanevis.com/#how-it-works): follow a cited answer back to the sample transcript.
-- [Record](https://avanevis.com/#record): mute microphone or desktop audio independently while recording.
+- [Record](https://avanevis.com/#record): record microphone and desktop audio on separate tracks, mix them on stop, and mute either track live.
 - [Transcribe](https://avanevis.com/#transcribe): Parakeet v3 on your device, with automatic language detection.
 - [Speakers](https://avanevis.com/#speakers): speaker identification with names you can change.
 - [Summaries](https://avanevis.com/#summaries): summary formats, 11 languages and hardware requirements by model.
