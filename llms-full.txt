@@ -39,11 +39,11 @@ In “Project planning”, Speaker 2 promises to collect feedback. Follow the ti
 3. Search. Search for “feedback” to find that passage without installing an add-on.
 4. Export. Save a transcript as text or subtitles, or export your library.
 
-## Mute either track while you record
+## Record both sides on separate tracks
 
-Select Test mic to listen to your microphone for 15 seconds before you start. During recording, select Mute mic or Mute desktop on the waveform.
+AvaNevis writes your microphone and computer audio to disk in parallel, then mixes both tracks into one recording when you stop. If the app closes unexpectedly, it can recover the audio already saved.
 
-AvaNevis keeps both tracks in sync and never saves muted audio. If the app closes unexpectedly, it can recover the audio already on disk. After you stop recording, both tracks mix into one recording.
+Before you start, use Test mic for a 15-second level check. During recording, select Mute mic or Mute desktop on the live waveform to silence either track without losing sync or saving muted audio.
 
 ## Transcribe in 25 European languages
 
