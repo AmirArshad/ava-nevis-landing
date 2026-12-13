@@ -1,6 +1,6 @@
 # AvaNevis
 
-> AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux (Core Beta).
+> AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux.
 
 ## Transcribe and summarise meetings on your own computer.
 
@@ -110,7 +110,7 @@ macOS 15 and later, Apple Silicon. The v0.4.1 app has an ad-hoc signature. macOS
 - AvaNevis-Setup-0.4.1.dmg, 944 MiB. SHA-256: b88ed5c6f4f3bb33e9930eb5016f9a51063237bc757ffecaf5b8463ef27ba364. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.dmg
 - AvaNevis-Setup-0.4.1.zip, 913 MiB, alternate. SHA-256: 55f17f86fcbe031685655492f1a0e6795b1150e547182774c158c8218cee4135. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.zip
 
-On Linux (Core Beta), AvaNevis supports x86_64 on Omarchy 4 and CachyOS with Hyprland, Wayland and PipeWire. Vanilla Arch Linux and other desktops and distributions remain experimental.
+On Linux (x86_64), Arch-based Linux distributions are primary and tested on CachyOS and Omarchy 4 with Wayland and PipeWire. Other Linux distributions and desktops are untested.
 
 - AvaNevis-Setup-0.4.1.AppImage, 380 MiB. SHA-256: dbed57ffb315a38777cf331ad9d64c35418c95aea3a7e7ef4a8f98562a9e7692. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.AppImage
 - AvaNevis-Setup-0.4.1.deb, 281 MiB, experimental. SHA-256: a776d8c6c10f4fd18eec706a800d22022ccad74d4079c3b1c74bdaae5e3f6abe. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.deb
@@ -131,7 +131,7 @@ Does AvaNevis upload my audio?
 No. AvaNevis processes your audio on your computer, including when you use the optional add-ons.
 
 Will it run on my computer?
-You need Windows 10 or 11 (x64), macOS 15 or later (Apple Silicon) or Linux (x86_64, Core Beta). Linux support covers Omarchy 4 and CachyOS with Hyprland, Wayland and PipeWire. Other Linux desktops and distributions are experimental. There’s no mobile app.
+You need Windows 10 or 11 (x64), macOS 15 or later (Apple Silicon) or Linux (x86_64). Arch-based Linux distributions are primary and tested on CachyOS and Omarchy 4 with Wayland and PipeWire. Other Linux distributions and desktops are untested. There’s no mobile app.
 
 How much will I need to download?
 For v0.4.1, allow 265 MiB for Windows, 944 MiB for macOS or 380 MiB for the Linux AppImage. First-time setup adds about 500 MB for Whisper. In the v0.5.0 preview on Windows and Linux, setup asks before downloading two models. Parakeet v3 takes 670.6 MB and the voice activity detection model takes 2.3 MB.
