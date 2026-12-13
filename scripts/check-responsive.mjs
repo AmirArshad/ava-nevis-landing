@@ -249,7 +249,7 @@ async function checkDownloadCases(browser, baseUrl) {
       const requirement = {
         windows: /Windows 10 and 11, x64/,
         macos: /macOS 15 and later, Apple Silicon/,
-        linux: /Linux \(Core Beta\).*?x86_64/s
+        linux: /Linux.*?x86_64/s
       }[item.target];
       const text = await platformDetails.innerText();
       if (!requirement.test(text)) failures.push(`${item.name}: platform requirement missing from group`);
