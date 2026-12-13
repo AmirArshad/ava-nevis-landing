@@ -9,7 +9,7 @@ AvaNevis is a free, open-source local audio recorder and transcription app for W
 
 Canonical one-liner: "Local audio recorder and transcription app for microphone, desktop audio, and audio files."
 
-The flow the page is structured around: Record (mic plus desktop audio) → Transcribe on-device → Search, Summaries & Chat → Export. The repo's own narrative: "A transcript should be easy to make and useful long after the call ends."
+The flow the page is structured around: Record (mic plus desktop audio) → Transcribe on-device → Search, Summaries & Chat → Export.
 
 ## Design tokens
 
@@ -86,7 +86,7 @@ Application rules:
 
 ## Landing page patterns
 
-- Lead the hero with “No bot joins your call.” Follow with what stays on the computer during recording and transcription. Name the audio, transcripts and summaries so the claim leaves room for setup downloads and update checks.
+- Lead with what people can transcribe, summarise or ask on their own hardware. Use one concrete headline and two sentences that show control over recordings and how to check a cited answer. Link the MIT source on GitHub and name the local engines with their preview version. Explain bot-free capture in the compatibility strip and distinguish local processing from setup downloads and update checks.
 - Place a one-line compatibility strip below the hero. Name supported call and browser audio sources, then list WAV, MP3 and Opus imports.
 - Show one synthetic recording in a tabbed specimen. Use sentence-case headings `Transcript`, `Speakers`, `Local summary` and `Chat and citations`. Link citations to the matching transcript turns. Render all four panels in reading order before JavaScript adds tabs.
 

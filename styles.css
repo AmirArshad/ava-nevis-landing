@@ -203,7 +203,7 @@ code {
   }
 }
 
-/* Buttons: 44px minimum hit area, press state, transform and opacity only. */
+/* Buttons: 44px minimum hit area. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -219,15 +219,11 @@ code {
   cursor: pointer;
   border: 1px solid transparent;
   text-decoration: none;
-  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 100ms var(--ease-out);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms var(--ease-out);
 }
 
 .btn:hover {
   text-decoration: none;
-}
-
-.btn:active {
-  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -265,7 +261,7 @@ code {
   z-index: 50;
   background: var(--bg);
   border-bottom: 1px solid transparent;
-  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+  transition: border-color 160ms ease;
 }
 
 .site-nav.is-scrolled {
@@ -387,16 +383,12 @@ code {
   font-size: 14px;
   font-weight: 600;
   line-height: 1;
-  transition: border-color 150ms var(--ease-out), transform 100ms var(--ease-out);
+  transition: border-color 160ms ease, transform 120ms var(--ease-out);
 }
 
 .nav-github:hover {
   border-color: var(--accent);
   text-decoration: none;
-}
-
-.nav-github:active {
-  transform: scale(0.97);
 }
 
 @media (min-width: 768px) {
@@ -419,15 +411,11 @@ code {
   border-radius: var(--radius);
   color: var(--ink);
   cursor: pointer;
-  transition: border-color 150ms var(--ease-out), transform 100ms var(--ease-out);
+  transition: border-color 160ms ease, transform 120ms var(--ease-out);
 }
 
 .menu-toggle:hover {
   border-color: var(--accent);
-}
-
-.menu-toggle:active {
-  transform: scale(0.97);
 }
 
 .menu-toggle span {
@@ -466,14 +454,16 @@ html.js .mobile-menu {
   background: var(--bg);
   border-top: 1px solid var(--line-soft);
   border-bottom: 1px solid var(--line);
-  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms;
+  transition: opacity 160ms ease, transform 160ms var(--ease-out), visibility 0s 160ms;
 }
 
 html.js .mobile-menu.is-open {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0);
+  transform: none;
+  transition-duration: 200ms, 200ms, 0s;
+  transition-delay: 0s;
 }
 
 @media (min-width: 1024px) {
@@ -667,6 +657,7 @@ html.js .mobile-menu.is-open {
 }
 
 .sample-turn mark {
+  display: inline-block;
   color: var(--bg);
   background: var(--accent);
 }
@@ -892,6 +883,7 @@ html.js .mobile-menu.is-open {
 }
 
 .outputs [role="tab"] {
+  position: relative;
   background: none;
   border: 0;
   border-bottom: 2px solid var(--line);
@@ -904,7 +896,20 @@ html.js .mobile-menu.is-open {
 
 .outputs [aria-selected="true"] {
   color: var(--accent);
-  border-color: currentColor;
+}
+
+.outputs [role="tab"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.outputs [aria-selected="true"]::after {
+  transform: scaleX(1);
 }
 
 .outputs small {
@@ -943,7 +948,16 @@ html.js .mobile-menu.is-open {
 }
 
 .output-panel p:target {
+  position: relative;
   background: var(--surface-2);
+}
+
+.output-panel p:target::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-left: 2px solid var(--accent);
+  pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1317,16 +1331,12 @@ html.js .mobile-menu.is-open {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: color 150ms var(--ease-out), transform 100ms var(--ease-out);
+  transition: color 160ms ease, transform 120ms var(--ease-out);
 }
 
 .sha-copy:hover {
   color: var(--accent-hover);
   text-decoration: underline;
-}
-
-.sha-copy:active {
-  transform: scale(0.97);
 }
 
 .runtime-note {
@@ -1668,96 +1678,183 @@ html.js .mobile-menu.is-open {
 
 
 
-/* The text and specimens stay visible without JavaScript. Motion adds emphasis only
-   after each detail enters the viewport. */
+/* Entrances are one-shot accents. The resting layout is always readable. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  main {
-    overflow-x: clip;
+  :is(.btn, .menu-toggle, .nav-github, .sha-copy, .outputs [role="tab"]):active:not(:focus-visible) {
+    transform: scale(0.98);
   }
 
-  [data-motion-copy] {
-    --copy-x: clamp(-96px, -8vw, -32px);
+  .outputs [role="tab"] {
+    transition: transform 120ms var(--ease-out), color 160ms ease;
   }
 
-  .privacy-network[data-motion-copy] {
-    --copy-x: clamp(32px, 8vw, 96px);
+  .outputs[data-switching] [role="tab"]::after {
+    transition: transform 180ms var(--ease-out);
   }
 
-  [data-motion-image].motion-pending,
-  [data-motion-copy].motion-pending:not(:focus-within) {
+  .outputs[data-switching] .output-panel {
+    transition: opacity 160ms ease, transform 200ms var(--ease-out);
+  }
+
+  @starting-style {
+    .outputs[data-switching] .output-panel:not([hidden]) {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  .outputs[data-switching] p:target::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--accent);
     opacity: 0;
+    animation: citation 900ms ease-out;
+  }
+
+  @keyframes citation {
+    0%, 42% { opacity: 0.24; }
+    100% { opacity: 0; }
+  }
+
+  .faq-list details[open]:not(:has(summary:focus-visible)) p {
+    animation: settle 200ms var(--ease-out);
   }
 
   [data-motion-copy].motion-visible {
-    animation: copy-arrive 780ms cubic-bezier(0.22, 0.62, 0.22, 1) backwards;
+    animation: copy-arrive 340ms var(--ease-out) var(--delay, 0ms) backwards;
   }
 
+  .hero [data-motion-copy].motion-visible {
+    --entry-opacity: 0.94;
+    --entry-y: 0px;
+    animation-duration: 260ms;
+  }
+
+  .hero-sub, .privacy-network, .summary-meta-block:nth-child(2) { --delay: 55ms; }
+  .summary-meta-block:nth-child(3) { --delay: 110ms; }
+
   @keyframes copy-arrive {
-    from { opacity: 0; transform: translate(var(--copy-x), 26px); }
+    from { opacity: var(--entry-opacity, 0.72); transform: translate(-8px, var(--entry-y, 6px)); }
     to { opacity: 1; transform: none; }
   }
 
   [data-motion-image].motion-visible {
-    animation: image-arrive 900ms cubic-bezier(0.22, 0.62, 0.22, 1) backwards;
+    animation: settle 400ms var(--ease-out);
   }
 
-  @keyframes image-arrive {
-    from { opacity: 0; transform: translate(clamp(30px, 6vw, 80px), 32px) scale(0.92); }
+  @keyframes settle {
+    from { opacity: 0.65; transform: translateY(8px); }
     to { opacity: 1; transform: none; }
   }
 
-  .flow-number.motion-visible,
-  .turn-meta.motion-visible,
-  .speaker-columns strong.motion-visible {
-    animation: detail-arrive 360ms var(--ease-out) backwards;
+  .flow-sequence li.motion-visible {
+    position: relative;
+    animation: settle 320ms var(--ease-out) var(--delay, 0ms) backwards;
   }
 
-  .capture-track.motion-visible::before {
+  @media (min-width: 768px) {
+    .flow-sequence li:nth-child(2) { --delay: 55ms; }
+    .flow-sequence li:nth-child(3) { --delay: 110ms; }
+    .flow-sequence li:nth-child(4) { --delay: 165ms; }
+  }
+
+  .flow-sequence li.motion-visible::before,
+  .transcribe-sample .motion-visible .turn-time::after {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: var(--accent);
     transform-origin: left;
-    animation: line-arrive 420ms var(--ease-out) backwards;
+    opacity: 0;
+    animation: trace 420ms var(--ease-out) var(--delay, 0ms) backwards;
+  }
+
+  @keyframes trace {
+    from { transform: scaleX(0); opacity: 1; }
+    55% { transform: scaleX(1); opacity: 1; }
+    to { transform: scaleX(1); opacity: 0; }
+  }
+
+  /* The two writes share a start and finish, with independent pulses between. */
+  .capture-diagram.motion-visible .capture-track::before {
+    transform-origin: left;
+    animation: write-track 680ms linear;
+  }
+
+  .capture-track:last-child { --first-level: 0.35; --second-level: 1; }
+
+  @keyframes write-track {
+    from { transform: scaleX(0.08); opacity: 0.5; }
+    30% { transform: scaleX(0.43); opacity: var(--first-level, 1); }
+    48% { transform: scaleX(0.51); opacity: var(--second-level, 0.45); }
+    74% { transform: scaleX(0.86); opacity: var(--first-level, 1); }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+
+  .capture-diagram.motion-visible .capture-stop {
+    animation: settle 260ms var(--ease-out) 580ms backwards;
+  }
+
+  .capture-diagram.motion-visible .capture-mix {
+    animation: settle 320ms var(--ease-out) 740ms backwards;
+  }
+
+  .transcribe-sample .sample-turn.motion-visible {
+    animation: settle 340ms var(--ease-out) var(--delay, 0ms) backwards;
+  }
+
+  .transcribe-sample .sample-turn:nth-child(2) { --delay: 60ms; }
+  .transcribe-sample .sample-turn:nth-child(3) { --delay: 120ms; }
+
+  .transcribe-sample .motion-visible .turn-time {
+    position: relative;
+    align-self: flex-start;
+  }
+
+  .transcribe-sample .motion-visible .turn-time::after {
+    inset: auto 0 0;
+    animation-delay: calc(var(--delay, 0ms) + 80ms);
+  }
+
+  .speaker-example.motion-visible tbody strong {
+    animation: rename 360ms var(--ease-out) 80ms backwards;
+  }
+
+  @keyframes rename {
+    from { opacity: 0.45; transform: translateX(-10px); clip-path: inset(0 95% 0 0); }
+    to { opacity: 1; transform: none; clip-path: inset(0); }
   }
 
   #find-animation mark.motion-visible {
     position: relative;
+    background: transparent;
+    color: inherit;
   }
 
   #find-animation mark.motion-visible::after {
-    content: "";
+    content: attr(data-match) / "";
     position: absolute;
-    inset: auto 0 -3px;
-    height: 2px;
+    inset: 0;
+    color: var(--bg);
     background: var(--accent);
-    transform-origin: left;
-    animation: line-arrive 420ms var(--ease-out) backwards;
+    pointer-events: none;
+    animation: highlight 400ms var(--ease-out);
   }
 
-  @media (min-width: 768px) {
-    .flow-sequence li:nth-child(2) .motion-visible { animation-delay: 50ms; }
-    .flow-sequence li:nth-child(3) .motion-visible { animation-delay: 100ms; }
-    .flow-sequence li:nth-child(4) .motion-visible { animation-delay: 150ms; }
-  }
-
-  @keyframes detail-arrive {
-    from { opacity: 0.65; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes line-arrive {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+  @keyframes highlight {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
