@@ -4,9 +4,13 @@
 
 Record your microphone and computer audio, or import a file. AvaNevis transcribes it on your device. Free for Windows, macOS and Linux. No audio uploads.
 
-## Transcribe audio on your own computer.
+## No bot joins your call.
 
-Record meetings or import a WAV, MP3 or Opus file. AvaNevis transcribes audio offline on your computer.
+AvaNevis records and transcribes meetings offline. Your audio, transcripts and summaries never leave your computer.
+
+0.5.0 preview · Parakeet v3 · Speakrs · llama.cpp. MIT open source on GitHub.
+
+Record Zoom, Google Meet, Microsoft Teams, Discord, Slack or browser audio without a bot. Or import WAV, MP3 or Opus files.
 
 Sample transcript from AvaNevis, “Project planning”:
 
@@ -22,36 +26,40 @@ When AvaNevis uses the network:
 
 - First-time setup downloads the default transcription model.
 - Optional add-on setup downloads models and the software they need.
-- AvaNevis checks GitHub Releases for updates, and update checks can happen automatically. These requests never send audio or transcripts.
+- By default, an idle direct build only checks GitHub Releases for updates. AvaNevis disables Electron spellcheck dictionary downloads in every session.
 
 No account. No audio uploads. No telemetry.
 
 Where recordings are stored and how to delete them: https://avanevis.com/privacy.html#recording-storage.
 
-## From recording to transcript.
+## One recording, four local outputs.
 
-Use the same steps for voice notes, interviews or audio you already have.
+Follow the same conversation in “Project planning”. Every view is free and runs on your device.
 
 1. Capture or import. A recording in your library. This example is titled “Project planning”.
 2. Transcribe. Timestamped text. At 00:32, Speaker 2 mentions feedback.
 3. Search. A match for “feedback” in the transcript. Search is built in. Summaries & Chat is optional.
-4. Export. Save the “Project planning” transcript as Markdown, plain text, JSON, SRT or VTT.
+4. Export. Save one transcript in five formats or use Portable ZIP64 Export for your library.
 
 ## Two tracks, recorded at once.
 
-Record your microphone and computer audio together. You can also import a WAV, MP3 or Opus file.
+Use Test mic to monitor your microphone continuously for 15 seconds before recording. On the live waveform, select Mute mic or Mute desktop independently.
 
-AvaNevis writes both tracks to disk as you record. If the app closes during capture, it can recover the audio already written. After you stop recording, both tracks mix into one recording.
+Both tracks stay in sync. AvaNevis never writes muted audio to disk. If the app closes, it can recover the audio already saved. After you stop recording, both tracks mix into one recording.
 
 ## Turn speech into timestamped text.
 
-Whisper transcribes on your device. Parakeet v2 is an optional English transcription model for compatible hardware.
+Parakeet v3 (parakeet-tdt-0.6b-v3) is the only transcription engine in 0.5.0. It detects the language automatically across 25 European languages.
+
+Windows and Linux include the CPU runtime (int8). With your approval, setup downloads the 670.6 MB model and a 2.3 MB voice-activity model. You can enable CUDA 13 (fp32) for compatible NVIDIA GPUs.
+
+Apple Silicon includes the Metal runtime (parakeet-mlx 0.8.1). You can still read, search and export existing Whisper transcripts.
 
 ## Give speakers names.
 
 Optional speaker identification groups turns by voice. Rename a speaker once and the name updates on all their turns.
 
-Speakrs runs locally without a token. Pyannote on Windows and macOS requires a Hugging Face token. On Linux, speaker identification uses Speakrs and requires CUDA.
+Token-free Speakrs 0.8.1 runs locally with CoreML on Apple Silicon. On Windows and Linux, it uses driver-only CUDA on Turing or newer NVIDIA GPUs. The Speakers drawer collapses automatically for three or more speakers.
 
 In the illustrative rename, Speaker 1 becomes Alex at 00:00 and 01:04. Speaker 2 stays the same at 00:32.
 
@@ -61,7 +69,13 @@ Summaries & Chat is an optional add-on. Use a local large language model (LLM) t
 
 The 11 summary languages are English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean and Portuguese.
 
-The 11 catalog models: Qwen qwen3.5-9b-q4-k-m, qwen3.5-4b-q4-k-m and qwen3.8-27b; Gemma gemma-4-e4b, gemma-4-12b and gemma-4-26b-a4b; Bonsai bonsai-2-9b-q2-0, bonsai-2-27b-q2-0 and bonsai-2.5-27b-q2-0; Ministral ministral-3-14b; Inkling inkling-2-mini. One runs in memory at a time.
+Summaries & Chat uses llama.cpp b13023 with CUDA 13.5 on Windows and Linux or Metal on macOS.
+
+- Compact: qwen3.5-4b-q4-k-m, bonsai-2-9b-q2-0
+- Balanced: qwen3.5-9b-q4-k-m, gemma-4-e4b, gemma-4-12b, bonsai-2.5-27b-q2-0, ministral-3-14b
+- High-Capability: gemma-4-26b-a4b, qwen3.8-27b, qwen4-35b-a3b, inkling-2-mini
+
+Qwen4-35B-A3B downloads in two UD-IQ2_XXS shards (23.40 GB total). Setup checks memory before downloading. Allow at least 16 GiB on NVIDIA GPUs or 24 GiB on Apple Silicon. For more headroom, use 24 GiB or more on NVIDIA or 32 GiB or more on Apple Silicon.
 
 ## Find the words you remember.
 
@@ -69,11 +83,13 @@ Search a transcript for a word or phrase. Select a timestamp in the app to hear 
 
 Export as Markdown, plain text, JSON, SRT or VTT.
 
+Portable ZIP64 Export saves recordings, transcripts, summaries, speaker labels, Chat histories and portable settings with a SHA-256 manifest. It excludes models you can download again and search indexes you can rebuild.
+
 ## Ask questions about your recordings.
 
 Ask across all recordings, filter by tag or date, or open a single recording from History with Ask in Chat.
 
-AvaNevis saves threads on your disk and checks every citation against your transcripts. Select a citation to jump straight to that passage and timestamp. Local models load on demand when search finds matching passages, and unload when idle or when you click Unload.
+AvaNevis saves threads on your disk and checks every citation against your transcripts. Select a citation to jump straight to that passage and timestamp. Select Copy to keep paragraphs, code blocks and citations in the copied answer.
 
 In the sample Chat thread for “Project planning”, asking “What follow-up did Speaker 2 commit to?” returns “Speaker 2 agreed to gather feedback from the team and share a short summary before the next meeting” with a verified citation to “Project planning” at 00:32 (Speaker 2).
 
@@ -85,7 +101,7 @@ Windows 10 and 11, x64. Unsigned installer. Windows SmartScreen may show a warni
 
 - AvaNevis-Setup-0.4.1.exe, 265 MiB. SHA-256: ccb1dd48018f96a53cc8d6628b4ae274009db47baaadc7aac2450c5f7f44397c. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.exe
 
-macOS 15 and later, Apple Silicon. Ad-hoc signed app. macOS may ask you to approve it in Privacy & Security. Installation guidance: https://github.com/AmirArshad/ava-nevis/blob/master/docs/guides/MACOS_INSTALLATION.md.
+macOS 15 and later, Apple Silicon. The published v0.4.1 app is ad-hoc signed, so macOS may ask you to approve it in Privacy & Security. Starting with v0.5.0, the official macOS DMG is Developer ID signed and Apple notarized, with Squirrel.Mac in-app updates after a one-time manual upgrade from v0.4.1. Installation guidance: https://github.com/AmirArshad/ava-nevis/blob/master/docs/guides/MACOS_INSTALLATION.md.
 
 - AvaNevis-Setup-0.4.1.dmg, 944 MiB. SHA-256: b88ed5c6f4f3bb33e9930eb5016f9a51063237bc757ffecaf5b8463ef27ba364. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.dmg
 - AvaNevis-Setup-0.4.1.zip, 913 MiB, alternate. SHA-256: 55f17f86fcbe031685655492f1a0e6795b1150e547182774c158c8218cee4135. https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.zip
@@ -110,10 +126,16 @@ Will it run on my computer?
 AvaNevis runs on Windows 10 and 11 (x64), macOS 15 and later (Apple Silicon), and Linux (x86_64, Core Beta). Linux support covers Omarchy 4 and CachyOS on Hyprland with Wayland and PipeWire. Other Linux desktops and distributions are experimental. There is no mobile app.
 
 How much will I need to download?
-The Windows installer is 265 MiB, the macOS disk image is 944 MiB and the Linux AppImage is 380 MiB. First-time setup downloads about 500 MB more for the default Whisper model.
+The published v0.4.1 installers are 265 MiB (Windows), 944 MiB (macOS) and 380 MiB (Linux AppImage), and v0.4.1 first-time setup downloads about 500 MB for the default Whisper model. In the v0.5.0 preview, Windows and Linux include the CPU runtime (int8) and setup downloads 670.6 MB for Parakeet v3 plus 2.3 MB for the voice-activity model.
 
-Why does my computer warn me about the installer?
-The Windows installer is unsigned, so SmartScreen may warn you. The macOS app is ad-hoc signed, so macOS may ask you to approve it in Privacy & Security.
+How do I install AvaNevis on Windows or macOS?
+The Windows installer is unsigned, so SmartScreen may warn you. The published v0.4.1 macOS app is ad-hoc signed, so macOS may ask you to approve it in Privacy & Security. Starting with v0.5.0, the official macOS DMG is Developer ID signed and Apple notarized; upgrading from v0.4.1 requires a one-time manual DMG download, and Squirrel.Mac handles in-app updates from v0.5.0 onward.
+
+Which languages can I transcribe?
+Parakeet v3 (parakeet-tdt-0.6b-v3) is the only transcription engine in 0.5.0. It detects the language automatically across 25 European languages. Apple Silicon includes the Metal runtime (parakeet-mlx 0.8.1). You can still read, search and export existing Whisper transcripts.
+
+Do I need a token to identify speakers?
+Token-free Speakrs 0.8.1 runs locally with CoreML on Apple Silicon. On Windows and Linux, it uses driver-only CUDA on Turing or newer NVIDIA GPUs.
 
 Can I transcribe offline?
 Yes. After you download the model, recording, transcription and search work offline. Installed add-ons also run locally. AvaNevis uses the network for model downloads, optional add-on setup and update checks.
@@ -125,10 +147,10 @@ Do summaries and chat run on my computer?
 Yes. Summaries and chat run locally after you install the add-on and a model. Setup requires additional downloads.
 
 Which local language models can I use?
-Choose from the models listed in the Summaries section. Model availability depends on your computer and its available memory.
+Choose from 11 models in the Compact, Balanced and High-Capability tiers. Qwen4-35B-A3B downloads in two UD-IQ2_XXS shards (23.40 GB total). Setup checks memory before downloading. Allow at least 16 GiB on NVIDIA GPUs or 24 GiB on Apple Silicon. For more headroom, use 24 GiB or more on NVIDIA or 32 GiB or more on Apple Silicon.
 
 Does Summaries & Chat require a GPU?
-Requirements depend on your computer and the model. On Linux, Summaries & Chat requires a compatible NVIDIA GPU and managed CUDA. There is no CPU or cloud fallback on Linux.
+Yes. Summaries & Chat uses llama.cpp b13023 with CUDA 13.5 on Windows and Linux or Metal on macOS.
 
 What can a meeting summary include?
 A meeting summary can include topics, decisions and action items, with timestamps linked to the transcript. Its contents depend on the recording.
@@ -140,13 +162,22 @@ Can I ask questions about more than one recording?
 Yes. Chat can search across recordings, filter by tag or date, or focus on one recording.
 
 How can I check a chat answer?
-Select a citation to open the transcript passage and timestamp. Review the answer against the source recording and transcript.
+Select a citation to open the transcript passage and timestamp. Copy keeps the citations with your answer.
 
 Do I need Summaries & Chat to search a transcript?
 No. Transcript search is built in. Select a timestamp in the app to hear that part of the recording.
 
 What happens when I delete a recording?
 AvaNevis deletes its copy of the audio, the transcript and associated data such as summaries and speaker labels. Files you imported or exported outside the app stay where you saved them. Uninstalling AvaNevis may leave the app’s data folder on disk.
+
+## Comparisons
+
+- [Compare AvaNevis with other transcription tools](https://avanevis.com/compare/index.html)
+- [AvaNevis vs Otter.ai](https://avanevis.com/compare/otter.html)
+- [AvaNevis vs Granola](https://avanevis.com/compare/granola.html)
+- [AvaNevis vs Fireflies.ai](https://avanevis.com/compare/fireflies.html)
+- [AvaNevis vs MacWhisper](https://avanevis.com/compare/macwhisper.html)
+- [AvaNevis vs Fathom](https://avanevis.com/compare/fathom.html)
 
 ## Source
 

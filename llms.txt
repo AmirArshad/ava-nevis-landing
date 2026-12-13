@@ -2,9 +2,11 @@
 
 > AvaNevis is a free, open-source audio recorder and transcription app for Windows, macOS and Linux (Core Beta). Recording, transcription and search run on your device. Installed add-ons also run locally. No account, no audio uploads, no telemetry.
 
-Record your microphone and computer audio, or import a file. AvaNevis transcribes it on your device. Free for Windows, macOS and Linux. No audio uploads.
+The v0.5.0 preview records microphone and desktop audio on separate tracks with live per-source mute. Parakeet v3 detects and transcribes 25 European languages. Optional token-free Speakrs identifies speakers locally.
 
-Transcription uses Whisper on your device. Optional Summaries & Chat uses local large language models (LLMs) to summarise recordings and answer questions about them. It offers 11 local models and 11 summary languages. The add-on requires compatible hardware and additional downloads; on Linux it requires a compatible NVIDIA GPU and managed CUDA. Transcripts export as Markdown, text, JSON, SRT and VTT. The app is free under the MIT licence.
+Summaries & Chat offers 11 local models across three tiers (Compact, Balanced and High-Capability), including Qwen4-35B-A3B. It supports 11 summary languages and verified transcript citations. Add-ons require compatible hardware and additional downloads.
+
+Export transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Export saves your recording library. Apple notarizes official Developer ID signed macOS builds from v0.5.0. The downloads below are for the published v0.4.1 release.
 
 - [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, privacy details, SHA-256 hashes and FAQ.
 
@@ -19,15 +21,24 @@ Transcription uses Whisper on your device. Optional Summaries & Chat uses local 
 - [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
 - [All v0.4.1 downloads](https://avanevis.com/#download): every installer. First-time setup separately downloads about 500 MB for the default Whisper model.
 
-## Features
+## Features in the v0.5.0 preview
 
 - [How it works](https://avanevis.com/#how-it-works): capture or import, transcribe, search and export.
-- [Record](https://avanevis.com/#record): microphone and computer audio in parallel, mixed after recording stops.
-- [Transcribe](https://avanevis.com/#transcribe): Whisper on your device, with optional Parakeet v2 for English.
+- [Record](https://avanevis.com/#record): mute microphone or desktop audio independently while recording.
+- [Transcribe](https://avanevis.com/#transcribe): Parakeet v3 on your device, with automatic language detection.
 - [Speakers](https://avanevis.com/#speakers): speaker identification with names you can change.
 - [Summaries](https://avanevis.com/#summaries): structured local summaries in 11 languages, using recording-type formats and 11 local models.
 - [Search and export](https://avanevis.com/#find): full-text search across transcripts, export in five formats.
 - [Chat](https://avanevis.com/#chat): ask across all recordings or a single recording, with saved local threads, on-demand model loading and verified citations.
+
+## Comparisons
+
+- [Compare AvaNevis with other transcription tools](https://avanevis.com/compare/index.html)
+- [AvaNevis vs Otter.ai](https://avanevis.com/compare/otter.html)
+- [AvaNevis vs Granola](https://avanevis.com/compare/granola.html)
+- [AvaNevis vs Fireflies.ai](https://avanevis.com/compare/fireflies.html)
+- [AvaNevis vs MacWhisper](https://avanevis.com/compare/macwhisper.html)
+- [AvaNevis vs Fathom](https://avanevis.com/compare/fathom.html)
 
 ## Privacy
 
