@@ -77,92 +77,92 @@
         {
           "@type": "Question",
           "name": "Can I transcribe a file I already have?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Import a WAV, MP3 or Opus file. AvaNevis transcribes it on your device."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Import a WAV, MP3 or Opus file to transcribe it locally."}
         },
         {
           "@type": "Question",
           "name": "Does AvaNevis upload my audio?",
-          "acceptedAnswer": {"@type": "Answer", "text": "No. Recordings and transcripts stay on your device. AvaNevis has no accounts and collects no telemetry."}
+          "acceptedAnswer": {"@type": "Answer", "text": "No. AvaNevis processes your audio on your computer, including when you use the optional add-ons."}
         },
         {
           "@type": "Question",
           "name": "Will it run on my computer?",
-          "acceptedAnswer": {"@type": "Answer", "text": "AvaNevis runs on Windows 10 and 11 (x64), macOS 15 and later (Apple Silicon), and Linux (x86_64, Core Beta). Linux support covers Omarchy 4 and CachyOS on Hyprland with Wayland and PipeWire. Other Linux desktops and distributions are experimental. There is no mobile app."}
+          "acceptedAnswer": {"@type": "Answer", "text": "You need Windows 10 or 11 (x64), macOS 15 or later (Apple Silicon) or Linux (x86_64, Core Beta). Linux support covers Omarchy 4 and CachyOS with Hyprland, Wayland and PipeWire. Other Linux desktops and distributions are experimental. There’s no mobile app."}
         },
         {
           "@type": "Question",
           "name": "How much will I need to download?",
-          "acceptedAnswer": {"@type": "Answer", "text": "The published v0.4.1 installers are 265 MiB (Windows), 944 MiB (macOS) and 380 MiB (Linux AppImage), and v0.4.1 first-time setup downloads about 500 MB for the default Whisper model. In the v0.5.0 preview, Windows and Linux include the CPU runtime (int8) and setup downloads 670.6 MB for Parakeet v3 plus 2.3 MB for the voice-activity model."}
+          "acceptedAnswer": {"@type": "Answer", "text": "For v0.4.1, allow 265 MiB for Windows, 944 MiB for macOS or 380 MiB for the Linux AppImage. First-time setup adds about 500 MB for Whisper. In the v0.5.0 preview on Windows and Linux, setup asks before downloading two models. Parakeet v3 takes 670.6 MB and the voice activity detection model takes 2.3 MB."}
         },
         {
           "@type": "Question",
           "name": "How do I install AvaNevis on Windows or macOS?",
-          "acceptedAnswer": {"@type": "Answer", "text": "The Windows installer is unsigned, so SmartScreen may warn you. The published v0.4.1 macOS app is ad-hoc signed, so macOS may ask you to approve it in Privacy & Security. Starting with v0.5.0, the official macOS DMG is Developer ID signed and Apple notarized; upgrading from v0.4.1 requires a one-time manual DMG download, and Squirrel.Mac handles in-app updates from v0.5.0 onward."}
+          "acceptedAnswer": {"@type": "Answer", "text": "On Windows, the unsigned installer may trigger a SmartScreen warning. On macOS, you may need to approve the ad-hoc signed v0.4.1 app in Privacy & Security. To upgrade from v0.4.1, download the Developer ID signed and Apple notarized v0.5.0 DMG manually when available. Squirrel.Mac handles subsequent updates in the app."}
         },
         {
           "@type": "Question",
           "name": "Which languages can I transcribe?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Parakeet v3 (parakeet-tdt-0.6b-v3) is the only transcription engine in 0.5.0. It detects the language automatically across 25 European languages. Apple Silicon includes the Metal runtime (parakeet-mlx 0.8.1). You can still read, search and export existing Whisper transcripts."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Parakeet v3 automatically recognises 25 European languages in the v0.5.0 preview. You can still read, search and export your existing Whisper transcripts."}
         },
         {
           "@type": "Question",
           "name": "Do I need a token to identify speakers?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Token-free Speakrs 0.8.1 runs locally with CoreML on Apple Silicon. On Windows and Linux, it uses driver-only CUDA on Turing or newer NVIDIA GPUs."}
+          "acceptedAnswer": {"@type": "Answer", "text": "No. Once you install Speakrs in the v0.5.0 preview, you can label speakers offline without a token."}
         },
         {
           "@type": "Question",
           "name": "Can I transcribe offline?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Yes. After you download the model, recording, transcription and search work offline. Installed add-ons also run locally. AvaNevis uses the network for model downloads, optional add-on setup and update checks."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Download the transcription model first, then disconnect to record, transcribe and search. Install any optional add-ons and their models before you go offline."}
         },
         {
           "@type": "Question",
           "name": "What is Summaries & Chat?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Summaries & Chat is an optional add-on that uses a local language model to summarise recordings and answer questions about them."}
+          "acceptedAnswer": {"@type": "Answer", "text": "It’s an optional add-on that uses a local language model to summarise transcripts and answer questions about your recordings."}
         },
         {
           "@type": "Question",
           "name": "Do summaries and chat run on my computer?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Summaries and chat run locally after you install the add-on and a model. Setup requires additional downloads."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Install the add-on and download a model for your hardware. AvaNevis loads one model at a time."}
         },
         {
           "@type": "Question",
           "name": "Which local language models can I use?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Choose from 11 models in the Compact, Balanced and High-Capability tiers. Qwen4-35B-A3B downloads in two UD-IQ2_XXS shards (23.40 GB total). Setup checks memory before downloading. Allow at least 16 GiB on NVIDIA GPUs or 24 GiB on Apple Silicon. For more headroom, use 24 GiB or more on NVIDIA or 32 GiB or more on Apple Silicon."}
+          "acceptedAnswer": {"@type": "Answer", "text": "The v0.5.0 preview offers 11 models across three hardware tiers. Choose a Compact, Balanced or High-Capability model based on available memory."}
         },
         {
           "@type": "Question",
           "name": "Does Summaries & Chat require a GPU?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Summaries & Chat uses llama.cpp b13023 with CUDA 13.5 on Windows and Linux or Metal on macOS."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. You need a compatible NVIDIA GPU on Windows or Linux, or a Mac with Apple Silicon."}
         },
         {
           "@type": "Question",
           "name": "What can a meeting summary include?",
-          "acceptedAnswer": {"@type": "Answer", "text": "A meeting summary can include topics, decisions and action items, with timestamps linked to the transcript. Its contents depend on the recording."}
+          "acceptedAnswer": {"@type": "Answer", "text": "The meeting format groups topics, decisions and action items with links to the relevant transcript passages."}
         },
         {
           "@type": "Question",
           "name": "Which languages can I use for summaries?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Summaries are available in English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean and Portuguese. Model and hardware requirements still apply."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Choose English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean or Portuguese."}
         },
         {
           "@type": "Question",
           "name": "Can I ask questions about more than one recording?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chat can search across recordings, filter by tag or date, or focus on one recording."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ask about your entire library or narrow the search by date or tag."}
         },
         {
           "@type": "Question",
           "name": "How can I check a chat answer?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Select a citation to open the transcript passage and timestamp. Copy keeps the citations with your answer."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Select a citation to compare the answer with the speaker’s words at that timestamp. AvaNevis verifies the citation against the transcript."}
         },
         {
           "@type": "Question",
           "name": "Do I need Summaries & Chat to search a transcript?",
-          "acceptedAnswer": {"@type": "Answer", "text": "No. Transcript search is built in. Select a timestamp in the app to hear that part of the recording."}
+          "acceptedAnswer": {"@type": "Answer", "text": "No. You can search for words and phrases as soon as you have a transcript."}
         },
         {
           "@type": "Question",
           "name": "What happens when I delete a recording?",
-          "acceptedAnswer": {"@type": "Answer", "text": "AvaNevis deletes its copy of the audio, the transcript and associated data such as summaries and speaker labels. Files you imported or exported outside the app stay where you saved them. Uninstalling AvaNevis may leave the app’s data folder on disk."}
+          "acceptedAnswer": {"@type": "Answer", "text": "AvaNevis removes its copy of the audio, the transcript, summaries and speaker labels. It leaves original files and exports outside the app untouched. Uninstalling the app may leave its data folder on disk."}
         }
       ]
     }
@@ -213,13 +213,13 @@
   <section class="hero" id="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 data-motion-copy>No bot joins your call.</h1>
-        <p class="hero-sub" data-motion-copy>AvaNevis records and transcribes meetings offline. Your audio, transcripts and summaries never leave your computer.</p>
+        <h1 data-motion-copy>Transcribe and summarise meetings on your own computer.</h1>
+        <p class="hero-sub" data-motion-copy>AvaNevis records your microphone and desktop on separate tracks and transcribes the audio offline. Use local AI to ask questions across recordings and check answers against verified transcript citations.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" id="hero-download" href="#download" data-download-cta>Choose a desktop download</a>
           <p class="download-note" data-download-note>v0.4.1 · Windows, macOS and Linux (Core Beta)</p>
         </div>
-        <p class="hero-proof">0.5.0 preview · Parakeet v3 · Speakrs · llama.cpp<br><a class="text-link" href="https://github.com/AmirArshad/ava-nevis">MIT open source on GitHub</a></p>
+        <p class="hero-proof">v0.5.0 preview · Parakeet v3 · Speakrs · llama.cpp<br><a class="text-link" href="https://github.com/AmirArshad/ava-nevis">MIT open source on GitHub</a></p>
       </div>
       <div id="hero-animation" data-anim="hero">
         <figure class="hero-specimen">
@@ -238,23 +238,22 @@
       </div>
       <a class="text-link sample-link" href="#transcribe">Read a sample transcript</a>
     </div>
-    <div class="wrap"><p class="compatibility">Record Zoom, Google Meet, Microsoft Teams, Discord, Slack or browser audio without a bot. Or import WAV, MP3 or Opus files.</p></div>
+    <div class="wrap"><p class="compatibility">Record audio from Zoom, Google Meet, Microsoft Teams, Discord, Slack or your browser without a bot. You can also import WAV, MP3 or Opus files.</p></div>
   </section>
 
   <section class="section privacy-brief" id="privacy">
     <div class="wrap privacy-grid">
       <div class="privacy-local" data-motion-copy>
-        <h2>Your recording stays on this computer.</h2>
-        <p class="privacy-lead">Recording, transcription, search and storage stay inside the app’s data folder on your disk.</p>
-        <p class="privacy-detail">If you install speaker identification or Summaries &amp; Chat, both run locally too.</p>
+        <h2>Where your data stays</h2>
+        <p class="privacy-lead">AvaNevis saves audio, transcripts and summaries in its data folder on your computer. You choose what to export.</p>
+        <p class="privacy-detail">You don’t need an account. AvaNevis never uploads audio or collects telemetry.</p>
       </div>
       <aside class="privacy-network" data-motion-copy aria-label="Network activity">
         <h3>When AvaNevis uses the network</h3>
-        <p>First-time setup downloads the default transcription model. Optional add-on setup downloads models and the software they need.</p>
-        <p>By default, an idle direct build only checks GitHub Releases for updates. AvaNevis disables Electron spellcheck dictionary downloads in every session.</p>
+        <p>Setup downloads the transcription model. If you add speaker identification or Summaries &amp; Chat, setup downloads the software and models you choose.</p>
+        <p>If you install AvaNevis from GitHub, it checks GitHub Releases for updates by default. The v0.5.0 preview disables Electron spellcheck dictionary downloads in every session.</p>
       </aside>
       <div class="privacy-close">
-        <p>No account. No audio uploads. No telemetry.</p>
         <a class="text-link" href="privacy.html#recording-storage">Where recordings are stored and how to delete them</a>
       </div>
     </div>
@@ -264,9 +263,8 @@
     <div class="wrap">
       <ul class="proof-list">
         <li>Free under the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.4.1/LICENSE.txt">MIT licence</a></li>
-        <li>No account</li>
-        <li>No credits</li>
-        <li><a class="text-link" href="#find">All five transcript formats and Portable ZIP64 Export included</a></li>
+        <li>No credits or paid tiers</li>
+        <li><a class="text-link" href="#find">Five transcript formats and Portable ZIP64 Export</a></li>
       </ul>
     </div>
   </section>
@@ -274,8 +272,8 @@
   <section class="section" id="how-it-works">
     <div class="wrap">
       <div class="section-head" data-motion-copy>
-        <h2>One recording, four local outputs.</h2>
-        <p>Follow the same conversation in “Project planning”. Every view is free and runs on your device.</p>
+        <h2>From a recording to a cited answer</h2>
+        <p>In “Project planning”, Speaker 2 promises to collect feedback. Follow the timestamp in the summary or Chat answer to check their words.</p>
       </div>
       <div class="outputs" aria-label="Project planning" role="group">
         <div class="output-panel" id="output-transcript">
@@ -286,7 +284,7 @@
         </div>
         <div class="output-panel" id="output-speakers">
           <h3>02 Speakers <small>Free · On-device</small></h3>
-          <p>Speakrs groups turns by voice without a token. Rename Speaker 1 once.</p>
+          <p>Rename Speaker 1 to Alex to update both passages.</p>
           <p><strong>Speaker 1 → Alex</strong> at 00:00 and 01:04</p>
           <p><strong>Speaker 2</strong> stays unchanged at 00:32.</p>
         </div>
@@ -304,10 +302,10 @@
         </div>
       </div>
       <ol class="flow-sequence" id="flow-animation" data-anim="flow">
-        <li><span class="flow-number" aria-hidden="true">01</span><h3>Capture or import</h3><p>A recording in your library. This example is titled “Project planning”.</p></li>
-        <li><span class="flow-number" aria-hidden="true">02</span><h3>Transcribe</h3><p>Timestamped text. At <a class="text-link" href="#sample-passage">00:32</a>, Speaker 2 mentions feedback.</p></li>
-        <li><span class="flow-number" aria-hidden="true">03</span><h3>Search</h3><p>A match for <a class="text-link" href="#find">“feedback”</a> in the transcript. Search is built in. Summaries &amp; Chat is optional.</p></li>
-        <li><span class="flow-number" aria-hidden="true">04</span><h3>Export</h3><p>Save one transcript in five formats or use Portable ZIP64 Export for your library.</p></li>
+        <li><span class="flow-number" aria-hidden="true">01</span><h3>Record or import</h3><p>Record a call or add an audio file to your library.</p></li>
+        <li><span class="flow-number" aria-hidden="true">02</span><h3>Transcribe</h3><p>AvaNevis timestamps each passage. At <a class="text-link" href="#sample-passage">00:32</a>, Speaker 2 mentions feedback.</p></li>
+        <li><span class="flow-number" aria-hidden="true">03</span><h3>Search</h3><p>Search for <a class="text-link" href="#find">“feedback”</a> to find that passage without installing an add-on.</p></li>
+        <li><span class="flow-number" aria-hidden="true">04</span><h3>Export</h3><p>Save a transcript as text or subtitles, or export your library.</p></li>
       </ol>
     </div>
   </section>
@@ -315,9 +313,9 @@
   <section class="section" id="record">
     <div class="wrap feature">
       <div class="feature-copy" data-motion-copy>
-        <h2>Two tracks, recorded at once.</h2>
-        <p>Use <strong>Test mic</strong> to monitor your microphone continuously for 15 seconds before recording. On the live waveform, select <strong>Mute mic</strong> or <strong>Mute desktop</strong> independently.</p>
-        <p>Both tracks stay in sync. AvaNevis never writes muted audio to disk. If the app closes, it can recover the audio already saved.</p>
+        <h2>Mute either track while you record</h2>
+        <p>Select <strong>Test mic</strong> to listen to your microphone for 15 seconds before you start. During recording, select <strong>Mute mic</strong> or <strong>Mute desktop</strong> on the waveform.</p>
+        <p>AvaNevis keeps both tracks in sync and never saves muted audio. If the app closes unexpectedly, it can recover the audio already on disk.</p>
       </div>
       <figure class="capture-diagram" id="record-animation" data-anim="record">
         <div class="capture-live">
@@ -334,10 +332,10 @@
   <section class="section" id="transcribe">
     <div class="wrap">
       <div class="section-head" data-motion-copy>
-        <h2>Turn speech into timestamped text.</h2>
-        <p>Parakeet v3 (<code>parakeet-tdt-0.6b-v3</code>) is the only transcription engine in 0.5.0. It detects the language automatically across 25 European languages.</p>
-        <p>Windows and Linux include the CPU runtime (int8). With your approval, setup downloads the 670.6 MB model and a 2.3 MB voice-activity model. You can enable CUDA 13 (fp32) for compatible NVIDIA GPUs.</p>
-        <p>Apple Silicon includes the Metal runtime (<code>parakeet-mlx 0.8.1</code>). You can still read, search and export existing Whisper transcripts.</p>
+        <h2>Transcribe in 25 European languages</h2>
+        <p>The v0.5.0 preview uses Parakeet v3 (<code>parakeet-tdt-0.6b-v3</code>) for all transcription. It detects the language automatically and timestamps each passage.</p>
+        <p>On Windows and Linux, start with the included CPU runtime (int8). If you have a compatible NVIDIA GPU, you can enable CUDA 13 (fp32).</p>
+        <p>On Apple Silicon, AvaNevis uses the built-in Metal runtime (<code>parakeet-mlx 0.8.1</code>).</p>
       </div>
       <div class="transcribe-sample" id="transcribe-animation" data-anim="transcribe">
         <div class="sample-source">
@@ -366,9 +364,9 @@
   <section class="section" id="speakers">
     <div class="wrap feature">
       <div class="feature-copy" data-motion-copy>
-        <h2>Give speakers names.</h2>
-        <p>Optional speaker identification groups turns by voice. Rename a speaker once and the name updates on all their turns.</p>
-        <p>Token-free Speakrs 0.8.1 runs locally with CoreML on Apple Silicon. On Windows and Linux, it uses driver-only CUDA on Turing or newer NVIDIA GPUs. The Speakers drawer collapses automatically for three or more speakers.</p>
+        <h2>Name a speaker once</h2>
+        <p>The optional Speakrs 0.8.1 add-on groups speech by voice on your computer without a token. Enter a name to update every passage from that speaker.</p>
+        <p>Speakrs uses CoreML on Apple Silicon. On Windows and Linux, you need an NVIDIA GPU (Turing or newer) and its driver for CUDA.</p>
       </div>
       <figure class="speaker-example" id="speakers-animation" data-anim="speakers">
         <table class="speaker-columns">
@@ -386,8 +384,8 @@
   <section class="section" id="summaries">
     <div class="wrap">
       <div class="section-head" data-motion-copy>
-        <h2>Summarise recordings with a local model.</h2>
-        <p>Summaries &amp; Chat is an optional add-on. Use a local large language model (LLM) to summarise a transcript in a format suited to the recording.</p>
+        <h2>Review decisions and action items</h2>
+        <p>With the optional Summaries &amp; Chat add-on, choose from 11 local language models to summarise your transcript.</p>
       </div>
       <div class="summary-showcase">
         <div id="summaries-animation" data-anim="summaries">
@@ -407,8 +405,8 @@
         </div>
         <div class="summary-meta">
           <div class="summary-meta-block" data-motion-copy>
-            <h3>Recording-type formats</h3>
-            <p>Each recording tag uses its own template, such as Topics, Decisions and Action items for meetings, with timestamps linked back to the transcript.</p>
+            <h3>Summary formats by recording type</h3>
+            <p>The recording tag determines the format. For meetings, select a timestamp under Topics, Decisions or Action items to read the original passage.</p>
           </div>
           <div class="summary-meta-block" data-motion-copy id="summary-languages">
             <h3>11 summary languages</h3>
@@ -416,12 +414,12 @@
           </div>
           <div class="summary-meta-block" data-motion-copy>
             <h3>One local model at a time</h3>
-            <p>Choose from 11 local models. Summaries &amp; Chat uses <code>llama.cpp b13023</code> with CUDA 13.5 on Windows and Linux or Metal on macOS.</p>
+            <p>AvaNevis runs <code>llama.cpp b13023</code> with CUDA 13.5 on Windows and Linux or Metal on macOS.</p>
           </div>
         </div>
       </div>
       <table class="model-table">
-        <caption>The 11 catalog models. One runs in memory at a time.</caption>
+        <caption>Local models by hardware tier</caption>
         <thead>
           <tr><th scope="col">Hardware tier</th><th scope="col">Models</th></tr>
         </thead>
@@ -431,17 +429,17 @@
           <tr><th scope="row">High-Capability</th><td><code>gemma-4-26b-a4b</code>, <code>qwen3.8-27b</code>, <code>qwen4-35b-a3b</code>, <code>inkling-2-mini</code></td></tr>
         </tbody>
       </table>
-      <p class="model-note">Qwen4-35B-A3B downloads in two UD-IQ2_XXS shards (23.40 GB total). Setup checks memory before downloading. Allow at least 16 GiB on NVIDIA GPUs or 24 GiB on Apple Silicon. For more headroom, use 24 GiB or more on NVIDIA or 32 GiB or more on Apple Silicon.</p>
+      <p class="model-note">Before downloading Qwen4-35B-A3B, setup checks for at least 16 GiB on NVIDIA GPUs or 24 GiB on Apple Silicon. The two UD-IQ2_XXS files total 23.40 GB. For more working memory, use at least 24 GiB on NVIDIA or 32 GiB on Apple Silicon.</p>
     </div>
   </section>
 
   <section class="section" id="find">
     <div class="wrap feature">
       <div class="feature-copy" data-motion-copy>
-        <h2>Find the words you remember.</h2>
-        <p>Search a transcript for a word or phrase. Select a timestamp in the app to hear it in the recording.</p>
-        <p>Export as Markdown, plain text, JSON, SRT or VTT.</p>
-        <p>Portable ZIP64 Export saves recordings, transcripts, summaries, speaker labels, Chat histories and portable settings with a SHA-256 manifest. It excludes models you can download again and search indexes you can rebuild.</p>
+        <h2>Search and export transcripts</h2>
+        <p>Search for a word or phrase across transcripts. Select a timestamp to play that part of the recording.</p>
+        <p>Save a transcript as Markdown, plain text or JSON, or export subtitles as SRT or VTT.</p>
+        <p>Portable ZIP64 Export includes audio, transcripts, summaries, speaker labels, Chat histories, portable settings and a SHA-256 manifest. It skips models you can download again and search indexes you can rebuild.</p>
       </div>
       <figure class="sample-sheet" id="find-animation" data-anim="find">
         <div class="sample-turn">
@@ -456,10 +454,10 @@
   <section class="section" id="chat">
     <div class="wrap feature chat-feature">
       <div class="feature-copy" data-motion-copy>
-        <h2>Ask questions about your recordings.</h2>
-        <p>Ask across all recordings, filter by tag or date, or open a single recording from History with <strong>Ask in Chat</strong>.</p>
-        <p>AvaNevis saves threads on your disk and checks every citation against your transcripts. Select a citation to jump straight to that passage and timestamp.</p>
-        <p>Select <strong>Copy</strong> to keep paragraphs, code blocks and citations in the copied answer.</p>
+        <h2>Check answers across recordings</h2>
+        <p>Ask Chat about your whole library or filter by tag or date. For one recording, select <strong>Ask in Chat</strong> in History.</p>
+        <p>AvaNevis checks each citation against the transcript and saves the conversation locally. Select a citation to read the passage at that timestamp.</p>
+        <p>Use <strong>Copy</strong> to keep citations, paragraphs and code blocks with the answer.</p>
       </div>
       <figure class="app-specimen">
         <picture data-motion-image>
@@ -480,7 +478,7 @@
     <div class="wrap">
       <div class="section-head" data-motion-copy>
         <h2>Download AvaNevis v0.4.1</h2>
-        <p>These installers are for 0.4.1. The 0.5.0 features described above are in preview.</p>
+        <p>These downloads use Whisper for transcription. Parakeet v3 and the other v0.5.0 changes are still in preview.</p>
         <nav class="platform-links" aria-label="Download platforms">
           <a class="text-link" href="#download-windows">Windows</a>
           <a class="text-link" href="#download-macos">macOS</a>
@@ -492,9 +490,9 @@
           <div class="ledger-os-head">
             <h3>Windows</h3>
             <p>Windows 10 and 11, x64</p>
-            <p>Unsigned installer. Windows SmartScreen may show a warning.</p>
+            <p>Windows SmartScreen may show a warning because the installer is unsigned.</p>
             <p><a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.4.1">Windows installation guidance</a></p>
-            <p>Version 0.4.1 downloads about 500 MB during first-time setup.</p>
+            <p>First-time setup downloads about 500 MB for Whisper.</p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
@@ -513,9 +511,9 @@
           <div class="ledger-os-head">
             <h3>macOS</h3>
             <p>macOS 15 and later, Apple Silicon</p>
-            <p>The published v0.4.1 app is ad-hoc signed, so macOS may ask you to approve it in Privacy &amp; Security. Starting with v0.5.0, the official macOS DMG is Developer ID signed and Apple notarized, with Squirrel.Mac in-app updates after a one-time manual upgrade from v0.4.1.</p>
+            <p>The v0.4.1 app has an ad-hoc signature. macOS may ask you to approve it in Privacy &amp; Security. The official v0.5.0 DMG is Developer ID signed and Apple notarized. Upgrade manually from v0.4.1 once, then use Squirrel.Mac for in-app updates.</p>
             <p><a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/master/docs/guides/MACOS_INSTALLATION.md">macOS installation guidance</a></p>
-            <p>Version 0.4.1 downloads about 500 MB during first-time setup.</p>
+            <p>First-time setup downloads about 500 MB for Whisper.</p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
@@ -545,9 +543,9 @@
         <article class="ledger-os" id="download-linux">
           <div class="ledger-os-head">
             <h3>Linux (Core Beta)</h3>
-            <p>x86_64. Omarchy 4 and CachyOS on Hyprland with Wayland and PipeWire are supported. Vanilla Arch Linux and other Linux desktops and distributions are experimental.</p>
+            <p>AvaNevis supports x86_64 on Omarchy 4 and CachyOS with Hyprland, Wayland and PipeWire. Vanilla Arch Linux and other desktops and distributions remain experimental.</p>
             <p><a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/master/docs/guides/LINUX_EXPERIMENTAL.md">Linux installation guidance</a></p>
-            <p>Version 0.4.1 downloads about 500 MB during first-time setup.</p>
+            <p>First-time setup downloads about 500 MB for Whisper.</p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
@@ -588,7 +586,7 @@
         </article>
       </div>
       <p id="sha-status" class="sr-only" aria-live="polite"></p>
-      <p class="runtime-note"><strong>Bundled runtime.</strong> Installers include the required runtime, so you do not need a system Python installation. Bundled ffmpeg 8.1.2 runs as a separate subprocess under GPLv3; see <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+      <p class="runtime-note">The installers include the runtime, so you don’t need to install Python. AvaNevis runs ffmpeg 8.1.2 as a separate process under GPLv3.</p>
       <ul class="download-more">
         <li><a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.4.1">Release notes for v0.4.1</a></li>
         <li><a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/master/docs/guides/MACOS_INSTALLATION.md">macOS install guide</a></li>
@@ -601,8 +599,8 @@
   <section class="section section--tight open-source" id="open-source">
     <div class="wrap">
       <div class="section-head" data-motion-copy>
-        <h2>Free under the MIT licence.</h2>
-        <p>AvaNevis has no accounts, credits or paid tiers. All five transcript formats and Portable ZIP64 Export are free.</p>
+        <h2>Inspect the source code</h2>
+        <p>The MIT licence lets you read, modify and redistribute the AvaNevis code. You can also build the app from source.</p>
       </div>
       <div class="os-buttons">
         <a class="btn btn-ghost" href="https://github.com/AmirArshad/ava-nevis" target="_blank" rel="noopener">View on GitHub</a>
@@ -619,75 +617,75 @@
       <div class="faq-list">
         <details>
           <summary>Can I transcribe a file I already have?</summary>
-          <p>Yes. Import a WAV, MP3 or Opus file. AvaNevis transcribes it on your device.</p>
+          <p>Import a WAV, MP3 or Opus file to transcribe it locally.</p>
         </details>
         <details>
           <summary>Does AvaNevis upload my audio?</summary>
-          <p>No. Recordings and transcripts stay on your device. AvaNevis has no accounts and collects no telemetry.</p>
+          <p>No. AvaNevis processes your audio on your computer, including when you use the optional add-ons.</p>
         </details>
         <details>
           <summary>Will it run on my computer?</summary>
-          <p>AvaNevis runs on Windows 10 and 11 (x64), macOS 15 and later (Apple Silicon), and Linux (x86_64, Core Beta). Linux support covers Omarchy 4 and CachyOS on Hyprland with Wayland and PipeWire. Other Linux desktops and distributions are experimental. There is no mobile app.</p>
+          <p>You need Windows 10 or 11 (x64), macOS 15 or later (Apple Silicon) or Linux (x86_64, Core Beta). Linux support covers Omarchy 4 and CachyOS with Hyprland, Wayland and PipeWire. Other Linux desktops and distributions are experimental. There’s no mobile app.</p>
         </details>
         <details>
           <summary>How much will I need to download?</summary>
-          <p>The published v0.4.1 installers are 265 MiB (Windows), 944 MiB (macOS) and 380 MiB (Linux AppImage), and v0.4.1 first-time setup downloads about 500 MB for the default Whisper model. In the v0.5.0 preview, Windows and Linux include the CPU runtime (int8) and setup downloads 670.6 MB for Parakeet v3 plus 2.3 MB for the voice-activity model.</p>
+          <p>For v0.4.1, allow 265 MiB for Windows, 944 MiB for macOS or 380 MiB for the Linux AppImage. First-time setup adds about 500 MB for Whisper. In the v0.5.0 preview on Windows and Linux, setup asks before downloading two models. Parakeet v3 takes 670.6 MB and the voice activity detection model takes 2.3 MB.</p>
         </details>
         <details>
           <summary>How do I install AvaNevis on Windows or macOS?</summary>
-          <p>The Windows installer is unsigned, so SmartScreen may warn you. The published v0.4.1 macOS app is ad-hoc signed, so macOS may ask you to approve it in Privacy &amp; Security. Starting with v0.5.0, the official macOS DMG is Developer ID signed and Apple notarized; upgrading from v0.4.1 requires a one-time manual DMG download, and Squirrel.Mac handles in-app updates from v0.5.0 onward.</p>
+          <p>On Windows, the unsigned installer may trigger a SmartScreen warning. On macOS, you may need to approve the ad-hoc signed v0.4.1 app in Privacy &amp; Security. To upgrade from v0.4.1, download the Developer ID signed and Apple notarized v0.5.0 DMG manually when available. Squirrel.Mac handles subsequent updates in the app.</p>
         </details>
         <details>
           <summary>Which languages can I transcribe?</summary>
-          <p>Parakeet v3 (parakeet-tdt-0.6b-v3) is the only transcription engine in 0.5.0. It detects the language automatically across 25 European languages. Apple Silicon includes the Metal runtime (parakeet-mlx 0.8.1). You can still read, search and export existing Whisper transcripts.</p>
+          <p>Parakeet v3 automatically recognises 25 European languages in the v0.5.0 preview. You can still read, search and export your existing Whisper transcripts.</p>
         </details>
         <details>
           <summary>Do I need a token to identify speakers?</summary>
-          <p>Token-free Speakrs 0.8.1 runs locally with CoreML on Apple Silicon. On Windows and Linux, it uses driver-only CUDA on Turing or newer NVIDIA GPUs.</p>
+          <p>No. Once you install Speakrs in the v0.5.0 preview, you can label speakers offline without a token.</p>
         </details>
         <details>
           <summary>Can I transcribe offline?</summary>
-          <p>Yes. After you download the model, recording, transcription and search work offline. Installed add-ons also run locally. AvaNevis uses the network for model downloads, optional add-on setup and update checks.</p>
+          <p>Yes. Download the transcription model first, then disconnect to record, transcribe and search. Install any optional add-ons and their models before you go offline.</p>
         </details>
         <details>
           <summary>What is Summaries &amp; Chat?</summary>
-          <p>Summaries &amp; Chat is an optional add-on that uses a local language model to summarise recordings and answer questions about them.</p>
+          <p>It’s an optional add-on that uses a local language model to summarise transcripts and answer questions about your recordings.</p>
         </details>
         <details>
           <summary>Do summaries and chat run on my computer?</summary>
-          <p>Yes. Summaries and chat run locally after you install the add-on and a model. Setup requires additional downloads.</p>
+          <p>Yes. Install the add-on and download a model for your hardware. AvaNevis loads one model at a time.</p>
         </details>
         <details>
           <summary>Which local language models can I use?</summary>
-          <p>Choose from 11 models in the Compact, Balanced and High-Capability tiers. Qwen4-35B-A3B downloads in two UD-IQ2_XXS shards (23.40 GB total). Setup checks memory before downloading. Allow at least 16 GiB on NVIDIA GPUs or 24 GiB on Apple Silicon. For more headroom, use 24 GiB or more on NVIDIA or 32 GiB or more on Apple Silicon.</p>
+          <p>The v0.5.0 preview offers 11 models across three hardware tiers. Choose a Compact, Balanced or High-Capability model based on available memory.</p>
         </details>
         <details>
           <summary>Does Summaries &amp; Chat require a GPU?</summary>
-          <p>Yes. Summaries &amp; Chat uses llama.cpp b13023 with CUDA 13.5 on Windows and Linux or Metal on macOS.</p>
+          <p>Yes. You need a compatible NVIDIA GPU on Windows or Linux, or a Mac with Apple Silicon.</p>
         </details>
         <details>
           <summary>What can a meeting summary include?</summary>
-          <p>A meeting summary can include topics, decisions and action items, with timestamps linked to the transcript. Its contents depend on the recording.</p>
+          <p>The meeting format groups topics, decisions and action items with links to the relevant transcript passages.</p>
         </details>
         <details>
           <summary>Which languages can I use for summaries?</summary>
-          <p>Summaries are available in English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean and Portuguese. Model and hardware requirements still apply.</p>
+          <p>Choose English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean or Portuguese.</p>
         </details>
         <details>
           <summary>Can I ask questions about more than one recording?</summary>
-          <p>Yes. Chat can search across recordings, filter by tag or date, or focus on one recording.</p>
+          <p>Yes. Ask about your entire library or narrow the search by date or tag.</p>
         </details>
         <details>
           <summary>How can I check a chat answer?</summary>
-          <p>Select a citation to open the transcript passage and timestamp. Copy keeps the citations with your answer.</p>
+          <p>Select a citation to compare the answer with the speaker’s words at that timestamp. AvaNevis verifies the citation against the transcript.</p>
         </details>
         <details>
           <summary>Do I need Summaries &amp; Chat to search a transcript?</summary>
-          <p>No. Transcript search is built in. Select a timestamp in the app to hear that part of the recording.</p>
+          <p>No. You can search for words and phrases as soon as you have a transcript.</p>
         </details>
         <details>
           <summary>What happens when I delete a recording?</summary>
-          <p>AvaNevis deletes its copy of the audio, the transcript and associated data such as summaries and speaker labels. Files you imported or exported outside the app stay where you saved them. Uninstalling AvaNevis may leave the app’s data folder on disk.</p>
+          <p>AvaNevis removes its copy of the audio, the transcript, summaries and speaker labels. It leaves original files and exports outside the app untouched. Uninstalling the app may leave its data folder on disk.</p>
         </details>
       </div>
     </div>
@@ -696,8 +694,8 @@
   <section class="closing" id="closing">
     <div class="wrap">
       <img class="closing-mark" src="assets/logo-256.png" alt="" width="40" height="40" loading="lazy" decoding="async">
-      <h2 data-motion-copy>Record audio or import a file. Keep the transcript.</h2>
-      <p>Free and open source.</p>
+      <h2 data-motion-copy>Transcribe your first recording</h2>
+      <p>Download AvaNevis, install the transcription model and open an audio file.</p>
       <div class="closing-cta">
         <a class="btn btn-primary" id="closing-download" href="#download" data-download-cta>Choose a desktop download</a>
         <a class="btn btn-ghost" href="https://github.com/AmirArshad/ava-nevis" target="_blank" rel="noopener">View on GitHub</a>

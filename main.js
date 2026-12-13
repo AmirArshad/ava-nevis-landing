@@ -72,18 +72,20 @@
     }
   }
 
-  /* Each text block and product detail gets one entrance. The HTML supplies its resting state. */
+  /* Observe rows separately so a stacked diagram keeps its timing on mobile. */
   function initSectionMotion() {
     if (!('IntersectionObserver' in window)) return;
+    var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (preference.matches || !preference.addEventListener) return;
     var targets = document.querySelectorAll(
-      '#flow-animation .flow-number, #record-animation .capture-track, ' +
-      '#transcribe-animation .turn-meta, #speakers-animation tbody strong, ' +
-      '#find-animation mark, [data-motion-copy], [data-motion-image]'
+      '#flow-animation li, #record-animation .capture-track:last-child, #transcribe-animation .sample-turn, ' +
+      '#speakers-animation tbody tr:last-child, #find-animation mark, [data-motion-copy], [data-motion-image]'
     );
     if (!targets.length) return;
 
-    var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!preference.addEventListener) return;
+    var match = document.querySelector('#find-animation mark');
+    if (match) match.dataset.match = match.textContent;
+
     var keyboardNavigation = false;
     document.addEventListener('keydown', function (event) {
       if (['Tab', 'Enter', ' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(event.key)) {
@@ -97,32 +99,35 @@
     var observer = new IntersectionObserver(function (entries) {
       var anchor = document.querySelector(':target');
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting || entry.intersectionRatio < 0.1) return;
+        if (!entry.isIntersecting) return;
         var target = entry.target;
         observer.unobserve(target);
-        target.classList.remove('motion-pending');
-        var slot = target.closest('[data-anim]') || target;
-        if (preference.matches || keyboardNavigation || slot.contains(document.activeElement) ||
-            (anchor && (anchor.contains(slot) || slot.contains(anchor)))) return;
-        target.classList.add('motion-visible');
+        if (keyboardNavigation || target.contains(document.activeElement) ||
+            (anchor && (anchor.contains(target) || target.contains(anchor)))) return;
+        var diagram = target.closest('#record-animation, #speakers-animation');
+        (diagram || target).classList.add('motion-visible');
       });
-    }, { threshold: 0.1 });
-    targets.forEach(function (target) {
-      observer.observe(target);
-      if (!preference.matches && target.matches('[data-motion-copy], [data-motion-image]')) {
-        target.classList.add('motion-pending');
-      }
     });
 
-    // Clearing played effects prevents a replay when motion is enabled again.
+    // Leave everything painted. Only the hero copy gets a light first-load entrance.
+    var fresh = !window.scrollY && !location.hash;
+    var belowFold = Array.from(targets).filter(function (target) {
+      return target.getBoundingClientRect().top >= window.innerHeight;
+    });
+    belowFold.forEach(function (target) { observer.observe(target); });
+    if (fresh) {
+      document.querySelectorAll('#hero [data-motion-copy]').forEach(function (target) {
+        if (!belowFold.includes(target)) target.classList.add('motion-visible');
+      });
+    }
+
     preference.addEventListener('change', function () {
-      document.querySelectorAll('.motion-visible, .motion-pending').forEach(function (target) {
-        target.classList.remove('motion-visible', 'motion-pending');
+      observer.disconnect();
+      document.querySelectorAll('.motion-visible').forEach(function (target) {
+        target.classList.remove('motion-visible');
       });
-    });
+    }, { once: true });
   }
-
-  initSectionMotion();
 
   /* Build the tabs from the headings so the unenhanced page reads in order. */
   document.querySelectorAll('.outputs').forEach(function (group) {
@@ -131,7 +136,8 @@
     list.setAttribute('role', 'tablist');
     list.setAttribute('aria-label', group.getAttribute('aria-label'));
 
-    function selectPanel(index) {
+    function selectPanel(index, animate) {
+      group.toggleAttribute('data-switching', !!animate);
       tabs.forEach(function (tab, i) {
         var selected = index === i;
         tab.tabIndex = selected ? 0 : -1;
@@ -153,8 +159,8 @@
       panel.setAttribute('role', 'tabpanel');
       panel.setAttribute('aria-labelledby', tab.id);
       panel.tabIndex = 0;
-      tab.addEventListener('click', function () {
-        selectPanel(index);
+      tab.addEventListener('click', function (event) {
+        selectPanel(index, event.detail > 0);
         tab.focus();
       });
       tab.addEventListener('keydown', function (event) {
@@ -179,7 +185,8 @@
     /* Expose the transcript before native fragment navigation moves focus. */
     group.querySelectorAll('a[href^="#turn-"]').forEach(function (link) {
       link.addEventListener('click', function (event) {
-        if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) selectPanel(0);
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        selectPanel(0, event.detail > 0);
       });
     });
   });
@@ -268,6 +275,8 @@
       }
     });
   });
+
+  initSectionMotion();
 
   function fallbackCopy(text) {
     var previousFocus = document.activeElement;

@@ -1,16 +1,18 @@
 # AvaNevis
 
-> AvaNevis is a free, open-source audio recorder and transcription app for Windows, macOS and Linux (Core Beta). Recording, transcription and search run on your device. Installed add-ons also run locally. No account, no audio uploads, no telemetry.
+> AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux (Core Beta). Transcribe and summarise meetings on your own computer. AvaNevis keeps audio and transcripts on your device and collects no telemetry.
 
-The v0.5.0 preview records microphone and desktop audio on separate tracks with live per-source mute. Parakeet v3 detects and transcribes 25 European languages. Optional token-free Speakrs identifies speakers locally.
+The v0.5.0 preview records your microphone and desktop on separate tracks without a meeting bot. Parakeet v3 transcribes offline in 25 European languages. Optional Speakrs 0.8.1 groups speech by voice without a token.
 
-Summaries & Chat offers 11 local models across three tiers (Compact, Balanced and High-Capability), including Qwen4-35B-A3B. It supports 11 summary languages and verified transcript citations. Add-ons require compatible hardware and additional downloads.
+With Summaries & Chat, choose from 11 local language models for structured summaries and questions across recordings. Check answers against verified transcript citations. Both add-ons require compatible hardware and separate downloads.
 
-Export transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Export saves your recording library. Apple notarizes official Developer ID signed macOS builds from v0.5.0. The downloads below are for the published v0.4.1 release.
+Save transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Export saves your library.
 
 - [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, privacy details, SHA-256 hashes and FAQ.
 
-## Download
+## Download v0.4.1
+
+Windows SmartScreen may warn you about the unsigned installer. The v0.4.1 macOS app has an ad-hoc signature. The official v0.5.0 DMG is Developer ID signed and Apple notarized.
 
 - [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.exe): Windows 10 and 11, x64. Installer, 265 MiB.
 - [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.dmg): macOS 15 and later, Apple Silicon. Disk image, 944 MiB.
@@ -23,11 +25,11 @@ Export transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Exp
 
 ## Features in the v0.5.0 preview
 
-- [How it works](https://avanevis.com/#how-it-works): capture or import, transcribe, search and export.
+- [How it works](https://avanevis.com/#how-it-works): follow a cited answer back to the sample transcript.
 - [Record](https://avanevis.com/#record): mute microphone or desktop audio independently while recording.
 - [Transcribe](https://avanevis.com/#transcribe): Parakeet v3 on your device, with automatic language detection.
 - [Speakers](https://avanevis.com/#speakers): speaker identification with names you can change.
-- [Summaries](https://avanevis.com/#summaries): structured local summaries in 11 languages, using recording-type formats and 11 local models.
+- [Summaries](https://avanevis.com/#summaries): summary formats, 11 languages and hardware requirements by model.
 - [Search and export](https://avanevis.com/#find): full-text search across transcripts, export in five formats.
 - [Chat](https://avanevis.com/#chat): ask across all recordings or a single recording, with saved local threads, on-demand model loading and verified citations.
 
@@ -42,8 +44,8 @@ Export transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Exp
 
 ## Privacy
 
-- [Privacy](https://avanevis.com/#privacy): recording, transcription, search and storage stay on your computer. Installed speaker identification and Summaries & Chat also run locally. No account, audio uploads or telemetry.
-- [Privacy policy](https://avanevis.com/privacy.html#recording-storage): storage and deletion. The network is used for initial model downloads, optional add-on setup and update checks.
+- [Privacy](https://avanevis.com/#privacy): record without an account or audio uploads.
+- [Privacy policy](https://avanevis.com/privacy.html#recording-storage): local storage, deletion, setup downloads and update checks.
 
 ## FAQ
 
