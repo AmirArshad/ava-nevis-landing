@@ -66,23 +66,17 @@ The focus ring is the only box-shadow on the page. No other shadows, no glows, n
 
 ## Logo layer
 
-Logo-sampled colours (from `master-icon.png`):
-
-```css
---brand-plum: #2e0d33; /* deep plum disc background */
---brand-gold: #cca367; /* gold ring and waveform */
---brand-teal: #33717b; /* teal swoosh */
---brand-slate: #453a4a; /* slate microphone body */
-```
-
-The logo is a deep plum disc with a thin gold ring, a dark slate microphone silhouette, a gold audio waveform across it, a small teal swoosh on the right, and a small gold circuit motif on the mic body.
+The **Hasht** brand mark is a crystalline faceted eight-point Persian star (Rub el Hizb) in lilac tones (`#ddd3ea` to `#87769e`) with a negative-space horizontal audio waveform cut through the center, set on a deep obsidian-slate to subtle plum dark background (`#0b0c0e` to `#1c1626`).
 
 Application rules:
 
 - **Never recolour the logo.** Use the supplied artwork as-is.
-- Plum, gold and teal are for **brand moments only**: hero, logo lockup, section markers. Never for body UI.
-- The lilac accent is the interactive accent everywhere else.
-- Logo assets in the repo: `assets/master-icon.png` (1024px, hero and favicon source), `assets/logo.png` (256px), and `assets/icons/*` sizes as needed.
+- Keep the lilac accent (`--accent`) for interactive UI across the site.
+- Canonical logo assets in the repo:
+  - `assets/logo-hasht.svg` (full faceted SVG master for `32px+`, navbar, closing mark, and Open Graph card)
+  - `assets/logo-hasht-compact.svg` (simplified high-contrast 16–24px SVG master for small favicons)
+  - `assets/logo-hasht-template.svg` (monochrome 18px template SVG)
+  - `assets/favicon.ico`, `assets/icon-16.png` through `assets/icon-1024.png`, `assets/logo-256.png`, `assets/logo-1024.png`, and `manifest.webmanifest`.
 
 ## Landing page patterns
 

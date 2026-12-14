@@ -335,8 +335,8 @@ code {
 }
 
 .brand img {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-mark-sm);
 }
 
@@ -1554,8 +1554,8 @@ html.js .mobile-menu.is-open {
 
 .closing-mark {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 52px;
+  height: 52px;
   margin: 0 0 var(--space-6);
   border-radius: var(--radius-mark-lg);
 }
