@@ -88,11 +88,26 @@ test('required assets exist and are valid images', async () => {
     const size = pngSize(buffer);
     assert.deepEqual(size, expected, `${rel} is ${expected.width}x${expected.height}`);
   }
-  for (const rel of ['assets/icon-16.png', 'assets/icon-32.png', 'assets/icon-48.png',
-    'assets/icon-64.png', 'assets/icon-128.png', 'assets/icon-256.png',
+  for (const rel of ['assets/icon-16.png', 'assets/icon-24.png', 'assets/icon-32.png', 'assets/icon-48.png',
+    'assets/icon-64.png', 'assets/icon-128.png', 'assets/icon-192.png', 'assets/icon-256.png',
     'assets/icon-512.png', 'assets/icon-1024.png']) {
     const buffer = await readFile(join(ROOT, rel));
     pngSize(buffer);
+  }
+  for (const rel of ['assets/logo-hasht.svg', 'assets/logo-hasht-compact.svg', 'assets/logo-hasht-template.svg']) {
+    const svg = await read(rel);
+    assert.match(svg, /^<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, `${rel} is valid SVG`);
+  }
+  const manifest = JSON.parse(await read('manifest.webmanifest'));
+  assert.equal(manifest.name, 'AvaNevis', 'manifest name');
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 2, 'manifest icons present');
+  for (const icon of manifest.icons) {
+    const rel = icon.src.replace(/^\/+/, '');
+    assert.ok(await exists(rel), `manifest icon exists: ${icon.src}`);
+    if (icon.type === 'image/png' && /^\d+x\d+$/.test(icon.sizes)) {
+      const [width, height] = icon.sizes.split('x').map(Number);
+      assert.deepEqual(pngSize(await readFile(join(ROOT, rel))), { width, height }, `manifest icon size: ${icon.src}`);
+    }
   }
   const ico = await readFile(join(ROOT, 'assets/favicon.ico'));
   assert.deepEqual([...ico.subarray(0, 4)], [0x00, 0x00, 0x01, 0x00], 'favicon.ico header');
@@ -120,6 +135,8 @@ test('meta tags are present', async () => {
   assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/, 'viewport present');
   assert.match(html, /<meta name="theme-color" content="#101214">/, 'theme colour present');
   assert.match(html, /<link rel="icon" href="assets\/favicon\.ico"/, 'favicon link present');
+  assert.match(html, /<link rel="icon" href="assets\/logo-hasht-compact\.svg" type="image\/svg\+xml"/, 'compact SVG favicon link present');
+  assert.match(html, /<link rel="manifest" href="manifest\.webmanifest"/, 'web manifest link present');
   assert.match(html, /<meta property="og:title"/, 'Open Graph title present');
   assert.match(html, /<html lang="en">/, 'language set');
 });
