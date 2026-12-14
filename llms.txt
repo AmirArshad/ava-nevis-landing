@@ -2,7 +2,7 @@
 
 > AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux. Transcribe and summarise meetings on your own computer. AvaNevis keeps audio and transcripts on your device and collects no telemetry.
 
-The v0.5.0 preview records your microphone and desktop on separate tracks without a meeting bot. Parakeet v3 transcribes offline in 25 European languages. Optional Speakrs 0.8.1 groups speech by voice without a token.
+AvaNevis v0.5.0 records your microphone and desktop on separate tracks without a meeting bot. Parakeet v3 transcribes offline in 25 European languages. Optional Speakrs 0.8.1 groups speech by voice without a token.
 
 With Summaries & Chat, choose from 11 local language models for structured summaries and questions across recordings. Check answers against verified transcript citations. Both add-ons require compatible hardware and separate downloads.
 
@@ -10,20 +10,19 @@ Save transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Expor
 
 - [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, privacy details, SHA-256 hashes and FAQ.
 
-## Download v0.4.1
+## Download v0.5.0
 
-Windows SmartScreen may warn you about the unsigned installer. The v0.4.1 macOS app has an ad-hoc signature. The official v0.5.0 DMG is Developer ID signed and Apple notarized.
+Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is Developer ID signed and Apple notarized. If you use v0.4.1 on Mac, install the DMG manually once. From v0.5.0 onwards, you can update in the app.
 
-- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.exe): Windows 10 and 11, x64. Installer, 265 MiB.
-- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.dmg): macOS 15 and later, Apple Silicon. Disk image, 944 MiB.
-- [macOS (.zip)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.zip): macOS 15 and later, Apple Silicon. Alternate archive, 913 MiB.
-- [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.AppImage): x86_64, 380 MiB. Arch-based Linux distributions are primary and tested on CachyOS and Omarchy 4 with Wayland and PipeWire. Other Linux distributions and desktops are untested.
-- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.deb): x86_64, 281 MiB, experimental.
-- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/AvaNevis-Setup-0.4.1.pkg.tar.zst): Arch, CachyOS and Omarchy, 344 MiB.
+- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/AvaNevis-Setup-0.5.0.exe): Windows 10 and 11, x64. Installer, 195 MiB.
+- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/AvaNevis-Setup-0.5.0.dmg): macOS 15 and later, Apple Silicon. Disk image, 981 MiB.
+- [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/AvaNevis-Setup-0.5.0.AppImage): x86_64, 255 MiB. Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
+- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/AvaNevis-Setup-0.5.0.deb): x86_64, 192 MiB, experimental.
+- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/AvaNevis-Setup-0.5.0.pkg.tar.zst): Arch, CachyOS and Omarchy, 236 MiB.
 - [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
-- [All v0.4.1 downloads](https://avanevis.com/#download): every installer. First-time setup separately downloads about 500 MB for the default Whisper model.
+- [All v0.5.0 downloads](https://avanevis.com/#download): every installer. On Windows and Linux, setup asks before downloading Parakeet v3 (670.6 MB) and the voice activity detector (2.3 MB).
 
-## Features in the v0.5.0 preview
+## Features
 
 - [How it works](https://avanevis.com/#how-it-works): follow a cited answer back to the sample transcript.
 - [Record](https://avanevis.com/#record): record microphone and desktop audio on separate tracks, mix them on stop, and mute either track live.
@@ -54,4 +53,4 @@ Windows SmartScreen may warn you about the unsigned installer. The v0.4.1 macOS 
 ## Optional
 
 - [Source code on GitHub](https://github.com/AmirArshad/ava-nevis): the app is free and open source under the MIT licence.
-- [Release notes for v0.4.1](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.4.1): what changed in the current release.
+- [Release notes for v0.5.0](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.0): what changed in the current release.

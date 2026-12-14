@@ -74,7 +74,7 @@ function attachListeners(page, baseUrl, label, errors, failedRequests, thirdPart
     }
   });
   page.on('requestfailed', (req) => {
-    failedRequests.push(`${label}: ${req.url()}`);
+    failedRequests.push(`${label}: ${req.failure()?.errorText} ${req.url()}`);
   });
   page.on('response', (res) => {
     if (res.status() >= 400) {
@@ -181,7 +181,8 @@ async function checkWidth(browser, baseUrl, width) {
 
   for (const slug of ['index', 'otter', 'granola', 'fireflies', 'macwhisper', 'fathom']) {
     const path = `compare/${slug}.html`;
-    await page.goto(`${baseUrl}/${path}`);
+    /* Let Chromium finish fetching the favicon before the next navigation. */
+    await page.goto(`${baseUrl}/${path}`, { waitUntil: 'networkidle' });
     const excess = await page.evaluate(async () => {
       await document.fonts.ready;
       return Math.max(document.documentElement.scrollWidth - window.innerWidth,
@@ -255,10 +256,11 @@ async function checkDownloadCases(browser, baseUrl) {
       }[item.target];
       const text = await platformDetails.innerText();
       if (!requirement.test(text)) failures.push(`${item.name}: platform requirement missing from group`);
-      if (!text.includes('500 MB')) failures.push(`${item.name}: setup download size missing from group`);
-      if (item.target !== 'linux' && !/warning|Privacy & Security/i.test(text)) failures.push(`${item.name}: installer warning missing from group`);
+      if (item.target !== 'macos' && (!text.includes('670.6 MB') || !text.includes('2.3 MB'))) failures.push(`${item.name}: setup download size missing from group`);
+      if (item.target === 'macos' && !text.includes('Apple notarized')) failures.push('macOS signing details missing');
+      if (item.target === 'windows' && !text.includes('SmartScreen')) failures.push(`${item.name}: installer warning missing from group`);
       const releaseFile = await group.getByRole('link', { name: /^Download / }).first().getAttribute('href');
-      if (!releaseFile.startsWith('https://github.com/AmirArshad/ava-nevis/releases/download/v0.4.1/')) {
+      if (!releaseFile.startsWith('https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/')) {
         failures.push(`${item.name}: platform download does not lead to a release file`);
       }
     }
