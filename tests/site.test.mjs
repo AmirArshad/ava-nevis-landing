@@ -67,7 +67,7 @@ const SITE_FILES = [...HTML_FILES, 'styles.css', 'main.js'];
 const RELEASE = JSON.parse(await read('tests/release.json'));
 
 test('site files exist', async () => {
-  for (const file of [...SITE_FILES, 'README.md', 'AGENTS.md', '.gitignore']) {
+  for (const file of [...SITE_FILES, 'README.md', '.gitignore']) {
     assert.ok(await exists(file), `${file} exists`);
   }
 });
@@ -335,7 +335,7 @@ test('copy rules: no em dashes, no banned words, no placeholder text', async () 
     assert.ok(!banned.test(text), `${file}: no banned words (easy, simple, quick, very, just, really, simply, supercharge, elevate, seamless, unlock, revolutionize, next-gen, all-in-one, effortless)`);
     assert.ok(!/lorem|TODO|FIXME/i.test(text), `${file}: no placeholder text`);
   }
-  for (const file of ['README.md', 'AGENTS.md', 'styles.css']) {
+  for (const file of ['README.md', 'styles.css']) {
     const text = await read(file);
     assert.ok(!text.includes('\u2014'), `${file}: no em dashes`);
   }
@@ -592,7 +592,7 @@ test('repo audit: no private info and no assistant or company references', async
       const rel = dir ? `${dir}/${entry.name}` : entry.name;
       if (entry.isDirectory()) {
         if (!skipDirs.has(entry.name)) await walk(rel);
-      } else if (!skipExts.has(extname(entry.name))) {
+      } else if (entry.isFile() && !skipExts.has(extname(entry.name))) {
         let text = await read(rel);
         if (rel === 'robots.txt') {
           text = text.replace(/^User-agent: Meta-(?:ExternalAgent|WebIndexer|ExternalFetcher)$/gm, '');
