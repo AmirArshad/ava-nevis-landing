@@ -1,0 +1,26 @@
+{
+  "date": "{{release.date}}",
+  "longDate": "{{release.longdate}}",
+  "installers": {
+    "exe": [
+      "{{exe.bytes}}",
+      "{{exe.sha256}}"
+    ],
+    "dmg": [
+      "{{dmg.bytes}}",
+      "{{dmg.sha256}}"
+    ],
+    "appimage": [
+      "{{appimage.bytes}}",
+      "{{appimage.sha256}}"
+    ],
+    "deb": [
+      "{{deb.bytes}}",
+      "{{deb.sha256}}"
+    ],
+    "pkg": [
+      "{{pkg.bytes}}",
+      "{{pkg.sha256}}"
+    ]
+  }
+}

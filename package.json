@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "check:responsive": "node scripts/check-responsive.mjs",
+    "release:fill": "node scripts/fill-release.mjs",
     "serve": "node scripts/serve.mjs",
     "sponsors:disable": "node scripts/toggle-sponsors.mjs disable",
     "sponsors:enable": "node scripts/toggle-sponsors.mjs enable",
     "test": "node --test tests/site.test.mjs"
   },
   "type": "module",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "devDependencies": {
     "playwright": "^1.65.2"
   }

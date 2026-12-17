@@ -1454,6 +1454,31 @@ html.js .mobile-menu.is-open {
   text-decoration: underline;
 }
 
+.setup-notes {
+  margin-top: var(--space-10);
+}
+
+.setup-notes p + p,
+.setup-notes ul {
+  margin-top: var(--space-3);
+}
+
+.setup-notes li {
+  margin-bottom: var(--space-3);
+}
+
+.setup-notes strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .setup-notes {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-12);
+  }
+}
+
 .runtime-note {
   max-width: 720px;
   margin-top: var(--space-8);
