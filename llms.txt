@@ -2,7 +2,7 @@
 
 > AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux. Transcribe and summarise meetings on your own computer. AvaNevis keeps audio and transcripts on your device and collects no telemetry.
 
-AvaNevis v0.5.0 records your microphone and desktop on separate tracks without a meeting bot. Parakeet v3 transcribes offline in 25 European languages. Optional Speakrs 0.8.1 groups speech by voice without a token.
+AvaNevis v0.5.1 records your microphone and desktop on separate tracks without a meeting bot. Parakeet v3 transcribes offline in 25 European languages. Optional Speakrs 0.8.1 groups speech by voice without a token.
 
 With Summaries & Chat, choose from 11 local language models for structured summaries and questions across recordings. Check answers against verified transcript citations. Both add-ons require compatible hardware and separate downloads.
 
@@ -10,22 +10,24 @@ Save transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Expor
 
 - [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, privacy details, SHA-256 hashes and FAQ.
 
-## Download v0.5.0
+## Download v0.5.1
 
 Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is Developer ID signed and Apple notarized. If you use v0.4.1 on Mac, install the DMG manually once. From v0.5.0 onwards, you can update in the app.
 
-- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/AvaNevis-Setup-0.5.0.exe): Windows 10 and 11, x64. Installer, 195 MiB.
-- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/AvaNevis-Setup-0.5.0.dmg): macOS 15 and later, Apple Silicon. Disk image, 981 MiB.
-- [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/AvaNevis-Setup-0.5.0.AppImage): x86_64, 255 MiB. Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
-- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/AvaNevis-Setup-0.5.0.deb): x86_64, 192 MiB, experimental.
-- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/AvaNevis-Setup-0.5.0.pkg.tar.zst): Arch, CachyOS and Omarchy, 236 MiB.
+- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.exe): Windows 10 and 11, x64. Installer, {{exe.size}}.
+- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.dmg): macOS 15 and later, Apple Silicon. Disk image, {{dmg.size}}.
+- [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.AppImage): x86_64, {{appimage.size}}. Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
+- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.deb): x86_64, {{deb.size}}, experimental.
+- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.pkg.tar.zst): Arch, CachyOS and Omarchy, {{pkg.size}}.
 - [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
-- [All v0.5.0 downloads](https://avanevis.com/#download): every installer. On Windows and Linux, setup asks before downloading Parakeet v3 (670.6 MB) and the voice activity detector (2.3 MB).
+- [First launch](https://avanevis.com/#first-launch): guided setup for transcription, your microphone and optional add-ons.
+- [Upgrade to v0.5.1](https://avanevis.com/#upgrade): when to select Repair, and how to move from CUDA 12 to CUDA 13.
+- [All v0.5.1 downloads](https://avanevis.com/#download): every installer. On Windows and Linux, setup asks before downloading Parakeet v3 (670.6 MB) and the voice activity detector (2.3 MB).
 
 ## Features
 
 - [How it works](https://avanevis.com/#how-it-works): follow a cited answer back to the sample transcript.
-- [Record](https://avanevis.com/#record): record microphone and desktop audio on separate tracks, mix them on stop, and mute either track live.
+- [Record](https://avanevis.com/#record): record microphone and desktop audio on separate tracks, mix them on stop, and mute either track live. Record audio only if transcription isn’t set up yet.
 - [Transcribe](https://avanevis.com/#transcribe): Parakeet v3 on your device, with automatic language detection.
 - [Speakers](https://avanevis.com/#speakers): speaker identification with names you can change.
 - [Summaries](https://avanevis.com/#summaries): summary formats, 11 languages and hardware requirements by model.
@@ -53,4 +55,4 @@ Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is 
 ## Optional
 
 - [Source code on GitHub](https://github.com/AmirArshad/ava-nevis): the app is free and open source under the MIT licence.
-- [Release notes for v0.5.0](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.0): what changed in the current release.
+- [Release notes for v0.5.1](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.1): what changed in the current release.

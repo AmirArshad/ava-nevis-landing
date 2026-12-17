@@ -84,8 +84,12 @@ Application rules:
 - Place a one-line compatibility strip below the hero. Name supported call and browser audio sources, then list WAV, MP3 and Opus imports.
 - Show one synthetic recording in a tabbed specimen. Use sentence-case headings `Transcript`, `Speakers`, `Local summary` and `Chat and citations`. Link citations to the matching transcript turns. Render all four panels in reading order before JavaScript adds tabs.
 
-## Product facts for v0.5.0
+## Product facts for v0.5.1
 
+- Guided setup opens on a new install. It covers Parakeet v3, the microphone and optional add-ons. Nothing downloads until someone selects a setup button.
+- Choose **Record audio only** to record before Parakeet v3 is set up, then transcribe from History.
+- NVIDIA GPU transcription installed with v0.5.0 needs **Repair** once. Summaries & Chat models keep working until **Repair** moves them to the new runtime.
+- One card under AI Add-ons moves CUDA 12 installs to CUDA 13.
 - Mute the microphone or desktop audio independently during recording. Both tracks stay in sync.
 - The sole transcription engine detects 25 European languages automatically. Check the exact v3 engine identifier in `index.html#transcribe`.
 - Speakrs identifies speakers locally without a token.
@@ -97,7 +101,7 @@ Application rules:
 
 - Product name is **AvaNevis**. macOS display name is "AvaNevis Audio Recorder & Transcriber".
 - House copy rule from the app: use `recording` / `audio` / `Summaries & Chat` in plain copy. Keep `meetings.json`, `meeting_*` and `AI sidecars` internal. Use `summaries and speaker labels` for the last term.
-- Privacy posture, stated plainly: recording, transcription, speaker identification, summaries, and Chat run locally. No telemetry, no background audio uploads, no account required. First-Time Setup downloads the default transcription model. Optional add-ons and their models are downloaded when you start setup. Update checks also use the network.
+- Privacy posture, stated plainly: recording, transcription, speaker identification, summaries, and Chat run locally. No telemetry, no background audio uploads, no account required. Transcription setup downloads the default model when you start it. Optional add-ons and their models are downloaded when you start setup. Update checks also use the network.
 - Platforms: Windows 10/11 x64, macOS 15 or later on Apple Silicon, Linux x86_64 (Arch-based distributions primary and tested; other Linux distributions untested).
 - Download links point at the GitHub release: https://github.com/AmirArshad/ava-nevis/releases/latest
 - Never invent facts. Prices, guarantees, statistics, customer counts and testimonials come from a real source; a missing fact is a marked placeholder such as `{{price}}`, never an invention.

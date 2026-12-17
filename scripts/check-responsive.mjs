@@ -260,7 +260,7 @@ async function checkDownloadCases(browser, baseUrl) {
       if (item.target === 'macos' && !text.includes('Apple notarized')) failures.push('macOS signing details missing');
       if (item.target === 'windows' && !text.includes('SmartScreen')) failures.push(`${item.name}: installer warning missing from group`);
       const releaseFile = await group.getByRole('link', { name: /^Download / }).first().getAttribute('href');
-      if (!releaseFile.startsWith('https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/')) {
+      if (!releaseFile.startsWith('https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/')) {
         failures.push(`${item.name}: platform download does not lead to a release file`);
       }
     }

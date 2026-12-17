@@ -21,6 +21,7 @@ import { readFile, stat, readdir } from 'node:fs/promises';
 import { join, dirname, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { FILES, INSTALLERS, PLACEHOLDER, fill, releaseFacts } from '../scripts/fill-release.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -62,6 +63,8 @@ const COMPARISONS = {
 const COMPARE_FILES = Object.keys(COMPARISONS);
 const HTML_FILES = ['index.html', 'privacy.html', '404.html', ...COMPARE_FILES];
 const SITE_FILES = [...HTML_FILES, 'styles.css', 'main.js'];
+/* Published date and installer facts, written by scripts/fill-release.mjs. */
+const RELEASE = JSON.parse(await read('tests/release.json'));
 
 test('site files exist', async () => {
   for (const file of [...SITE_FILES, 'README.md', 'AGENTS.md', '.gitignore']) {
@@ -239,21 +242,27 @@ test('internal links and asset references resolve', async () => {
   }
 });
 
-test('download links and SHA-256 values are the real v0.5.0 release files', async () => {
+test('release facts are filled in (if this fails, run npm run release:fill after publication)', async () => {
+  const left = [];
+  for (const file of new Set([...SITE_FILES, ...FILES])) {
+    for (const [match] of (await read(file)).matchAll(PLACEHOLDER)) left.push(`${file}: ${match}`);
+  }
+  assert.deepEqual(left, [], 'DO NOT DEPLOY: unfilled release placeholders');
+});
+
+test('download links and SHA-256 values match the v0.5.1 release facts', async () => {
   const html = await read('index.html');
-  const base = 'https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.0/';
-  const assets = {
-    'AvaNevis-Setup-0.5.0.AppImage': [266939183, '1d279de32b63d40c151c8966cccc9aae13dcc6916d384bc131f42eaa54992181'],
-    'AvaNevis-Setup-0.5.0.deb': [200801276, '102301b6ba7ca09e34f6d97bdcaf13bf068155698aded90474a6788855873989'],
-    'AvaNevis-Setup-0.5.0.dmg': [1027994551, '8f6416f5f898d82eed6d8c5c0ffb3f57e3e3f3a78cca1419daca2320ef5e4d0b'],
-    'AvaNevis-Setup-0.5.0.exe': [203762536, '753b58ab26161ddbed0eda3e4af9bf1e1eba8e9a4102b59ad37b0707c0cc6014'],
-    'AvaNevis-Setup-0.5.0.pkg.tar.zst': [247079138, '894c16c042745e637255489bed75d6b66c5d187c59b6aa08b1044bfd8c7afb36']
-  };
+  const base = 'https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/';
   const index = await read('llms.txt');
   const full = await read('llms-full.txt');
+  const { installers } = RELEASE;
+  assert.deepEqual(Object.keys(installers), Object.keys(INSTALLERS));
   const entries = html.split('<div class="ledger-asset">').slice(1);
-  assert.equal(entries.length, Object.keys(assets).length);
-  for (const [file, [bytes, sha]] of Object.entries(assets)) {
+  assert.equal(entries.length, Object.keys(installers).length);
+  for (const [key, [bytes, sha]] of Object.entries(installers)) {
+    const file = `AvaNevis-Setup-0.5.1.${INSTALLERS[key]}`;
+    assert.match(bytes, /^[1-9]\d*$/, `byte count for ${file}`);
+    assert.match(sha, /^[0-9a-f]{64}$/, `SHA-256 for ${file}`);
     const size = Math.ceil(bytes / 1048576) + ' MiB';
     const entry = entries.find(row => row.includes(`<code>${file}</code>`));
     assert.ok(entry?.includes(`href="${base}${file}"`), `download link for ${file}`);
@@ -265,6 +274,40 @@ test('download links and SHA-256 values are the real v0.5.0 release files', asyn
       if (text === full) assert.ok(line.includes(sha), `crawler digest for ${file}`);
     }
   }
+});
+
+test('release facts are refused when the release or an asset is incomplete', () => {
+  const name = extension => `AvaNevis-Setup-9.9.9.${extension}`;
+  const asset = name => ({
+    name, state: 'uploaded', size: 1048577, digest: `sha256:${'a'.repeat(64)}`,
+    browser_download_url: `https://github.com/AmirArshad/ava-nevis/releases/download/v9.9.9/${name}`
+  });
+  const release = change => {
+    const value = {
+      tag_name: 'v9.9.9', draft: false, prerelease: false, published_at: '2030-01-02T23:30:00Z',
+      assets: [...Object.values(INSTALLERS).map(name), 'THIRD_PARTY_NOTICES.md'].map(asset)
+    };
+    change?.(value);
+    return value;
+  };
+  const facts = releaseFacts(release(), '9.9.9');
+  assert.equal(facts['release.date'], '2030-01-02');
+  assert.equal(facts['release.longdate'], '2 January 2030');
+  assert.equal(facts['exe.size'], '2 MiB');
+  assert.equal(fill('{{exe.bytes}}', facts), '1048577');
+  assert.throws(() => fill('{{exe.unknown}}', facts), /unknown placeholder/);
+  for (const [change, message] of [
+    [r => { r.tag_name = 'v9.9.8'; }, /expected v9\.9\.9/],
+    [r => { r.draft = true; }, /draft or prerelease/],
+    [r => { r.prerelease = true; }, /draft or prerelease/],
+    [r => { r.published_at = null; }, /no published date/],
+    [r => { r.assets.pop(); }, /THIRD_PARTY_NOTICES\.md is missing/],
+    [r => { r.assets.shift(); }, /\.exe is missing/],
+    [r => { r.assets[1].state = 'starter'; }, /\.dmg is missing/],
+    [r => { r.assets[0].digest = null; }, /no SHA-256 digest/],
+    [r => { r.assets[0].size = 0; }, /no size/],
+    [r => { r.assets[0].browser_download_url = 'https://example.com/a.exe'; }, /unexpected URL/]
+  ]) assert.throws(() => releaseFacts(release(change), '9.9.9'), message);
 });
 
 test('download choices have stable destinations and readable digests', async () => {
@@ -429,7 +472,7 @@ test('comparison pages link to each other and describe the visible breadcrumb', 
     assert.equal(web.name, title);
     assert.equal(web.url, home + page);
     assert.equal(web.datePublished, '2026-12-13');
-    assert.equal(web.dateModified, '2026-12-14');
+    assert.equal(web.dateModified, RELEASE.date);
     assert.deepEqual(web.isPartOf, { '@id': home + '#website' });
     assert.deepEqual(web.about, { '@id': home + '#app' });
     assert.equal(web.breadcrumb['@id'], crumbs['@id']);
@@ -460,9 +503,9 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.ok(app.featureList.length > 50, 'feature list present');
   assert.ok(app.screenshot.startsWith('https://avanevis.com/'), 'absolute screenshot URL');
   assert.equal(app.datePublished, '2026-12-02', 'datePublished present');
-  assert.equal(app.dateModified, '2026-12-14', 'dateModified present');
-  assert.equal(app.softwareVersion, '0.5.0');
-  assert.equal(app.releaseNotes, 'https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.0', 'releaseNotes present');
+  assert.equal(app.dateModified, RELEASE.date, 'dateModified present');
+  assert.equal(app.softwareVersion, '0.5.1');
+  assert.equal(app.releaseNotes, 'https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.1', 'releaseNotes present');
   assert.equal(app.codeRepository, 'https://github.com/AmirArshad/ava-nevis', 'codeRepository present');
   const org = byType('Organization');
   assert.deepEqual(org.sameAs, ['https://github.com/AmirArshad/ava-nevis'], 'organisation sameAs GitHub');
@@ -481,8 +524,8 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.equal(privacyBlocks.length, 1, 'one JSON-LD block on privacy.html');
   assert.equal(privacyBlocks[0]['@type'], 'WebPage', 'privacy page type');
   assert.equal(privacyBlocks[0].url, 'https://avanevis.com/privacy.html', 'privacy canonical URL');
-  assert.equal(privacyBlocks[0].dateModified, '2026-12-14', 'privacy dateModified matches the visible last-updated date');
-  assert.ok(privacy.includes('Last updated: 14 December 2026. Applies to AvaNevis v0.5.0.'), 'visible last-updated date');
+  assert.equal(privacyBlocks[0].dateModified, RELEASE.date, 'privacy dateModified matches the visible last-updated date');
+  assert.ok(privacy.includes(`Last updated: ${RELEASE.longDate}. Applies to AvaNevis v0.5.1.`), 'visible last-updated date');
 });
 
 test('robots.txt allows search and AI crawlers and declares the sitemap', async () => {
@@ -503,9 +546,9 @@ test('sitemap.xml lists the canonical pages', async () => {
   assert.ok(sitemap.includes('<loc>https://avanevis.com/</loc>'), 'home URL listed');
   assert.ok(sitemap.includes('<loc>https://avanevis.com/privacy.html</loc>'), 'privacy URL listed');
   for (const page of COMPARE_FILES) {
-    assert.ok(sitemap.includes(`<loc>https://avanevis.com/${page}</loc>\n    <lastmod>2026-12-14</lastmod>`), page);
+    assert.ok(sitemap.includes(`<loc>https://avanevis.com/${page}</loc>\n    <lastmod>${RELEASE.date}</lastmod>`), page);
   }
-  assert.equal(sitemap.split('<lastmod>2026-12-14</lastmod>').length - 1, 2 + COMPARE_FILES.length);
+  assert.equal(sitemap.split(`<lastmod>${RELEASE.date}</lastmod>`).length - 1, 2 + COMPARE_FILES.length);
   assert.ok(!/<loc>\//.test(sitemap), 'no relative URLs in the sitemap');
 });
 
@@ -580,7 +623,7 @@ test('Project planning outputs have visible fallback headings and transcript lin
   assert.match(panels[0][2], /id="turn-feedback".*00:32.*Speaker 2/);
 });
 
-test('0.5.0 describes local processing and the active model tiers', async () => {
+test('0.5.1 describes local processing and the active model tiers', async () => {
   const html = await read('index.html');
   const table = html.match(/<table class="model-table">([\s\S]*?)<\/table>/)[1];
   assert.equal(new Set([...table.matchAll(/<code>(.*?)<\/code>/g)].map(m => m[1])).size, 11);
@@ -596,6 +639,20 @@ test('0.5.0 describes local processing and the active model tiers', async () => 
   assert.match(html, /Mute mic.*Mute desktop/);
   assert.match(html, /Developer ID signed and Apple notarized/);
   assert.doesNotMatch(html, /releases\/download\/v0\.4\.|\bWhisper\b|v0\.5\.0 preview/i);
+});
+
+test('v0.5.1 setup and upgrade steps are on the page and in llms-full.txt', async () => {
+  const html = await read('index.html');
+  const full = await read('llms-full.txt');
+  const plain = text => text.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+  const notes = html.match(/<div class="summary-meta setup-notes">[\s\S]*?<p id="sha-status"/)[0];
+  const copy = [...notes.matchAll(/<(p|li)>([\s\S]*?)<\/\1>/g)].map(m => plain(m[2]));
+  assert.equal(copy.length, 7);
+  for (const text of copy) assert.ok(full.includes(text), text);
+  for (const text of ['Record audio only', 'llama.cpp b13171', 'CUDA 13']) {
+    assert.ok(plain(html).includes(text) && full.includes(text), text);
+  }
+  assert.ok((await read('llms.txt')).includes('https://avanevis.com/#upgrade'));
 });
 
 test('GitHub Sponsors placements are either cleanly inactive or cleanly active', async () => {
