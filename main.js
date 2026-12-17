@@ -279,15 +279,15 @@
   var DOWNLOADS = {
     windows: {
       label: 'Windows',
-      note: 'v0.5.1 · {{exe.size}} installer · Windows 10 and 11, x64'
+      note: 'v0.5.1 · 195 MiB installer · Windows 10 and 11, x64'
     },
     macos: {
       label: 'macOS',
-      note: 'v0.5.1 · {{dmg.size}} disk image · macOS 15+, Apple Silicon'
+      note: 'v0.5.1 · 973 MiB disk image · macOS 15+, Apple Silicon'
     },
     linux: {
       label: 'Linux',
-      note: 'v0.5.1 · {{appimage.size}} AppImage · Linux x86_64 (Core Beta)'
+      note: 'v0.5.1 · 257 MiB AppImage · Linux x86_64 (Core Beta)'
     }
   };
 
