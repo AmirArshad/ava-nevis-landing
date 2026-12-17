@@ -20,6 +20,7 @@ const NAV_LABEL = 'Sponsor';
 
 const ALL_PAGES = [
   'index.html',
+  'setup.html',
   'privacy.html',
   '404.html',
   'compare/index.html',
@@ -41,7 +42,7 @@ const SLOTS = {
   },
   openSource: {
     marker: '<!-- sponsors:open-source -->',
-    active: `<p class="os-sponsors">Sponsorship is optional. <a class="text-link" href="${SPONSORS_URL}" target="_blank" rel="noopener">${SPONSORS_LABEL}</a> on GitHub Sponsors.</p>`
+    active: `<a class="text-link os-sponsor-link" href="${SPONSORS_URL}" target="_blank" rel="noopener">${SPONSORS_LABEL}</a>`
   },
   footer: {
     marker: '<!-- sponsors:footer -->',

@@ -16,7 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'AmirArshad/ava-nevis';
 
-export const FILES = ['index.html', 'privacy.html', 'main.js', 'llms.txt', 'llms-full.txt', 'sitemap.xml',
+export const FILES = ['index.html', 'setup.html', 'privacy.html', 'main.js', 'llms.txt', 'llms-full.txt', 'sitemap.xml',
   'compare/index.html', 'compare/otter.html', 'compare/granola.html', 'compare/fireflies.html',
   'compare/macwhisper.html', 'compare/fathom.html', 'tests/release.json'];
 export const PLACEHOLDER = /\{\{([^{}]*)\}\}/g;

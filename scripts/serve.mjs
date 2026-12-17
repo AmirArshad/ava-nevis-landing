@@ -31,7 +31,8 @@ const MIME = {
 const server = createServer(async (req, res) => {
   try {
     const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    const path = join(ROOT, url === '/' ? 'index.html' : url);
+    const rel = url.endsWith('/') ? `${url.slice(1)}index.html` : url.slice(1);
+    const path = join(ROOT, rel);
     const data = await readFile(path);
     res.writeHead(200, { 'Content-Type': MIME[extname(path)] || 'application/octet-stream' });
     res.end(data);
