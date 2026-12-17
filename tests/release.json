@@ -1,26 +1,26 @@
 {
-  "date": "{{release.date}}",
-  "longDate": "{{release.longdate}}",
+  "date": "2026-12-17",
+  "longDate": "17 December 2026",
   "installers": {
     "exe": [
-      "{{exe.bytes}}",
-      "{{exe.sha256}}"
+      "204266151",
+      "c8435fa67eb7147dd9b8445d3e92b443dc02d135325a81bd84d36fb275353270"
     ],
     "dmg": [
-      "{{dmg.bytes}}",
-      "{{dmg.sha256}}"
+      "1019994873",
+      "ea9ff97b3ac3ffec2934b30315808872067b8c6a92b27a53de13876313e230e1"
     ],
     "appimage": [
-      "{{appimage.bytes}}",
-      "{{appimage.sha256}}"
+      "268949514",
+      "304aca4a6245956cf246ec801f4715b7e568b4606627794b95fef2044c4510bc"
     ],
     "deb": [
-      "{{deb.bytes}}",
-      "{{deb.sha256}}"
+      "202478916",
+      "ee68da991e38f7df6405f3dcd951a7283afdd68d49a83aee7aea5f7dcb6c6c8f"
     ],
     "pkg": [
-      "{{pkg.bytes}}",
-      "{{pkg.sha256}}"
+      "249211011",
+      "1e389a6f4236623e6759fa15652043746ebd4bef7c2c4a4fdfbd8f162f459f4e"
     ]
   }
 }

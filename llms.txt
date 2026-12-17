@@ -14,11 +14,11 @@ Save transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Expor
 
 Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is Developer ID signed and Apple notarized. If you use v0.4.1 on Mac, install the DMG manually once. From v0.5.0 onwards, you can update in the app.
 
-- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.exe): Windows 10 and 11, x64. Installer, {{exe.size}}.
-- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.dmg): macOS 15 and later, Apple Silicon. Disk image, {{dmg.size}}.
-- [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.AppImage): x86_64, {{appimage.size}}. Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
-- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.deb): x86_64, {{deb.size}}, experimental.
-- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.pkg.tar.zst): Arch, CachyOS and Omarchy, {{pkg.size}}.
+- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.exe): Windows 10 and 11, x64. Installer, 195 MiB.
+- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.dmg): macOS 15 and later, Apple Silicon. Disk image, 973 MiB.
+- [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.AppImage): x86_64, 257 MiB. Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
+- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.deb): x86_64, 194 MiB, experimental.
+- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.pkg.tar.zst): Arch, CachyOS and Omarchy, 238 MiB.
 - [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
 - [Setup and hardware requirements](https://avanevis.com/setup.html): operating systems, GPU drivers, Parakeet v3, 11 local models, upgrades to v0.5.1 and exports.
 - [First launch](https://avanevis.com/setup.html#first-launch): guided setup for transcription, your microphone and optional add-ons.
