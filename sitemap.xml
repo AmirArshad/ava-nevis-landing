@@ -5,11 +5,15 @@
     <lastmod>{{release.date}}</lastmod>
   </url>
   <url>
+    <loc>https://avanevis.com/setup.html</loc>
+    <lastmod>{{release.date}}</lastmod>
+  </url>
+  <url>
     <loc>https://avanevis.com/privacy.html</loc>
     <lastmod>{{release.date}}</lastmod>
   </url>
   <url>
-    <loc>https://avanevis.com/compare/index.html</loc>
+    <loc>https://avanevis.com/compare/</loc>
     <lastmod>{{release.date}}</lastmod>
   </url>
   <url>

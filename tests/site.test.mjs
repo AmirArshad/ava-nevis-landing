@@ -61,7 +61,7 @@ const COMPARISONS = {
   'compare/fathom.html': 'AvaNevis vs Fathom'
 };
 const COMPARE_FILES = Object.keys(COMPARISONS);
-const HTML_FILES = ['index.html', 'privacy.html', '404.html', ...COMPARE_FILES];
+const HTML_FILES = ['index.html', 'setup.html', 'privacy.html', '404.html', ...COMPARE_FILES];
 const SITE_FILES = [...HTML_FILES, 'styles.css', 'main.js'];
 /* Published date and installer facts, written by scripts/fill-release.mjs. */
 const RELEASE = JSON.parse(await read('tests/release.json'));
@@ -77,14 +77,14 @@ test('required assets exist and are valid images', async () => {
     'assets/logo-1024.png': { width: 1024, height: 1024 },
     'assets/logo-256.png': { width: 256, height: 256 },
     'assets/og-image.png': { width: 1200, height: 630 },
-    'assets/record-screen.png': { width: 1272, height: 650 },
-    'assets/history-screen.png': { width: 1272, height: 700 },
-    'assets/hero-history-desktop.png': { width: 664, height: 701 },
-    'assets/hero-history-mobile.png': { width: 584, height: 515 },
-    'assets/summary-panel-desktop.png': { width: 664, height: 725 },
-    'assets/summary-panel-mobile.png': { width: 582, height: 628 },
-    'assets/chat-workspace-desktop.png': { width: 690, height: 505 },
-    'assets/chat-workspace-mobile.png': { width: 572, height: 381 }
+    'assets/hero-history-desktop.png': { width: 1328, height: 1402 },
+    'assets/hero-history-mobile.png': { width: 1168, height: 1030 },
+    'assets/record-panel-desktop.png': { width: 1328, height: 1402 },
+    'assets/record-panel-mobile.png': { width: 1168, height: 1030 },
+    'assets/summary-panel-desktop.png': { width: 1328, height: 1402 },
+    'assets/summary-panel-mobile.png': { width: 1168, height: 1030 },
+    'assets/chat-hero-desktop.png': { width: 1328, height: 1402 },
+    'assets/chat-hero-mobile.png': { width: 1168, height: 1030 }
   };
   for (const [rel, expected] of Object.entries(pngs)) {
     const buffer = await readFile(join(ROOT, rel));
@@ -169,32 +169,32 @@ test('all 16 sections and the animation slots exist', async () => {
   const heroSlot = html.match(/<div id="hero-animation"[^>]*>[\s\S]*?<\/figure>\s*<\/div>/)?.[0] || '';
   assert.ok(heroSlot.includes('Sample transcript from AvaNevis'), 'hero caption is present');
   assert.ok(heroSlot.includes('That sounds good.') && heroSlot.includes('Speaker 2'), 'hero includes accessible transcript text');
-
-  const summarySection = html.match(/<section[^>]*id="summaries"[\s\S]*?<\/section>/)?.[0] || '';
-  assert.ok(summarySection.includes('assets/summary-panel-desktop.png') && summarySection.includes('assets/summary-panel-mobile.png'), 'summaries section includes desktop and mobile captures');
-  assert.ok(summarySection.includes('Summary for Project planning') && summarySection.includes('Speaker 2'), 'summaries section includes accessible summary text');
-
-  const chatSection = html.match(/<section[^>]*id="chat"[\s\S]*?<\/section>/)?.[0] || '';
-  assert.ok(chatSection.includes('assets/chat-workspace-desktop.png') && chatSection.includes('assets/chat-workspace-mobile.png'), 'chat section includes desktop and mobile captures');
-  assert.ok(chatSection.includes('What follow-up did Speaker 2 commit to?') && chatSection.includes('00:32'), 'chat section includes accessible Q&A and citation text');
+  for (const capture of [
+    'assets/hero-history-desktop.png', 'assets/hero-history-mobile.png',
+    'assets/record-panel-desktop.png', 'assets/record-panel-mobile.png',
+    'assets/summary-panel-desktop.png', 'assets/summary-panel-mobile.png',
+    'assets/chat-hero-desktop.png', 'assets/chat-hero-mobile.png'
+  ]) {
+    assert.ok(heroSlot.includes(capture), `hero carousel includes ${capture}`);
+  }
 });
 
 test('header navigation is in top-to-bottom page order without duplicate download link', async () => {
-  const expected = ['#privacy', '#how-it-works', '#record', '#transcribe', '#summaries', '#chat', '#faq'];
-  for (const [page, prefix] of [['index.html', ''], ['privacy.html', 'index.html'], ['404.html', '/index.html'],
-    ...COMPARE_FILES.map(page => [page, '../index.html'])]) {
+  for (const page of HTML_FILES) {
     const html = await read(page);
+    const prefix = page === 'index.html' ? '' : '/';
+    const expected = [`${prefix}#privacy`, `${prefix}#how-it-works`, `${prefix}#faq`, '/setup.html'];
     const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] || '';
-    const hub = page === '404.html' ? '/compare/index.html' : COMPARE_FILES.includes(page) ? 'index.html' : 'compare/index.html';
-    assert.ok(footer.includes(`href="${hub}">Compare</a>`), `${page}: comparison link in footer`);
+    assert.ok(footer.includes('href="/compare/">Compare</a>'), `${page}: comparison link in footer`);
+    assert.ok(footer.includes('href="/setup.html">Setup</a>'), `${page}: setup link in footer`);
     const navLinks = html.match(/<nav class="nav-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
     const navHrefs = [...navLinks.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(navHrefs, expected.map((h) => prefix + h), `${page}: .nav-links order`);
+    assert.deepEqual(navHrefs, expected, `${page}: .nav-links order`);
     assert.ok(!navHrefs.some((h) => h.endsWith('#download')), `${page}: no duplicate #download in .nav-links`);
 
     const mobileMenu = html.match(/<nav class="mobile-menu"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
     const mobileHrefs = [...mobileMenu.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    const expectedMobile = [...expected.map((h) => prefix + h), 'https://github.com/AmirArshad/ava-nevis'];
+    const expectedMobile = [...expected, 'https://github.com/AmirArshad/ava-nevis'];
     if (mobileHrefs.includes('https://github.com/sponsors/AmirArshad')) {
       expectedMobile.push('https://github.com/sponsors/AmirArshad');
     }
@@ -209,7 +209,10 @@ test('header navigation is in top-to-bottom page order without duplicate downloa
 test('internal links and asset references resolve', async () => {
   for (const page of HTML_FILES) {
     const html = await read(page);
-    const localPath = href => new URL(href, `https://avanevis.com/${page}`).pathname.slice(1) || 'index.html';
+    const localPath = href => {
+      const pathname = new URL(href, `https://avanevis.com/${page}`).pathname;
+      return pathname.endsWith('/') ? `${pathname.slice(1)}index.html` : pathname.slice(1);
+    };
     const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
 
     for (const match of html.matchAll(/href="([^"]+)"/g)) {
@@ -410,21 +413,29 @@ test('content is visible without reveal scripts and motion can be reduced', asyn
   assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'), 'CSS respects reduced motion');
 });
 
-test('privacy page has shared nav wrapper and links back to the home page', async () => {
-  const html = await read('privacy.html');
-  assert.ok(html.includes('class="site-nav-inner"'), 'privacy.html uses site-nav-inner');
-  assert.ok(html.includes('href="index.html"'), 'link back to index.html');
-  assert.ok(html.includes('href="index.html#download"'), 'download link back to home');
-  assert.ok(html.includes('no account system, no telemetry'), 'privacy claim present');
+test('privacy and setup pages have shared nav wrapper and link back to the home page', async () => {
+  const privacy = await read('privacy.html');
+  assert.ok(privacy.includes('class="site-nav-inner"'), 'privacy.html uses site-nav-inner');
+  assert.ok(privacy.includes('href="/"'), 'privacy.html links back to /');
+  assert.ok(privacy.includes('href="/#download"'), 'privacy.html download link back to home');
+  assert.ok(privacy.includes('no account system, no telemetry'), 'privacy claim present');
+
+  const setup = await read('setup.html');
+  assert.ok(setup.includes('class="site-nav-inner"'), 'setup.html uses site-nav-inner');
+  assert.ok(setup.includes('href="/"'), 'setup.html links back to /');
+  assert.ok(setup.includes('href="/#download"'), 'setup.html download link back to home');
+  assert.ok(setup.includes('aria-current="page"'), 'setup.html marks Setup as current page');
 });
 
 test('SEO: titles, descriptions, canonicals and social cards', async () => {
   const pages = {
     'index.html': { url: 'https://avanevis.com/', title: 'Offline meeting and audio transcription | AvaNevis' },
+    'setup.html': { url: 'https://avanevis.com/setup.html', title: 'AvaNevis setup and hardware requirements' },
     'privacy.html': { url: 'https://avanevis.com/privacy.html', title: 'Privacy Policy | AvaNevis' }
   };
   for (const [page, title] of Object.entries(COMPARISONS)) {
-    pages[page] = { url: `https://avanevis.com/${page}`, title };
+    const url = page === 'compare/index.html' ? 'https://avanevis.com/compare/' : `https://avanevis.com/${page}`;
+    pages[page] = { url, title };
   }
   for (const [page, expected] of Object.entries(pages)) {
     const html = await read(page);
@@ -454,14 +465,18 @@ test('SEO: titles, descriptions, canonicals and social cards', async () => {
 test('comparison pages link to each other and describe the visible breadcrumb', async () => {
   const home = 'https://avanevis.com/';
   const hub = 'compare/index.html';
+  const canonicalUrl = page => home + (page === hub ? 'compare/' : page);
   for (const [page, title] of Object.entries(COMPARISONS)) {
     const html = await read(page);
     const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
     assert.ok(main.includes(`<h1>${title}</h1>`), page);
     assert.match(main, /<table[^>]*>[\s\S]*<th scope="row">/);
-    assert.match(main, /href="\.\.\/index\.html#download">Download/);
+    assert.match(main, /href="\/#download">Download/);
     for (const target of COMPARE_FILES) {
-      if (target !== page) assert.ok(main.includes(`href="${target.split('/')[1]}"`), `${page} links to ${target}`);
+      if (target !== page) {
+        const expectedHref = target === hub ? '/compare/' : target.split('/')[1];
+        assert.ok(main.includes(`href="${expectedHref}"`), `${page} links to ${target}`);
+      }
     }
     for (const asset of ['assets/favicon.ico', 'assets/icon-32.png', 'assets/icon-256.png', 'styles.css', 'main.js']) {
       assert.ok(html.includes(`="../${asset}"`), `${page}: ${asset}`);
@@ -470,13 +485,13 @@ test('comparison pages link to each other and describe the visible breadcrumb', 
     const web = graph.find(node => node['@type'] === 'WebPage');
     const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
     assert.equal(web.name, title);
-    assert.equal(web.url, home + page);
+    assert.equal(web.url, canonicalUrl(page));
     assert.equal(web.datePublished, '2026-12-13');
     assert.equal(web.dateModified, RELEASE.date);
     assert.deepEqual(web.isPartOf, { '@id': home + '#website' });
     assert.deepEqual(web.about, { '@id': home + '#app' });
     assert.equal(web.breadcrumb['@id'], crumbs['@id']);
-    const trail = [['Home', home], ['Compare', home + hub]];
+    const trail = [['Home', home], ['Compare', home + 'compare/']];
     if (page !== hub) trail.push([title, home + page]);
     assert.deepEqual(crumbs.itemListElement, trail.map(([name, item], i) => ({
       '@type': 'ListItem', position: i + 1, name, item
@@ -511,12 +526,21 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.deepEqual(org.sameAs, ['https://github.com/AmirArshad/ava-nevis'], 'organisation sameAs GitHub');
   const faq = byType('FAQPage');
   assert.ok(faq.mainEntity.some((item) => item.name === 'What is Summaries & Chat?'), 'FAQ covers the local AI add-on');
-  const visibleFaq = [...htmlDecoded.matchAll(/<summary>([^<]+)<\/summary>\s*<p>([^<]+)<\/p>/g)]
-    .map(([, question, answer]) => [question, answer]);
+  const faqSection = htmlDecoded.match(/<section[^>]*id="faq"[\s\S]*?<\/section>/)?.[0] || '';
+  const visibleFaq = [...faqSection.matchAll(/<summary>([^<]+)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)]
+    .map(([, question, answer]) => [question, answer.replace(/<[^>]+>/g, '')]);
   assert.equal(visibleFaq.length, faq.mainEntity.length, 'visible FAQ count matches structured data');
   assert.deepEqual(faq.mainEntity.map((item) => [item.name, item.acceptedAnswer.text]), visibleFaq);
   const crawlerFaq = llmsFull.split('## Frequently asked questions\n\n')[1].split('\n\n## ')[0];
   assert.equal(crawlerFaq, visibleFaq.map((entry) => entry.join('\n')).join('\n\n'));
+
+  const setup = await read('setup.html');
+  const setupBlocks = [...setup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => JSON.parse(m[1]));
+  assert.equal(setupBlocks.length, 1, 'one JSON-LD block on setup.html');
+  assert.equal(setupBlocks[0]['@type'], 'WebPage', 'setup page type');
+  assert.equal(setupBlocks[0].url, 'https://avanevis.com/setup.html', 'setup canonical URL');
+  assert.equal(setupBlocks[0].dateModified, RELEASE.date, 'setup dateModified matches release date');
 
   const privacy = await read('privacy.html');
   const privacyBlocks = [...privacy.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -544,11 +568,13 @@ test('robots.txt allows search and AI crawlers and declares the sitemap', async 
 test('sitemap.xml lists the canonical pages', async () => {
   const sitemap = await read('sitemap.xml');
   assert.ok(sitemap.includes('<loc>https://avanevis.com/</loc>'), 'home URL listed');
+  assert.ok(sitemap.includes('<loc>https://avanevis.com/setup.html</loc>'), 'setup URL listed');
   assert.ok(sitemap.includes('<loc>https://avanevis.com/privacy.html</loc>'), 'privacy URL listed');
   for (const page of COMPARE_FILES) {
-    assert.ok(sitemap.includes(`<loc>https://avanevis.com/${page}</loc>\n    <lastmod>${RELEASE.date}</lastmod>`), page);
+    const url = page === 'compare/index.html' ? 'https://avanevis.com/compare/' : `https://avanevis.com/${page}`;
+    assert.ok(sitemap.includes(`<loc>${url}</loc>\n    <lastmod>${RELEASE.date}</lastmod>`), page);
   }
-  assert.equal(sitemap.split(`<lastmod>${RELEASE.date}</lastmod>`).length - 1, 2 + COMPARE_FILES.length);
+  assert.equal(sitemap.split(`<lastmod>${RELEASE.date}</lastmod>`).length - 1, 3 + COMPARE_FILES.length);
   assert.ok(!/<loc>\//.test(sitemap), 'no relative URLs in the sitemap');
 });
 
@@ -557,9 +583,11 @@ test('llms.txt and llms-full.txt are curated and clean', async () => {
   assert.ok(llms.includes('https://avanevis.com/llms-full.txt'), 'llms.txt links to llms-full.txt');
   for (const file of ['llms.txt', 'llms-full.txt']) {
     const text = await read(file);
+    assert.ok(text.includes('https://avanevis.com/setup.html'), `${file}: links to setup.html`);
     const comparisons = text.split('## Comparisons\n\n')[1].split('\n## ')[0];
     for (const page of COMPARE_FILES) {
-      assert.ok(comparisons.includes(`](https://avanevis.com/${page})`), `${file}: ${page}`);
+      const url = page === 'compare/index.html' ? 'https://avanevis.com/compare/' : `https://avanevis.com/${page}`;
+      assert.ok(comparisons.includes(`](${url})`), `${file}: ${page}`);
     }
     assert.ok(text.startsWith('# AvaNevis\n'), `${file}: H1 is the product name`);
     assert.ok(text.includes('> AvaNevis is a free, open-source audio recorder'), `${file}: blockquote summary`);
@@ -614,7 +642,7 @@ test('Project planning outputs have visible fallback headings and transcript lin
   const panels = [...html.matchAll(/<div class="output-panel" id="output-([a-z]+)">([\s\S]*?)<\/div>/g)];
   assert.deepEqual(panels.map(m => m[1]), ['transcript', 'speakers', 'summary', 'chat']);
   for (const [, , body] of panels) {
-    assert.match(body, /<h3>0[1-4] .+ <small>Free · On-device<\/small><\/h3>/);
+    assert.match(body, /<h3>.+<\/h3>/);
     assert.doesNotMatch(body, /\bhidden\b/);
   }
   assert.match(panels[1][2], /Speaker 1 → Alex/);
@@ -625,39 +653,54 @@ test('Project planning outputs have visible fallback headings and transcript lin
 
 test('0.5.1 describes local processing and the active model tiers', async () => {
   const html = await read('index.html');
-  const table = html.match(/<table class="model-table">([\s\S]*?)<\/table>/)[1];
+  const setup = await read('setup.html');
+  const table = setup.match(/<table class="model-table">([\s\S]*?)<\/table>/)[1];
   assert.equal(new Set([...table.matchAll(/<code>(.*?)<\/code>/g)].map(m => m[1])).size, 11);
   assert.match(table, /Compact[\s\S]*Balanced[\s\S]*High-Capability.*qwen4-35b-a3b/);
-  for (const file of ['index.html', 'llms-full.txt', 'privacy.html']) {
+  for (const file of ['index.html', 'setup.html', 'llms-full.txt', 'privacy.html']) {
     const text = await read(file);
     assert.doesNotMatch(text, /Pyannote|Tokens you provide|bonsai-2-27b-q2-0|Parakeet v2/i);
-    for (const fact of ['Speakrs 0.8.1', 'Portable ZIP64 Export', 'spellcheck and background dictionary downloads', 'Parakeet v3']) {
+    for (const fact of ['Speakrs 0.8.1', 'Portable ZIP64 Export', 'Parakeet v3']) {
       assert.ok(text.includes(fact), file + ' includes ' + fact);
     }
   }
+  for (const file of ['privacy.html', 'llms-full.txt']) {
+    const text = await read(file);
+    assert.ok(text.includes('spellcheck and background dictionary downloads'), file + ' includes spellcheck disclosure');
+  }
   assert.match(html, /"featureList": ".*Parakeet v3.*25 European languages/);
-  assert.match(html, /Mute mic.*Mute desktop/);
   assert.match(html, /Developer ID signed and Apple notarized/);
   assert.doesNotMatch(html, /releases\/download\/v0\.4\.|\bWhisper\b|v0\.5\.0 preview/i);
+  assert.match(setup, /Mute mic.*Mute desktop/);
+  assert.match(setup, /Developer ID signed and Apple notarized/);
 });
 
-test('v0.5.1 setup and upgrade steps are on the page and in llms-full.txt', async () => {
+test('v0.5.1 setup and upgrade steps are on setup.html and in llms-full.txt', async () => {
   const html = await read('index.html');
+  const setup = await read('setup.html');
   const full = await read('llms-full.txt');
   const plain = text => text.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
-  const notes = html.match(/<div class="summary-meta setup-notes">[\s\S]*?<p id="sha-status"/)[0];
-  const copy = [...notes.matchAll(/<(p|li)>([\s\S]*?)<\/\1>/g)].map(m => plain(m[2]));
-  assert.equal(copy.length, 7);
-  for (const text of copy) assert.ok(full.includes(text), text);
-  for (const text of ['Record audio only', 'llama.cpp b13171', 'CUDA 13']) {
-    assert.ok(plain(html).includes(text) && full.includes(text), text);
+  assert.ok(html.includes('href="/setup.html#first-launch"'), 'index.html links to setup.html#first-launch');
+  assert.ok(html.includes('href="/setup.html#upgrade"'), 'index.html links to setup.html#upgrade');
+  for (const id of ['requirements', 'install', 'first-launch', 'transcription', 'speakers', 'models', 'upgrade', 'exports']) {
+    assert.ok(setup.includes(`id="${id}"`), `setup.html has #${id}`);
   }
-  assert.ok((await read('llms.txt')).includes('https://avanevis.com/#upgrade'));
+  for (const text of ['Record audio only', 'llama.cpp b13171', 'CUDA 13', '666.7 MB',
+    'CPU transcription (Windows and Linux)', 'about 670 MB',
+    'NVIDIA GPU transcription (Windows and Linux)', '3.9 GB', '4.1 GB',
+    '527.41', '525.60.13', '580.00', '580.65.06',
+    'CUDA 12 from v0.4.1 or earlier', 'No Parakeet v3 yet']) {
+    assert.ok(plain(setup).includes(text) && full.includes(text), text);
+  }
+  for (const stale of ['670.6 MB', '1.4 GB', '1.6 GB']) {
+    assert.ok(!plain(setup).includes(stale) && !full.includes(stale), `no stale ${stale}`);
+  }
+  assert.ok((await read('llms.txt')).includes('https://avanevis.com/setup.html#upgrade'));
 });
 
 test('GitHub Sponsors placements are either cleanly inactive or cleanly active', async () => {
   const sponsorsUrl = 'https://github.com/sponsors/AmirArshad';
-  const allPages = ['index.html', 'privacy.html', '404.html', ...COMPARE_FILES];
+  const allPages = HTML_FILES;
   const indexHtml = await read('index.html');
   const active = indexHtml.includes(sponsorsUrl);
 

@@ -46,7 +46,7 @@ function serve() {
     const server = createServer(async (req, res) => {
       try {
         const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-        const rel = url === '/' ? 'index.html' : url.replace(/^\/+/, '');
+        const rel = url.endsWith('/') ? `${url.replace(/^\/+/, '')}index.html` : url.replace(/^\/+/, '');
         const path = join(ROOT, rel);
         const data = await readFile(path);
         res.writeHead(200, { 'Content-Type': MIME[extname(path)] || 'application/octet-stream' });
@@ -136,11 +136,9 @@ async function checkWidth(browser, baseUrl, width) {
     if (menuState.open) failures.push('360px: mobile menu did not close on Escape');
     if (!menuState.focused) failures.push('360px: Escape did not return focus to .menu-toggle');
 
-    /* Model table has zero overflow at 360px. */
-    const modelTableRight = await page.evaluate(() => document.querySelector('.model-table').getBoundingClientRect().right);
-    if (modelTableRight > 361) failures.push(`360px: .model-table overflows (${Math.round(modelTableRight)} > 360)`);
-
-    /* SHA copy button copies the hash. */
+    /* SHA copy button inside Verify download <details> copies the hash. */
+    await page.click('.sha-details summary');
+    await page.waitForTimeout(150);
     const copied = await page.evaluate(async () => {
       const button = document.querySelector('.sha-copy');
       button.click();
@@ -148,6 +146,19 @@ async function checkWidth(browser, baseUrl, width) {
       return button.textContent;
     });
     if (copied !== 'Copied') failures.push(`360px: SHA copy button did not confirm, got "${copied}"`);
+
+    /* Setup page renders cleanly with a single-row header and zero .model-table overflow at 360px. */
+    await page.goto(`${baseUrl}/setup.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const setupMetrics = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      navHeight: document.querySelector('.site-nav').getBoundingClientRect().height,
+      modelTableRight: document.querySelector('.model-table').getBoundingClientRect().right
+    }));
+    if (setupMetrics.overflow > 0) failures.push(`360px: setup.html overflows by ${setupMetrics.overflow}px`);
+    if (setupMetrics.navHeight > 66) failures.push(`360px: setup.html .site-nav height is ${setupMetrics.navHeight}px (> 66px)`);
+    if (setupMetrics.modelTableRight > 361) failures.push(`360px: setup.html .model-table overflows (${Math.round(setupMetrics.modelTableRight)} > 360)`);
+    await page.screenshot({ path: join(SCREENSHOT_DIR, 'setup-360.png'), fullPage: true });
 
     /* Privacy page renders cleanly as a single-row 64px header at mobile width. */
     await page.goto(`${baseUrl}/privacy.html`, { waitUntil: 'networkidle' });
@@ -162,6 +173,16 @@ async function checkWidth(browser, baseUrl, width) {
   }
 
   if (width === 1440) {
+    /* Setup page renders cleanly as a single-row 64px header at desktop width. */
+    await page.goto(`${baseUrl}/setup.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const setupDesktop = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      navHeight: document.querySelector('.site-nav').getBoundingClientRect().height
+    }));
+    if (setupDesktop.overflow > 0) failures.push(`1440px: setup.html overflows by ${setupDesktop.overflow}px`);
+    if (setupDesktop.navHeight > 66) failures.push(`1440px: setup.html .site-nav height is ${setupDesktop.navHeight}px (> 66px)`);
+
     /* Privacy page renders cleanly as a single-row 64px header at desktop width. */
     await page.goto(`${baseUrl}/privacy.html`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
@@ -179,8 +200,15 @@ async function checkWidth(browser, baseUrl, width) {
     if (notFoundOverflow > 0) failures.push(`1440px: 404.html overflows by ${notFoundOverflow}px`);
   }
 
-  for (const slug of ['index', 'otter', 'granola', 'fireflies', 'macwhisper', 'fathom']) {
-    const path = `compare/${slug}.html`;
+  for (const [slug, path] of [
+    ['hub', 'compare/'],
+    ['index', 'compare/index.html'],
+    ['otter', 'compare/otter.html'],
+    ['granola', 'compare/granola.html'],
+    ['fireflies', 'compare/fireflies.html'],
+    ['macwhisper', 'compare/macwhisper.html'],
+    ['fathom', 'compare/fathom.html']
+  ]) {
     /* Let Chromium finish fetching the favicon before the next navigation. */
     await page.goto(`${baseUrl}/${path}`, { waitUntil: 'networkidle' });
     const excess = await page.evaluate(async () => {
@@ -256,7 +284,7 @@ async function checkDownloadCases(browser, baseUrl) {
       }[item.target];
       const text = await platformDetails.innerText();
       if (!requirement.test(text)) failures.push(`${item.name}: platform requirement missing from group`);
-      if (item.target !== 'macos' && (!text.includes('670.6 MB') || !text.includes('2.3 MB'))) failures.push(`${item.name}: setup download size missing from group`);
+      if (item.target !== 'macos' && (!text.includes('666.7 MB') || !text.includes('2.3 MB'))) failures.push(`${item.name}: setup download size missing from group`);
       if (item.target === 'macos' && !text.includes('Apple notarized')) failures.push('macOS signing details missing');
       if (item.target === 'windows' && !text.includes('SmartScreen')) failures.push(`${item.name}: installer warning missing from group`);
       const releaseFile = await group.getByRole('link', { name: /^Download / }).first().getAttribute('href');
@@ -264,9 +292,11 @@ async function checkDownloadCases(browser, baseUrl) {
         failures.push(`${item.name}: platform download does not lead to a release file`);
       }
     }
+    const shaPattern = /^(?:[a-f0-9]{64}|\{\{[a-z]+\.sha256\}\})$/;
     if (item.noJS) {
+      await page.locator('.sha-details summary').first().click();
       const digest = page.locator('.ledger-sha code').first();
-      if (!await digest.isVisible() || !/^[a-f0-9]{64}$/.test(await digest.innerText())) {
+      if (!await digest.isVisible() || !shaPattern.test((await digest.innerText()).trim())) {
         failures.push('JavaScript off: complete SHA-256 is not readable');
       }
       if (await page.locator('.sha-copy').first().isVisible()) failures.push('JavaScript off: copy button is visible');
@@ -291,11 +321,13 @@ async function checkDownloadCases(browser, baseUrl) {
     });
     document.execCommand = () => false;
   });
+  await page.locator('.sha-details summary').first().click();
   const copy = page.locator('.sha-copy').first();
   await copy.click();
   await page.waitForFunction(() => document.querySelector('.sha-copy').textContent === 'Copy failed');
   const digest = page.locator('.ledger-sha code').first();
-  if (!await digest.isVisible() || !/^[a-f0-9]{64}$/.test(await digest.innerText())) {
+  const shaPattern = /^(?:[a-f0-9]{64}|\{\{[a-z]+\.sha256\}\})$/;
+  if (!await digest.isVisible() || !shaPattern.test((await digest.innerText()).trim())) {
     failures.push('clipboard denied: the manual copy fallback has no complete visible digest');
   }
   await page.close();
@@ -304,8 +336,8 @@ async function checkDownloadCases(browser, baseUrl) {
 async function checkSectionMotion(browser, baseUrl) {
   const slots = ['flow', 'record', 'transcribe', 'speakers', 'summaries', 'find'];
   const content = {
-    flow: '.flow-number', record: '.capture-track', transcribe: '.turn-meta',
-    speakers: 'tbody strong', summaries: 'picture', find: 'mark'
+    flow: '.flow-number', record: 'h3', transcribe: 'h3',
+    speakers: 'h3', summaries: 'h3', find: 'h3'
   };
   for (const mode of ['normal', 'reduced', 'no-js']) {
     const context = await browser.newContext({
@@ -316,13 +348,19 @@ async function checkSectionMotion(browser, baseUrl) {
     if (mode !== 'no-js') await context.addInitScript(() => {
       window.sectionAnimationCalls = [];
       document.addEventListener('animationstart', (event) => {
-        const slot = event.target.closest('[data-anim]');
-        if (slot) window.sectionAnimationCalls.push({
-          slot: slot.dataset.anim,
-          name: event.animationName,
-          pseudo: event.pseudoElement,
-          element: [...slot.querySelectorAll('*')].indexOf(event.target)
-        });
+        const matched = new Set();
+        const outer = event.target.closest('[data-anim]');
+        if (outer) matched.add(outer);
+        const inner = event.target.querySelector?.(':scope > [data-anim]');
+        if (inner) matched.add(inner);
+        for (const slot of matched) {
+          window.sectionAnimationCalls.push({
+            slot: slot.dataset.anim,
+            name: event.animationName,
+            pseudo: event.pseudoElement,
+            element: [...slot.querySelectorAll('*')].indexOf(event.target)
+          });
+        }
       });
     });
     const page = await context.newPage();

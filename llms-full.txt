@@ -103,7 +103,7 @@ In “Project planning”, the question is “What follow-up did Speaker 2 commi
 
 ## Download AvaNevis v0.5.1
 
-On Windows and Linux, setup asks before downloading Parakeet v3 (670.6 MB) and the voice activity detector (2.3 MB).
+On Windows and Linux, setup asks before downloading Parakeet v3 (666.7 MB) and the voice activity detector (2.3 MB).
 
 Windows 10 and 11, x64. Windows SmartScreen may show a warning because the installer is unsigned. Installation guidance: https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.1.
 
@@ -127,10 +127,11 @@ The Downloads indicator in the top bar shows progress on every tab. Select it to
 
 ### Upgrade to v0.5.1
 
-AvaNevis keeps your recordings, transcripts, summaries and downloaded models. Transcription on a CPU or Apple Silicon needs no new download if you use v0.5.0.
+AvaNevis keeps your recordings, transcripts, summaries, Chat threads, tags and speaker names. On Apple Silicon, v0.5.1 reuses your existing Parakeet model with no new download.
 
-- NVIDIA GPU transcription: select Repair in Settings, under Transcription. GPU transcription stays off until you do. The download is about 1.4 GB on Windows or 1.6 GB on Linux, and AvaNevis reuses the model.
-- Summaries & Chat: installed models keep working. Select Repair on any model that offers it in Settings, under AI Add-ons, to move to the new runtime.
+- CPU transcription (Windows and Linux): select Repair in Settings, under Transcription, to replace the Parakeet model (about 670 MB). Until then, you can record audio only.
+- NVIDIA GPU transcription (Windows and Linux): select Repair in Settings, under Transcription, to replace the GPU runtime and Parakeet model (about 3.9 GB on Windows or 4.1 GB on Linux). Until then, you can record audio only. If you also use CPU transcription, repair it separately.
+- Summaries & Chat: installed models keep working and are reused. Select Repair on any model that offers it in Settings, under AI Add-ons, to move to llama.cpp b13171 (about 660 MB on Windows, 680 MB on Linux or 17 MB on macOS).
 - CUDA 12 from v0.4.1 or earlier: the upgrade card under AI Add-ons lists each removal and download before you start, then moves your GPU features to CUDA 13. You need a Turing or newer GPU and NVIDIA driver 580.00 on Windows or 580.65.06 on Linux.
 - No Parakeet v3 yet: download it in Settings, under Transcription. Guided setup opens by itself only on new installs.
 
@@ -140,61 +141,47 @@ The installers include the runtime, so you don’t need to install Python. AvaNe
 
 The MIT licence lets you read, modify and redistribute the AvaNevis code. You can also build the app from source.
 
+## Setup and hardware requirements
+
+Full setup, hardware, model and upgrade reference: [Setup and hardware requirements](https://avanevis.com/setup.html).
+
+- [Operating systems and hardware requirements](https://avanevis.com/setup.html#requirements): Windows 10 and 11 (x64), macOS 15 or later (Apple Silicon) and Linux (x86_64; Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire; other distributions and desktops are experimental). No mobile app. CPU transcription works on Windows and Linux; on Apple Silicon, optional add-ons use Metal or CoreML; on Windows and Linux, CUDA 13 features (Parakeet GPU transcription and Summaries & Chat) require a Turing or newer NVIDIA GPU with driver 580.00 on Windows or 580.65.06 on Linux, while Speakrs speaker identification requires driver 527.41 on Windows or 525.60.13 on Linux.
+- [Installers and signing](https://avanevis.com/setup.html#install): Windows SmartScreen unsigned warning, Developer ID signed and Apple notarized macOS DMG, Linux AppImage, experimental `.deb` and `.pkg.tar.zst`, bundled runtime (no Python needed) and `ffmpeg 8.1.2` under GPLv3.
+- [First launch and recording controls](https://avanevis.com/setup.html#first-launch): guided setup, explicit downloads, Downloads indicator, 15-second Test mic check, Record audio only, dual-track capture with independent Mute mic and Mute desktop, and crash recovery.
+- [Local transcription with Parakeet v3](https://avanevis.com/setup.html#transcription): `parakeet-tdt-0.6b-v3` across 25 European languages, bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal (`parakeet-mlx 0.8.1`) on Apple Silicon.
+- [Speaker identification](https://avanevis.com/setup.html#speakers): token-free Speakrs 0.8.1 with CoreML on Apple Silicon and CUDA on Turing or newer NVIDIA GPUs.
+- [Summaries & Chat models](https://avanevis.com/setup.html#models): `llama.cpp b13171`, 11 local models across Compact, Balanced and High-Capability, Qwen4-35B-A3B shard and memory requirements, 11 summary languages, meeting summary format and Chat controls.
+- [Upgrade to v0.5.1](https://avanevis.com/setup.html#upgrade): Apple Silicon model reuse, Repair for Windows and Linux CPU and NVIDIA GPU transcription and Summaries & Chat, and CUDA 12 to CUDA 13 migration.
+- [Transcript and library exports](https://avanevis.com/setup.html#exports): Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export with SHA-256 manifest.
+
 ## Frequently asked questions
 
 Can I transcribe a file I already have?
-Import a WAV, MP3 or Opus file to transcribe it locally.
+Yes. Import a WAV, MP3 or Opus file to transcribe it locally.
 
 Does AvaNevis upload my audio?
-No. AvaNevis processes your audio on your computer, including when you use the optional add-ons.
-
-Will it run on my computer?
-You need Windows 10 or 11 (x64), macOS 15 or later (Apple Silicon) or Linux (x86_64). Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental. There’s no mobile app.
-
-How much will I need to download?
-The Windows installer is {{exe.size}}, the macOS disk image is {{dmg.size}} and the Linux AppImage is {{appimage.size}}. On Windows and Linux, setup asks before downloading Parakeet v3 (670.6 MB) and the voice activity detector (2.3 MB).
-
-How do I install AvaNevis on Windows or macOS?
-On Windows, the unsigned installer may trigger a SmartScreen warning. The macOS DMG is Developer ID signed and Apple notarized. If you use v0.4.1 on Mac, install the DMG manually once. From v0.5.0 onwards, you can update in the app.
-
-What should I do after upgrading to v0.5.1?
-If you use v0.5.0 on a CPU or Apple Silicon, transcription keeps working. If you transcribe on an NVIDIA GPU, select Repair in Settings, under Transcription, to turn it back on. If AvaNevis finds CUDA 12 from an older version, use the upgrade card under AI Add-ons.
-
-Which languages can I transcribe?
-Parakeet v3 automatically recognises 25 European languages. You can still read, search and export your existing transcripts.
+No. AvaNevis processes audio, transcripts and optional add-ons on your computer.
 
 Can I transcribe offline?
-Yes. Download the transcription model first, then disconnect to record, transcribe and search. Install any optional add-ons and their models before you go offline.
+Yes. Download Parakeet v3 during setup, then disconnect to record, transcribe and search. Install any optional add-on models before going offline.
+
+Will it run on my computer?
+AvaNevis runs on Windows 10 or 11 (x64), macOS 15 or later (Apple Silicon) and Linux (x86_64). See setup and hardware requirements for Linux Core Beta and GPU details.
 
 What is Summaries & Chat?
-It’s an optional add-on that uses a local language model to summarise transcripts and answer questions about your recordings.
+It’s an optional add-on that uses a local language model to summarise transcripts and answer questions with verified transcript citations.
 
-Do summaries and chat run on my computer?
-Yes. Install the add-on and download a model for your hardware. AvaNevis loads one model at a time.
+Do I need a GPU?
+No for transcription on Windows and Linux, which includes a CPU runtime. Optional Summaries & Chat and Windows or Linux speaker identification require a compatible NVIDIA GPU or Apple Silicon.
 
-Which local language models can I use?
-AvaNevis v0.5.1 offers 11 models across three hardware tiers. Choose a Compact, Balanced or High-Capability model based on available memory.
-
-Does Summaries & Chat require a GPU?
-Yes. You need a compatible NVIDIA GPU on Windows or Linux, or a Mac with Apple Silicon.
-
-What can a meeting summary include?
-The meeting format groups topics, decisions and action items with links to the relevant transcript passages.
-
-Which languages can I use for summaries?
-Choose English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean or Portuguese.
-
-Can I ask questions about more than one recording?
-Yes. Ask about your entire library or narrow the search by date or tag.
+Which languages can I transcribe?
+Parakeet v3 detects 25 European languages automatically, with no manual language setting. Optional Summaries & Chat supports 11 summary languages.
 
 How can I check a chat answer?
-Select a citation to compare the answer with the speaker’s words at that timestamp. AvaNevis verifies the citation against the transcript.
-
-Do I need Summaries & Chat to search a transcript?
-No. You can search for words and phrases as soon as you have a transcript.
+Every Chat answer includes clickable citations with the recording title and timestamp. Select a citation to jump straight to the speaker’s exact words.
 
 What happens when I delete a recording?
-AvaNevis removes its copy of the audio, the transcript, summaries and speaker labels. It leaves original files and exports outside the app untouched. Uninstalling the app may leave its data folder on disk.
+AvaNevis removes the audio file, transcript, summary, speaker labels and search index entries from your computer.
 
 ## Transcribe your first recording
 
@@ -202,7 +189,7 @@ Download AvaNevis, install the transcription model and open an audio file.
 
 ## Comparisons
 
-- [Compare AvaNevis with other transcription tools](https://avanevis.com/compare/index.html)
+- [Compare AvaNevis with other transcription tools](https://avanevis.com/compare/)
 - [AvaNevis vs Otter.ai](https://avanevis.com/compare/otter.html)
 - [AvaNevis vs Granola](https://avanevis.com/compare/granola.html)
 - [AvaNevis vs Fireflies.ai](https://avanevis.com/compare/fireflies.html)

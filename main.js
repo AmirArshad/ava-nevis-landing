@@ -70,9 +70,10 @@
     drawProgress();
   }
 
-  /* The active rule doubles as the clock, so pausing never loses its place. */
+  /* 4-view hero carousel. The active rule doubles as the clock, so pausing never loses its place. */
   document.querySelectorAll('.hero-specimen').forEach(function (hero) {
     var controls = hero.querySelector('.stage-controls');
+    if (!controls) return;
     var buttons = controls.querySelectorAll('button');
     var frames = hero.querySelectorAll('[data-caption]');
     var caption = hero.querySelector('figcaption');
@@ -95,7 +96,7 @@
         button.setAttribute('aria-pressed', String(i === index));
         frames[i].setAttribute('aria-hidden', String(i !== index));
       });
-      caption.textContent = frames[index].dataset.caption;
+      if (caption) caption.textContent = frames[index].dataset.caption;
       buttons[index].append(progress);
       if (manual || preference.matches || !progress.animate) return;
       clock = progress.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
@@ -134,36 +135,12 @@
     show(0);
   });
 
-  document.querySelectorAll('.wave').forEach(function (wave, track) {
-    for (var i = 0; i < 120; i++) {
-      var bar = document.createElement('i');
-      var phase = i + track * 17;
-      bar.style.height = (8 + 24 * Math.abs(Math.sin(phase * 0.29) * Math.cos(phase * 0.13))) + 'px';
-      bar.style.animationDelay = -(phase * 73) + 'ms';
-      bar.style.animationDuration = (720 + phase % 7 * 80) + 'ms';
-      wave.append(bar);
-    }
-  });
-
   function initSectionMotion() {
     if (!('IntersectionObserver' in window) || preference.matches) return;
     var targets = document.querySelectorAll(
-      '.flow-sequence li, .capture-diagram, .sample-source, .sample-sheet, .speaker-example, ' +
-      '.app-specimen, [data-motion-copy], .outputs, .proof-list, .model-table, .ledger-os-head, .faq-list'
+      '.flow-sequence li, [data-motion-copy], .outputs, .proof-list, .model-table, .ledger-os-head, .faq-list'
     );
     if (!targets.length) return;
-
-    var match = document.querySelector('#find-animation mark');
-    if (match) match.dataset.match = match.textContent;
-
-    var recorder = document.getElementById('record-animation');
-    if (recorder) {
-      var meter = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) recorder.setAttribute('data-meter', '');
-        recorder.toggleAttribute('data-playing', entries[0].isIntersecting);
-      });
-      meter.observe(recorder);
-    }
 
     var keyboardNavigation = false;
     document.addEventListener('keydown', function (event) {
@@ -197,8 +174,6 @@
 
     preference.addEventListener('change', function () {
       observer.disconnect();
-      if (meter) meter.disconnect();
-      if (recorder) recorder.removeAttribute('data-meter');
       targets.forEach(function (target) {
         target.classList.remove('motion-pending', 'motion-visible');
       });
@@ -214,6 +189,7 @@
 
     function alignIndicator() {
       var tab = list.querySelector('[aria-selected="true"]');
+      if (!tab) return;
       list.style.setProperty('--tab-x', tab.offsetLeft + 'px');
       list.style.setProperty('--tab-y', (tab.offsetTop + tab.offsetHeight - 2) + 'px');
       list.style.setProperty('--tab-width', tab.offsetWidth);
@@ -228,6 +204,22 @@
         panels[i].hidden = !selected;
       });
       alignIndicator();
+    }
+
+    function revealHash(animate) {
+      var id = window.location.hash.slice(1);
+      if (!id) return false;
+      var target = document.getElementById(id);
+      if (!target || !group.contains(target)) return false;
+      var panelIndex = panels.findIndex(function (panel) {
+        return panel === target || panel.contains(target);
+      });
+      if (panelIndex === -1) return false;
+      selectPanel(panelIndex, animate);
+      if (target !== panels[panelIndex] && typeof target.focus === 'function') {
+        target.focus({ preventScroll: true });
+      }
+      return true;
     }
 
     var tabs = panels.map(function (panel, index) {
@@ -264,7 +256,9 @@
       return tab;
     });
     group.prepend(list);
-    selectPanel(0);
+    if (!revealHash(false)) {
+      selectPanel(0);
+    }
     if ('ResizeObserver' in window) new ResizeObserver(alignIndicator).observe(list);
     else window.addEventListener('resize', alignIndicator);
 
@@ -274,6 +268,10 @@
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         selectPanel(0, event.detail > 0);
       });
+    });
+
+    window.addEventListener('hashchange', function () {
+      revealHash(true);
     });
   });
 
