@@ -393,8 +393,12 @@ code {
   border-radius: var(--radius);
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
   color: var(--ink);
+}
+
+.nav-links a:hover {
   text-decoration: none;
   background: var(--surface);
 }
@@ -557,7 +561,8 @@ html.js .mobile-menu.is-open {
   border-top: 0;
 }
 
-.mobile-menu a:hover {
+.mobile-menu a:hover,
+.mobile-menu a[aria-current="page"] {
   text-decoration: none;
   color: var(--accent);
 }
@@ -1210,6 +1215,10 @@ html.js .mobile-menu.is-open {
   font-weight: 600;
 }
 
+.model-table td {
+  font-variant-numeric: tabular-nums;
+}
+
 .model-table td code {
   display: inline-block;
   max-width: 100%;
@@ -1236,8 +1245,22 @@ html.js .mobile-menu.is-open {
 }
 
 @media (min-width: 768px) {
+  .table-scroll tbody th {
+    width: 31%;
+  }
+
   .table-scroll tbody th code {
     white-space: nowrap;
+  }
+
+  #benchmarks ~ .table-scroll tbody th {
+    width: 52%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .table-scroll tbody th {
+    width: 28%;
   }
 }
 
@@ -1810,7 +1833,7 @@ body:has(.not-found-main) {
   border-top: 1px solid var(--line);
 }
 
-/* Editorial doc pages (privacy.html, setup.html) */
+/* Editorial doc pages (privacy.html, setup.html, models.html) */
 /* Keep long-form copy readable within the shared page width. */
 :is(.policy, .doc-article) :is(h1, h2, p, ul, ol) {
   max-width: 696px;
@@ -1821,6 +1844,15 @@ body:has(.not-found-main) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-12);
   }
+
+  #models .summary-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+}
+
+.policy p:has(> .btn) {
+  margin-top: var(--space-8);
 }
 
 .policy h1,
