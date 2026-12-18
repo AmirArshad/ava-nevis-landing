@@ -17,3 +17,11 @@ Installer sizes, SHA-256 values and the published date stay as `{{...}}` placeho
 1. Run `npm run release:fill`. It reads the GitHub release for the version in `package.json` and writes nothing if the release, an installer or a digest is missing.
 2. Run `npm test` and `npm run check:responsive`.
 3. Commit, push and merge to `main`.
+
+## Search engine notifications
+
+The [Site checks and IndexNow workflow](https://github.com/AmirArshad/ava-nevis-landing/actions/workflows/seo.yml) runs `npm test` on pull requests and pushes to `main`. Pages deploys separately. After tests pass on `main`, the workflow checks the public verification file and waits for the live pages to match the commit before notifying [IndexNow](https://www.indexnow.org/documentation). No account credentials are needed.
+
+The first run submits the whole sitemap. Later pushes submit changed HTML pages and URLs added to or removed from the sitemap. Removed URLs must return a redirect or 404. A change to a date alone sends nothing. Check the workflow log for HTTP 200 (received) or 202 (key verification pending). Neither guarantees indexing.
+
+If Pages was slow, rerun the failed job after deployment. To notify IndexNow about all current pages, choose **Run workflow** on `main`. Google discovers these pages through [the sitemap](https://avanevis.com/sitemap.xml). Keep it current and use [Search Console](https://search.google.com/search-console/index?resource_id=sc-domain%3Aavanevis.com) for individual crawl requests.
