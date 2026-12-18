@@ -61,7 +61,7 @@ const COMPARISONS = {
   'compare/fathom.html': 'AvaNevis vs Fathom'
 };
 const COMPARE_FILES = Object.keys(COMPARISONS);
-const HTML_FILES = ['index.html', 'setup.html', 'privacy.html', '404.html', ...COMPARE_FILES];
+const HTML_FILES = ['index.html', 'models.html', 'setup.html', 'privacy.html', '404.html', ...COMPARE_FILES];
 const SITE_FILES = [...HTML_FILES, 'styles.css', 'main.js'];
 /* Published date and installer facts, written by scripts/fill-release.mjs. */
 const RELEASE = JSON.parse(await read('tests/release.json'));
@@ -183,9 +183,10 @@ test('header navigation is in top-to-bottom page order without duplicate downloa
   for (const page of HTML_FILES) {
     const html = await read(page);
     const prefix = page === 'index.html' ? '' : '/';
-    const expected = [`${prefix}#privacy`, `${prefix}#how-it-works`, `${prefix}#faq`, '/setup.html'];
+    const expected = [`${prefix}#privacy`, `${prefix}#how-it-works`, `${prefix}#faq`, '/models.html', '/setup.html'];
     const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] || '';
     assert.ok(footer.includes('href="/compare/">Compare</a>'), `${page}: comparison link in footer`);
+    assert.ok(footer.includes('href="/models.html">Models</a>'), `${page}: models link in footer`);
     assert.ok(footer.includes('href="/setup.html">Setup</a>'), `${page}: setup link in footer`);
     const navLinks = html.match(/<nav class="nav-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
     const navHrefs = [...navLinks.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
@@ -253,9 +254,9 @@ test('release facts are filled in (if this fails, run npm run release:fill after
   assert.deepEqual(left, [], 'DO NOT DEPLOY: unfilled release placeholders');
 });
 
-test('download links and SHA-256 values match the v0.5.1 release facts', async () => {
+test('download links and SHA-256 values match the v0.5.2 release facts', async () => {
   const html = await read('index.html');
-  const base = 'https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/';
+  const base = 'https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/';
   const index = await read('llms.txt');
   const full = await read('llms-full.txt');
   const { installers } = RELEASE;
@@ -263,7 +264,7 @@ test('download links and SHA-256 values match the v0.5.1 release facts', async (
   const entries = html.split('<div class="ledger-asset">').slice(1);
   assert.equal(entries.length, Object.keys(installers).length);
   for (const [key, [bytes, sha]] of Object.entries(installers)) {
-    const file = `AvaNevis-Setup-0.5.1.${INSTALLERS[key]}`;
+    const file = `AvaNevis-Setup-0.5.2.${INSTALLERS[key]}`;
     assert.match(bytes, /^[1-9]\d*$/, `byte count for ${file}`);
     assert.match(sha, /^[0-9a-f]{64}$/, `SHA-256 for ${file}`);
     const size = Math.ceil(bytes / 1048576) + ' MiB';
@@ -425,11 +426,18 @@ test('privacy and setup pages have shared nav wrapper and link back to the home 
   assert.ok(setup.includes('href="/"'), 'setup.html links back to /');
   assert.ok(setup.includes('href="/#download"'), 'setup.html download link back to home');
   assert.ok(setup.includes('aria-current="page"'), 'setup.html marks Setup as current page');
+
+  const models = await read('models.html');
+  assert.ok(models.includes('class="site-nav-inner"'), 'models.html uses site-nav-inner');
+  assert.ok(models.includes('href="/"'), 'models.html links back to /');
+  assert.ok(models.includes('href="/#download"'), 'models.html download link back to home');
+  assert.ok(models.includes('aria-current="page"'), 'models.html marks Models as current page');
 });
 
 test('SEO: titles, descriptions, canonicals and social cards', async () => {
   const pages = {
     'index.html': { url: 'https://avanevis.com/', title: 'Offline meeting and audio transcription | AvaNevis' },
+    'models.html': { url: 'https://avanevis.com/models.html', title: 'AvaNevis local models, languages and benchmarks' },
     'setup.html': { url: 'https://avanevis.com/setup.html', title: 'AvaNevis setup and hardware requirements' },
     'privacy.html': { url: 'https://avanevis.com/privacy.html', title: 'Privacy Policy | AvaNevis' }
   };
@@ -519,8 +527,8 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.ok(app.screenshot.startsWith('https://avanevis.com/'), 'absolute screenshot URL');
   assert.equal(app.datePublished, '2026-12-02', 'datePublished present');
   assert.equal(app.dateModified, RELEASE.date, 'dateModified present');
-  assert.equal(app.softwareVersion, '0.5.1');
-  assert.equal(app.releaseNotes, 'https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.1', 'releaseNotes present');
+  assert.equal(app.softwareVersion, '0.5.2');
+  assert.equal(app.releaseNotes, 'https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.2', 'releaseNotes present');
   assert.equal(app.codeRepository, 'https://github.com/AmirArshad/ava-nevis', 'codeRepository present');
   const org = byType('Organization');
   assert.deepEqual(org.sameAs, ['https://github.com/AmirArshad/ava-nevis'], 'organisation sameAs GitHub');
@@ -542,6 +550,14 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.equal(setupBlocks[0].url, 'https://avanevis.com/setup.html', 'setup canonical URL');
   assert.equal(setupBlocks[0].dateModified, RELEASE.date, 'setup dateModified matches release date');
 
+  const models = await read('models.html');
+  const modelsBlocks = [...models.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => JSON.parse(m[1]));
+  assert.equal(modelsBlocks.length, 1, 'one JSON-LD block on models.html');
+  assert.equal(modelsBlocks[0]['@type'], 'WebPage', 'models page type');
+  assert.equal(modelsBlocks[0].url, 'https://avanevis.com/models.html', 'models canonical URL');
+  assert.equal(modelsBlocks[0].dateModified, RELEASE.date, 'models dateModified matches release date');
+
   const privacy = await read('privacy.html');
   const privacyBlocks = [...privacy.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map((m) => JSON.parse(m[1]));
@@ -549,7 +565,7 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.equal(privacyBlocks[0]['@type'], 'WebPage', 'privacy page type');
   assert.equal(privacyBlocks[0].url, 'https://avanevis.com/privacy.html', 'privacy canonical URL');
   assert.equal(privacyBlocks[0].dateModified, RELEASE.date, 'privacy dateModified matches the visible last-updated date');
-  assert.ok(privacy.includes(`Last updated: ${RELEASE.longDate}. Applies to AvaNevis v0.5.1.`), 'visible last-updated date');
+  assert.ok(privacy.includes(`Last updated: ${RELEASE.longDate}. Applies to AvaNevis v0.5.2.`), 'visible last-updated date');
 });
 
 test('robots.txt allows search and AI crawlers and declares the sitemap', async () => {
@@ -568,13 +584,14 @@ test('robots.txt allows search and AI crawlers and declares the sitemap', async 
 test('sitemap.xml lists the canonical pages', async () => {
   const sitemap = await read('sitemap.xml');
   assert.ok(sitemap.includes('<loc>https://avanevis.com/</loc>'), 'home URL listed');
+  assert.ok(sitemap.includes('<loc>https://avanevis.com/models.html</loc>'), 'models URL listed');
   assert.ok(sitemap.includes('<loc>https://avanevis.com/setup.html</loc>'), 'setup URL listed');
   assert.ok(sitemap.includes('<loc>https://avanevis.com/privacy.html</loc>'), 'privacy URL listed');
   for (const page of COMPARE_FILES) {
     const url = page === 'compare/index.html' ? 'https://avanevis.com/compare/' : `https://avanevis.com/${page}`;
     assert.ok(sitemap.includes(`<loc>${url}</loc>\n    <lastmod>${RELEASE.date}</lastmod>`), page);
   }
-  assert.equal(sitemap.split(`<lastmod>${RELEASE.date}</lastmod>`).length - 1, 3 + COMPARE_FILES.length);
+  assert.equal(sitemap.split(`<lastmod>${RELEASE.date}</lastmod>`).length - 1, 4 + COMPARE_FILES.length);
   assert.ok(!/<loc>\//.test(sitemap), 'no relative URLs in the sitemap');
 });
 
@@ -583,6 +600,7 @@ test('llms.txt and llms-full.txt are curated and clean', async () => {
   assert.ok(llms.includes('https://avanevis.com/llms-full.txt'), 'llms.txt links to llms-full.txt');
   for (const file of ['llms.txt', 'llms-full.txt']) {
     const text = await read(file);
+    assert.ok(text.includes('https://avanevis.com/models.html'), `${file}: links to models.html`);
     assert.ok(text.includes('https://avanevis.com/setup.html'), `${file}: links to setup.html`);
     const comparisons = text.split('## Comparisons\n\n')[1].split('\n## ')[0];
     for (const page of COMPARE_FILES) {

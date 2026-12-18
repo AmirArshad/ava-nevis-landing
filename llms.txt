@@ -2,34 +2,35 @@
 
 > AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux. Transcribe and summarise meetings on your own computer. AvaNevis keeps audio and transcripts on your device and collects no telemetry.
 
-AvaNevis v0.5.1 records your microphone and desktop on separate tracks without a meeting bot. Parakeet v3 transcribes offline in 25 European languages. Optional Speakrs 0.8.1 groups speech by voice without a token.
+AvaNevis v0.5.2 records your microphone and desktop on separate tracks without a meeting bot. Parakeet v3 transcribes offline in 25 European languages, and optional Qwen3-ASR covers 52 languages and dialects including Persian (Farsi) with legacy CPU safety, local custom vocabulary and bidirectional RTL/LTR transcripts. Optional Speakrs 0.8.1 groups speech by voice without a token.
 
 With Summaries & Chat, choose from 11 local language models for structured summaries and questions across recordings. Check answers against verified transcript citations. Both add-ons require compatible hardware and separate downloads.
 
 Save transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Export saves your library.
 
-- [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, privacy details, SHA-256 hashes and FAQ.
+- [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, language lists, benchmarks, privacy details, SHA-256 hashes and FAQ.
 
-## Download v0.5.1
+## Download v0.5.2
 
 Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is Developer ID signed and Apple notarized. If you use v0.4.1 on Mac, install the DMG manually once. From v0.5.0 onwards, you can update in the app.
 
-- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.exe): Windows 10 and 11, x64. Installer, 195 MiB.
-- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.dmg): macOS 15 and later, Apple Silicon. Disk image, 973 MiB.
-- [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.AppImage): x86_64, 257 MiB. Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
-- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.deb): x86_64, 194 MiB, experimental.
-- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.pkg.tar.zst): Arch, CachyOS and Omarchy, 238 MiB.
+- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.exe): Windows 10 and 11, x64. Installer, {{exe.size}}.
+- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.dmg): macOS 15 and later, Apple Silicon. Disk image, {{dmg.size}}.
+- [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.AppImage): x86_64, {{appimage.size}}. Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
+- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.deb): x86_64, {{deb.size}}, experimental.
+- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.pkg.tar.zst): Arch, CachyOS and Omarchy, {{pkg.size}}.
 - [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
-- [Setup and hardware requirements](https://avanevis.com/setup.html): operating systems, GPU drivers, Parakeet v3, 11 local models, upgrades to v0.5.1 and exports.
+- [Local models, languages and benchmarks](https://avanevis.com/models.html): Parakeet v3, optional Qwen3-ASR 0.6B Q8_0 and 1.7B Q4_K, Speakrs 0.8.1, 11 Summaries & Chat models, full language lists and measured local benchmarks.
+- [Setup and hardware requirements](https://avanevis.com/setup.html): operating systems, GPU drivers, Parakeet v3, optional Qwen3-ASR, 11 local models, upgrades to v0.5.2 and exports.
 - [First launch](https://avanevis.com/setup.html#first-launch): guided setup for transcription, your microphone and optional add-ons.
-- [Upgrade to v0.5.1](https://avanevis.com/setup.html#upgrade): when to select Repair, and how to move from CUDA 12 to CUDA 13.
-- [All v0.5.1 downloads](https://avanevis.com/#download): every installer. On Windows and Linux, setup asks before downloading Parakeet v3 (666.7 MB) and the voice activity detector (2.3 MB).
+- [Upgrade to v0.5.2](https://avanevis.com/setup.html#upgrade): no mandatory Repair from v0.5.1, and upgrade steps from v0.5.0 or CUDA 12.
+- [All v0.5.2 downloads](https://avanevis.com/#download): every installer. On Windows and Linux, setup asks before downloading Parakeet v3 (666.7 MB) and the voice activity detector (2.3 MB), or optional Qwen3-ASR.
 
 ## Features
 
 - [How it works](https://avanevis.com/#how-it-works): follow a cited answer back to the sample transcript.
 - [Record](https://avanevis.com/#record): record microphone and desktop audio on separate tracks, mix them on stop, and mute either track live. Record audio only if transcription isn’t set up yet.
-- [Transcribe](https://avanevis.com/#transcribe): Parakeet v3 on your device, with automatic language detection.
+- [Transcribe](https://avanevis.com/#transcribe): Parakeet v3 (25 European languages) or optional Qwen3-ASR (52 languages and dialects including Persian) on your device.
 - [Speakers](https://avanevis.com/#speakers): speaker identification with names you can change.
 - [Summaries](https://avanevis.com/#summaries): summary formats, 11 languages and hardware requirements by model.
 - [Search and export](https://avanevis.com/#find): full-text search across transcripts, export in five formats.
@@ -56,4 +57,4 @@ Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is 
 ## Optional
 
 - [Source code on GitHub](https://github.com/AmirArshad/ava-nevis): the app is free and open source under the MIT licence.
-- [Release notes for v0.5.1](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.1): what changed in the current release.
+- [Release notes for v0.5.2](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.2): what changed in the current release.

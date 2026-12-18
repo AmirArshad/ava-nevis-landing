@@ -1172,6 +1172,12 @@ html.js .mobile-menu.is-open {
   font-size: 1.125rem;
 }
 
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .model-table {
   width: 100%;
   border-collapse: collapse;
@@ -1802,7 +1808,13 @@ body:has(.not-found-main) {
 }
 
 .policy .model-table,
-.doc-article .model-table {
+.doc-article .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.model-table {
   margin: var(--space-4) 0 var(--space-6);
 }
 
