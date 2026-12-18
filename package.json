@@ -6,6 +6,7 @@
     "check:responsive": "node scripts/check-responsive.mjs",
     "release:fill": "node scripts/fill-release.mjs",
     "serve": "node scripts/serve.mjs",
+    "sitemap:generate": "node scripts/generate-sitemap.mjs",
     "sponsors:disable": "node scripts/toggle-sponsors.mjs disable",
     "sponsors:enable": "node scripts/toggle-sponsors.mjs enable",
     "test": "node --test tests/site.test.mjs"

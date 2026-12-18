@@ -22,6 +22,7 @@ import { join, dirname, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { FILES, INSTALLERS, PLACEHOLDER, fill, releaseFacts } from '../scripts/fill-release.mjs';
+import { buildSitemap, discoverIndexablePages } from '../scripts/generate-sitemap.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -581,18 +582,19 @@ test('robots.txt allows search and AI crawlers and declares the sitemap', async 
   }
 });
 
-test('sitemap.xml lists the canonical pages', async () => {
+test('sitemap.xml matches all indexable HTML pages in the repo', async () => {
   const sitemap = await read('sitemap.xml');
-  assert.ok(sitemap.includes('<loc>https://avanevis.com/</loc>'), 'home URL listed');
-  assert.ok(sitemap.includes('<loc>https://avanevis.com/models.html</loc>'), 'models URL listed');
-  assert.ok(sitemap.includes('<loc>https://avanevis.com/setup.html</loc>'), 'setup URL listed');
-  assert.ok(sitemap.includes('<loc>https://avanevis.com/privacy.html</loc>'), 'privacy URL listed');
-  for (const page of COMPARE_FILES) {
-    const url = page === 'compare/index.html' ? 'https://avanevis.com/compare/' : `https://avanevis.com/${page}`;
-    assert.ok(sitemap.includes(`<loc>${url}</loc>\n    <lastmod>${RELEASE.date}</lastmod>`), page);
-  }
-  assert.equal(sitemap.split(`<lastmod>${RELEASE.date}</lastmod>`).length - 1, 4 + COMPARE_FILES.length);
+  const discovered = await discoverIndexablePages(ROOT);
+  const discoveredFiles = discovered.map((page) => page.file);
+  const expectedFiles = HTML_FILES.filter((file) => file !== '404.html').sort();
+  assert.deepEqual([...discoveredFiles].sort(), expectedFiles, 'every indexable HTML page on disk is tracked in HTML_FILES');
+  assert.equal(sitemap, buildSitemap(discovered), 'sitemap.xml is up to date (run npm run sitemap:generate)');
+  assert.ok(!sitemap.includes('404.html'), 'noindex 404.html is excluded from sitemap.xml');
   assert.ok(!/<loc>\//.test(sitemap), 'no relative URLs in the sitemap');
+  for (const page of discovered) {
+    assert.match(page.lastmod, /^\d{4}-\d{2}-\d{2}$/, `${page.file}: valid ISO lastmod date`);
+    assert.equal(page.lastmod, RELEASE.date, `${page.file}: lastmod matches release date`);
+  }
 });
 
 test('llms.txt and llms-full.txt are curated and clean', async () => {
