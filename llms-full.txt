@@ -6,7 +6,7 @@
 
 AvaNevis records your microphone and desktop on separate tracks and transcribes the audio offline. Use local AI to ask questions across recordings and check answers against verified transcript citations.
 
-v0.5.1 · Parakeet v3 · Speakrs · llama.cpp · [MIT open source on GitHub](https://github.com/AmirArshad/ava-nevis)
+v0.5.2 · Parakeet v3 · Qwen3-ASR · Speakrs · llama.cpp · [MIT open source on GitHub](https://github.com/AmirArshad/ava-nevis)
 
 Record audio from Zoom, Google Meet, Microsoft Teams, Discord, Slack or your browser without a bot. You can also import WAV, MP3 or Opus files.
 
@@ -47,13 +47,15 @@ Before you start, use Test mic for a 15-second level check. During recording, se
 
 If Parakeet v3 isn’t set up yet, choose Record audio only when you start. After setup, open the recording in History and select Transcribe.
 
-## Transcribe in 25 European languages
+## Transcribe in 25 European languages or 52 multilingual languages and dialects
 
-AvaNevis v0.5.1 uses Parakeet v3 (parakeet-tdt-0.6b-v3) for all transcription. It detects the language automatically and timestamps each passage.
+AvaNevis v0.5.2 includes Parakeet v3 (parakeet-tdt-0.6b-v3) for automatic detection across 25 European languages and optional Qwen3-ASR (0.6B Q8_0 at 1.01 GB or 1.7B Q4_K at 1.61 GB via CrispASR v0.8.60) for 52 languages and dialects including Persian (Farsi), with 30 explicit language choices plus Auto, optional local custom vocabulary and bidirectional RTL/LTR transcripts. Full model catalog, language lists and benchmarks: [Local models, languages and benchmarks](https://avanevis.com/models.html).
 
-On Windows and Linux, start with the included CPU runtime (int8). If you have a compatible NVIDIA GPU, you can enable CUDA 13 (fp32).
+On Windows and Linux, Parakeet v3 starts with the included CPU runtime (int8) with optional NVIDIA CUDA 13 (fp32), and Qwen3-ASR selects AVX2 or a legacy non-AVX2 CPU binary automatically or uses NVIDIA CUDA 13.
 
-On Apple Silicon, AvaNevis uses the built-in Metal runtime (parakeet-mlx 0.8.1).
+On Apple Silicon, Parakeet v3 uses the built-in Metal runtime (parakeet-mlx 0.8.1) and Qwen3-ASR uses CrispASR Metal.
+
+Measured Persian CPU accuracy on 32 public Google FLEURS fa_ir clips (405.18 s, 630 words): Qwen3-ASR 0.6B Q8_0 reduced WER from 52.86% (Q4_K, 103 s) to 46.35% (130 s). Upstream Qwen FLEURS figures report 53.76% Persian WER for 0.6B and 29.90% for 1.7B (English: 4.39% and 3.35%). Review names, numbers and negations on 0.6B, and choose 1.7B when hardware supports it.
 
 ## Name a speaker once
 
@@ -101,33 +103,33 @@ In “Project planning”, the question is “What follow-up did Speaker 2 commi
 
 “Speaker 2 agreed to gather feedback from the team and share a short summary before the next meeting.” [Project planning, 00:32](https://avanevis.com/#turn-feedback)
 
-## Download AvaNevis v0.5.1
+## Download AvaNevis v0.5.2
 
-On Windows and Linux, setup asks before downloading Parakeet v3 (666.7 MB) and the voice activity detector (2.3 MB).
+On Windows and Linux, setup asks before downloading Parakeet v3 (666.7 MB) and the voice activity detector (2.3 MB), or optional Qwen3-ASR (1.01 GB for 0.6B, 1.61 GB for 1.7B).
 
-Windows 10 and 11, x64. Windows SmartScreen may show a warning because the installer is unsigned. Installation guidance: https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.1.
+Windows 10 and 11, x64. Windows SmartScreen may show a warning because the installer is unsigned. Installation guidance: https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.2.
 
-- AvaNevis-Setup-0.5.1.exe, 195 MiB. SHA-256: c8435fa67eb7147dd9b8445d3e92b443dc02d135325a81bd84d36fb275353270. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.exe
+- AvaNevis-Setup-0.5.2.exe, {{exe.size}}. SHA-256: {{exe.sha256}}. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.exe
 
-macOS 15 and later, Apple Silicon. The macOS DMG is Developer ID signed and Apple notarized. If you use v0.4.1 on Mac, install the DMG manually once. From v0.5.0 onwards, you can update in the app. Installation guidance: https://github.com/AmirArshad/ava-nevis/blob/v0.5.1/docs/guides/MACOS_INSTALLATION.md.
+macOS 15 and later, Apple Silicon. The macOS DMG is Developer ID signed and Apple notarized. If you use v0.4.1 on Mac, install the DMG manually once. From v0.5.0 onwards, you can update in the app. Installation guidance: https://github.com/AmirArshad/ava-nevis/blob/v0.5.2/docs/guides/MACOS_INSTALLATION.md.
 
-- AvaNevis-Setup-0.5.1.dmg, 973 MiB. SHA-256: ea9ff97b3ac3ffec2934b30315808872067b8c6a92b27a53de13876313e230e1. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.dmg
+- AvaNevis-Setup-0.5.2.dmg, {{dmg.size}}. SHA-256: {{dmg.sha256}}. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.dmg
 
 On Linux (x86_64), Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
 
-- AvaNevis-Setup-0.5.1.AppImage, 257 MiB. SHA-256: 304aca4a6245956cf246ec801f4715b7e568b4606627794b95fef2044c4510bc. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.AppImage
-- AvaNevis-Setup-0.5.1.deb, 194 MiB, experimental. SHA-256: ee68da991e38f7df6405f3dcd951a7283afdd68d49a83aee7aea5f7dcb6c6c8f. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.deb
-- AvaNevis-Setup-0.5.1.pkg.tar.zst, 238 MiB, Arch, CachyOS and Omarchy. SHA-256: 1e389a6f4236623e6759fa15652043746ebd4bef7c2c4a4fdfbd8f162f459f4e. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/AvaNevis-Setup-0.5.1.pkg.tar.zst
+- AvaNevis-Setup-0.5.2.AppImage, {{appimage.size}}. SHA-256: {{appimage.sha256}}. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.AppImage
+- AvaNevis-Setup-0.5.2.deb, {{deb.size}}, experimental. SHA-256: {{deb.sha256}}. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.deb
+- AvaNevis-Setup-0.5.2.pkg.tar.zst, {{pkg.size}}, Arch, CachyOS and Omarchy. SHA-256: {{pkg.sha256}}. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.pkg.tar.zst
 
 ### First launch
 
-Guided setup adds Parakeet v3, tests your microphone and offers the optional add-ons. Downloads start only when you select a setup button. You can skip setup and run it again from Settings, under About.
+Guided setup adds Parakeet v3 or optional Qwen3-ASR, tests your microphone and offers the optional add-ons. Downloads start only when you select a setup button. You can skip setup and run it again from Settings, under About.
 
 The Downloads indicator in the top bar shows progress on every tab. Select it to cancel a download or open its settings.
 
-### Upgrade to v0.5.1
+### Upgrade to v0.5.2
 
-AvaNevis keeps your recordings, transcripts, summaries, Chat threads, tags and speaker names. On Apple Silicon, v0.5.1 reuses your existing Parakeet model with no new download.
+AvaNevis keeps your recordings, transcripts, summaries, Chat threads, tags and speaker names. Upgrading from v0.5.1 requires no mandatory Repair; Qwen3-ASR is optional. If upgrading from v0.5.0 or earlier:
 
 - CPU transcription (Windows and Linux): select Repair in Settings, under Transcription, to replace the Parakeet model (about 670 MB). Until then, you can record audio only.
 - NVIDIA GPU transcription (Windows and Linux): select Repair in Settings, under Transcription, to replace the GPU runtime and Parakeet model (about 3.9 GB on Windows or 4.1 GB on Linux). Until then, you can record audio only. If you also use CPU transcription, repair it separately.
@@ -135,7 +137,7 @@ AvaNevis keeps your recordings, transcripts, summaries, Chat threads, tags and s
 - CUDA 12 from v0.4.1 or earlier: the upgrade card under AI Add-ons lists each removal and download before you start, then moves your GPU features to CUDA 13. You need a Turing or newer GPU and NVIDIA driver 580.00 on Windows or 580.65.06 on Linux.
 - No Parakeet v3 yet: download it in Settings, under Transcription. Guided setup opens by itself only on new installs.
 
-The installers include the runtime, so you don’t need to install Python. AvaNevis runs ffmpeg 8.1.2 as a separate process under GPLv3. [Third-party notices](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.1/THIRD_PARTY_NOTICES.md)
+The installers include the runtime, so you don’t need to install Python. AvaNevis runs ffmpeg 8.1.2 as a separate process under GPLv3. [Third-party notices](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/THIRD_PARTY_NOTICES.md)
 
 ## Inspect the source code
 
@@ -151,7 +153,7 @@ Full setup, hardware, model and upgrade reference: [Setup and hardware requireme
 - [Local transcription with Parakeet v3](https://avanevis.com/setup.html#transcription): `parakeet-tdt-0.6b-v3` across 25 European languages, bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal (`parakeet-mlx 0.8.1`) on Apple Silicon.
 - [Speaker identification](https://avanevis.com/setup.html#speakers): token-free Speakrs 0.8.1 with CoreML on Apple Silicon and CUDA on Turing or newer NVIDIA GPUs.
 - [Summaries & Chat models](https://avanevis.com/setup.html#models): `llama.cpp b13171`, 11 local models across Compact, Balanced and High-Capability, Qwen4-35B-A3B shard and memory requirements, 11 summary languages, meeting summary format and Chat controls.
-- [Upgrade to v0.5.1](https://avanevis.com/setup.html#upgrade): Apple Silicon model reuse, Repair for Windows and Linux CPU and NVIDIA GPU transcription and Summaries & Chat, and CUDA 12 to CUDA 13 migration.
+- [Upgrade to v0.5.2](https://avanevis.com/setup.html#upgrade): no mandatory Repair from v0.5.1, plus Repair and CUDA 12 to CUDA 13 migration for older installs.
 - [Transcript and library exports](https://avanevis.com/setup.html#exports): Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export with SHA-256 manifest.
 
 ## Frequently asked questions
@@ -175,7 +177,7 @@ Do I need a GPU?
 No for transcription on Windows and Linux, which includes a CPU runtime. Optional Summaries & Chat and Windows or Linux speaker identification require a compatible NVIDIA GPU or Apple Silicon.
 
 Which languages can I transcribe?
-Parakeet v3 detects 25 European languages automatically, with no manual language setting. Optional Summaries & Chat supports 11 summary languages.
+Parakeet v3 detects 25 European languages automatically. Optional Qwen3-ASR covers 52 languages and dialects including Persian (Farsi) with 30 explicit language choices plus Auto. Optional Summaries & Chat supports 11 summary languages. See the full model and language list.
 
 How can I check a chat answer?
 Every Chat answer includes clickable citations with the recording title and timestamp. Select a citation to jump straight to the speaker’s exact words.
@@ -198,4 +200,4 @@ Download AvaNevis, install the transcription model and open an audio file.
 
 ## Source
 
-AvaNevis is free and open source under the MIT licence. The source code is at https://github.com/AmirArshad/ava-nevis. Release notes for v0.5.1 are at https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.1.
+AvaNevis is free and open source under the MIT licence. The source code is at https://github.com/AmirArshad/ava-nevis. Release notes for v0.5.2 are at https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.2.
