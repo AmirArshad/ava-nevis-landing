@@ -108,21 +108,21 @@
         <tbody>
           <tr>
             <th scope="row">Parakeet v3<br><code>parakeet-tdt-0.6b-v3</code></th>
-            <td>ONNX <code>int8</code> / <code>fp32</code>, MLX <code>bfloat16</code></td>
-            <td>666.7 MB CPU (+ 2.3 MB VAD)</td>
-            <td>Default engine. Bundled CPU runtime on Windows and Linux, optional NVIDIA CUDA 13, bundled Metal (<code>parakeet-mlx 0.8.1</code>) on Apple Silicon.</td>
+            <td data-label="Format">ONNX <code>int8</code> / <code>fp32</code>, MLX <code>bfloat16</code></td>
+            <td data-label="Download">666.7 MB CPU (+ 2.3 MB VAD)</td>
+            <td data-label="Runtime and hardware">Default engine. Bundled CPU runtime on Windows and Linux, optional NVIDIA CUDA 13, bundled Metal (<code>parakeet-mlx 0.8.1</code>) on Apple Silicon.</td>
           </tr>
           <tr>
             <th scope="row">Qwen3-ASR 0.6B<br><code>qwen3-asr-0.6b</code></th>
-            <td>GGUF <code>Q8_0</code></td>
-            <td>1.01 GB</td>
-            <td>Optional via CrispASR <code>v0.8.60</code>. Built for CPUs and 8 GB RAM machines (automatic AVX2 or legacy non-AVX2 CPU binary), NVIDIA CUDA 13 or Apple Silicon Metal.</td>
+            <td data-label="Format">GGUF <code>Q8_0</code></td>
+            <td data-label="Download">1.01 GB</td>
+            <td data-label="Runtime and hardware">Optional via CrispASR <code>v0.8.60</code>. Built for CPUs and 8 GB RAM machines (automatic AVX2 or legacy non-AVX2 CPU binary), NVIDIA CUDA 13 or Apple Silicon Metal.</td>
           </tr>
           <tr>
             <th scope="row">Qwen3-ASR 1.7B<br><code>qwen3-asr-1.7b</code></th>
-            <td>GGUF <code>Q4_K</code></td>
-            <td>1.61 GB</td>
-            <td>Optional via CrispASR <code>v0.8.60</code>. Recommended for NVIDIA CUDA 13 GPUs, Apple Silicon Macs or 16 GB+ RAM desktops. Gated on 8 GB RAM hosts.</td>
+            <td data-label="Format">GGUF <code>Q4_K</code></td>
+            <td data-label="Download">1.61 GB</td>
+            <td data-label="Runtime and hardware">Optional via CrispASR <code>v0.8.60</code>. Recommended for NVIDIA CUDA 13 GPUs, Apple Silicon Macs or 16 GB+ RAM desktops. Gated on 8 GB RAM hosts.</td>
           </tr>
         </tbody>
       </table>
@@ -165,69 +165,69 @@
         <tbody>
           <tr>
             <th scope="row">Compact: Qwen3.5 4B<br><code>qwen3.5-4b-q4-k-m</code></th>
-            <td><code>Q4_K_M</code></td>
-            <td>2.74 GB</td>
-            <td>6 GB NVIDIA GPU or 8 GB Apple Silicon</td>
+            <td data-label="Format"><code>Q4_K_M</code></td>
+            <td data-label="Download">2.74 GB</td>
+            <td data-label="Memory guidance">6 GB NVIDIA GPU or 8 GB Apple Silicon</td>
           </tr>
           <tr>
             <th scope="row">Compact: Bonsai 2 9B<br><code>bonsai-2-9b-q2-0</code></th>
-            <td><code>Q2_0</code></td>
-            <td>2.56 GB</td>
-            <td>6 GB NVIDIA GPU or 8 GB Apple Silicon</td>
+            <td data-label="Format"><code>Q2_0</code></td>
+            <td data-label="Download">2.56 GB</td>
+            <td data-label="Memory guidance">6 GB NVIDIA GPU or 8 GB Apple Silicon</td>
           </tr>
           <tr>
             <th scope="row">Balanced: Qwen3.5 9B (default)<br><code>qwen3.5-9b-q4-k-m</code></th>
-            <td><code>Q4_K_M</code></td>
-            <td>5.68 GB</td>
-            <td>8 GB NVIDIA GPU or 16 GB Apple Silicon</td>
+            <td data-label="Format"><code>Q4_K_M</code></td>
+            <td data-label="Download">5.68 GB</td>
+            <td data-label="Memory guidance">8 GB NVIDIA GPU or 16 GB Apple Silicon</td>
           </tr>
           <tr>
             <th scope="row">Balanced: Gemma 4 E4B<br><code>gemma-4-e4b</code></th>
-            <td><code>Q4_0</code></td>
-            <td>4.59 GB</td>
-            <td>8 GB NVIDIA GPU or 16 GB Apple Silicon</td>
+            <td data-label="Format"><code>Q4_0</code></td>
+            <td data-label="Download">4.59 GB</td>
+            <td data-label="Memory guidance">8 GB NVIDIA GPU or 16 GB Apple Silicon</td>
           </tr>
           <tr>
             <th scope="row">Balanced: Gemma 4 12B<br><code>gemma-4-12b</code></th>
-            <td><code>Q4_0</code></td>
-            <td>7.22 GB</td>
-            <td>12 GB NVIDIA GPU or 16 GB Apple Silicon</td>
+            <td data-label="Format"><code>Q4_0</code></td>
+            <td data-label="Download">7.22 GB</td>
+            <td data-label="Memory guidance">12 GB NVIDIA GPU or 16 GB Apple Silicon</td>
           </tr>
           <tr>
             <th scope="row">Balanced: Bonsai 2.5 27B<br><code>bonsai-2.5-27b-q2-0</code></th>
-            <td><code>Q2_0</code></td>
-            <td>7.67 GB</td>
-            <td>12 GB NVIDIA GPU or 16 GB Apple Silicon</td>
+            <td data-label="Format"><code>Q2_0</code></td>
+            <td data-label="Download">7.67 GB</td>
+            <td data-label="Memory guidance">12 GB NVIDIA GPU or 16 GB Apple Silicon</td>
           </tr>
           <tr>
             <th scope="row">Balanced: Ministral 3 14B<br><code>ministral-3-14b</code></th>
-            <td><code>Q4_K_M</code></td>
-            <td>8.24 GB</td>
-            <td>16 GB NVIDIA GPU or 24 GB Apple Silicon</td>
+            <td data-label="Format"><code>Q4_K_M</code></td>
+            <td data-label="Download">8.24 GB</td>
+            <td data-label="Memory guidance">16 GB NVIDIA GPU or 24 GB Apple Silicon</td>
           </tr>
           <tr>
             <th scope="row">High-Capability: Gemma 4 26B-A4B<br><code>gemma-4-26b-a4b</code></th>
-            <td><code>Q4_0</code></td>
-            <td>14.62 GB</td>
-            <td>16 GB NVIDIA GPU or 24 GB Apple Silicon</td>
+            <td data-label="Format"><code>Q4_0</code></td>
+            <td data-label="Download">14.62 GB</td>
+            <td data-label="Memory guidance">16 GB NVIDIA GPU or 24 GB Apple Silicon</td>
           </tr>
           <tr>
             <th scope="row">High-Capability: Qwen 3.8 27B<br><code>qwen3.8-27b</code></th>
-            <td><code>UD-Q4_K_M</code></td>
-            <td>16.56 GB</td>
-            <td>24 GB NVIDIA GPU or 32 GB Apple Silicon</td>
+            <td data-label="Format"><code>UD-Q4_K_M</code></td>
+            <td data-label="Download">16.56 GB</td>
+            <td data-label="Memory guidance">24 GB NVIDIA GPU or 32 GB Apple Silicon</td>
           </tr>
           <tr>
             <th scope="row">High-Capability: Qwen 4 35B-A3B<br><code>qwen4-35b-a3b</code></th>
-            <td><code>UD-IQ2_XXS</code></td>
-            <td>23.40 GB (2 shards)</td>
-            <td>24 GB NVIDIA GPU or 32 GB Apple Silicon (blocked on 12 GB discrete GPUs)</td>
+            <td data-label="Format"><code>UD-IQ2_XXS</code></td>
+            <td data-label="Download">23.40 GB (2 shards)</td>
+            <td data-label="Memory guidance">24 GB NVIDIA GPU or 32 GB Apple Silicon (blocked on 12 GB discrete GPUs)</td>
           </tr>
           <tr>
             <th scope="row">High-Capability: Inkling 2 Mini<br><code>inkling-2-mini</code></th>
-            <td><code>IQ4_NL</code></td>
-            <td>17.63 GB</td>
-            <td>24 GB NVIDIA GPU or 32 GB Apple Silicon</td>
+            <td data-label="Format"><code>IQ4_NL</code></td>
+            <td data-label="Download">17.63 GB</td>
+            <td data-label="Memory guidance">24 GB NVIDIA GPU or 32 GB Apple Silicon</td>
           </tr>
         </tbody>
       </table>
@@ -253,15 +253,15 @@
         <tbody>
           <tr>
             <th scope="row">Q4_K (669 MB, forced <code>fa</code>)</th>
-            <td>52.86%</td>
-            <td>24.98%</td>
-            <td>103 s</td>
+            <td data-label="WER">52.86%</td>
+            <td data-label="CER">24.98%</td>
+            <td data-label="Wall time">103 s</td>
           </tr>
           <tr>
             <th scope="row">Q8_0 (1,007 MB, forced <code>fa</code>, shipped in v0.5.2)</th>
-            <td>46.35%</td>
-            <td>19.61%</td>
-            <td>130 s</td>
+            <td data-label="WER">46.35%</td>
+            <td data-label="CER">19.61%</td>
+            <td data-label="Wall time">130 s</td>
           </tr>
         </tbody>
       </table>

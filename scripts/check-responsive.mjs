@@ -147,9 +147,15 @@ async function checkWidth(browser, baseUrl, width) {
     });
     if (copied !== 'Copied') failures.push(`360px: SHA copy button did not confirm, got "${copied}"`);
 
+    /* Include below-fold tables before their scroll animations run. */
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     /* Models page renders cleanly with a single-row header and zero overflow at 360px. */
     await page.goto(`${baseUrl}/models.html`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
+    const clippedTable = await page.locator('.table-scroll').evaluateAll(
+      wrappers => wrappers.some(wrapper => wrapper.scrollWidth > wrapper.clientWidth)
+    );
+    if (clippedTable) failures.push('360px: model rows require horizontal scrolling');
     const modelsMetrics = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       navHeight: document.querySelector('.site-nav').getBoundingClientRect().height
@@ -184,6 +190,7 @@ async function checkWidth(browser, baseUrl, width) {
   }
 
   if (width === 1440) {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     /* Models page renders cleanly as a single-row 64px header at desktop width. */
     await page.goto(`${baseUrl}/models.html`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
