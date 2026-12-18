@@ -109,17 +109,17 @@ On Windows and Linux, setup asks before downloading Parakeet v3 (666.7 MB) and t
 
 Windows 10 and 11, x64. Windows SmartScreen may show a warning because the installer is unsigned. Installation guidance: https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.2.
 
-- AvaNevis-Setup-0.5.2.exe, {{exe.size}}. SHA-256: {{exe.sha256}}. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.exe
+- AvaNevis-Setup-0.5.2.exe, 195 MiB. SHA-256: 968ec15697313ca601d56923505e57556a90b7eb3d3a613ea4606d92a019325c. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.exe
 
 macOS 15 and later, Apple Silicon. The macOS DMG is Developer ID signed and Apple notarized. If you use v0.4.1 on Mac, install the DMG manually once. From v0.5.0 onwards, you can update in the app. Installation guidance: https://github.com/AmirArshad/ava-nevis/blob/v0.5.2/docs/guides/MACOS_INSTALLATION.md.
 
-- AvaNevis-Setup-0.5.2.dmg, {{dmg.size}}. SHA-256: {{dmg.sha256}}. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.dmg
+- AvaNevis-Setup-0.5.2.dmg, 974 MiB. SHA-256: 2f55c397eb7aa9afe77479775e5509bb033219c901779040bae255dfcdcb47c6. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.dmg
 
 On Linux (x86_64), Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
 
-- AvaNevis-Setup-0.5.2.AppImage, {{appimage.size}}. SHA-256: {{appimage.sha256}}. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.AppImage
-- AvaNevis-Setup-0.5.2.deb, {{deb.size}}, experimental. SHA-256: {{deb.sha256}}. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.deb
-- AvaNevis-Setup-0.5.2.pkg.tar.zst, {{pkg.size}}, Arch, CachyOS and Omarchy. SHA-256: {{pkg.sha256}}. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.pkg.tar.zst
+- AvaNevis-Setup-0.5.2.AppImage, 257 MiB. SHA-256: 474f3059a4c623db4353632494bbc0a6a4d4c0c41d549b28d734049406bd0556. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.AppImage
+- AvaNevis-Setup-0.5.2.deb, 194 MiB, experimental. SHA-256: a804abbb85b76b542b3513e0116718884e525d0d2f89d9f829bd5b6fdd2f0962. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.deb
+- AvaNevis-Setup-0.5.2.pkg.tar.zst, 238 MiB, Arch, CachyOS and Omarchy. SHA-256: 17e7ddb37d54ec10059ef02025a01be6a2dc7066039e69ae8c5ba5ac584bc7e9. https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.pkg.tar.zst
 
 ### First launch
 
