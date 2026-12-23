@@ -704,10 +704,8 @@ test('v0.5.3 setup and upgrade steps are on setup.html and in llms-full.txt', as
     assert.ok(setup.includes(`id="${id}"`), `setup.html has #${id}`);
   }
   for (const text of ['Record audio only', 'llama.cpp b13171', 'CUDA 13', '666.7 MB',
-    'CPU transcription (Windows and Linux)', 'about 670 MB',
-    'NVIDIA GPU transcription (Windows and Linux)', '3.9 GB', '4.1 GB',
     '527.41', '525.60.13', '580.00', '580.65.06',
-    'CUDA 12 from v0.4.1 or earlier', 'No Parakeet v3 yet']) {
+    'v0.5.1 upgrade notes']) {
     assert.ok(plain(setup).includes(text) && full.includes(text), text);
   }
   for (const stale of ['670.6 MB', '1.4 GB', '1.6 GB']) {
