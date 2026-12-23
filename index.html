@@ -51,18 +51,18 @@
       "applicationCategory": "MultimediaApplication",
       "applicationSubCategory": "Audio transcription",
       "operatingSystem": ["Windows 10 x64", "Windows 11 x64", "macOS 15 and later on Apple Silicon", "Linux x86_64"],
-      "softwareVersion": "0.5.2",
+      "softwareVersion": "0.5.3",
       "datePublished": "2026-12-02",
-      "dateModified": "2026-12-18",
+      "dateModified": "{{release.date}}",
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
       "url": "https://avanevis.com/",
       "downloadUrl": "https://avanevis.com/#download",
-      "releaseNotes": "https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.2",
+      "releaseNotes": "https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.3",
       "codeRepository": "https://github.com/AmirArshad/ava-nevis",
       "screenshot": "https://avanevis.com/assets/hero-history-desktop.png",
       "description": "Free offline audio transcriber for Windows, macOS and Linux. Record meetings, transcribe audio and use optional local AI for summaries and chat.",
-      "featureList": "0.5.2: guided setup with collapsible engine cards, dual-track recording with independent mute, audio-only recording before transcription setup, WAV/MP3/Opus import, Parakeet v3 (parakeet-tdt-0.6b-v3, automatic detection across 25 European languages) and optional Qwen3-ASR (0.6B Q8_0 and 1.7B Q4_K via CrispASR v0.8.60, 52 languages and dialects including Persian/Farsi, legacy non-AVX2 CPU safety, optional local custom vocabulary and bidirectional RTL/LTR transcripts), bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal on Apple Silicon, token-free Speakrs 0.8.1, Summaries & Chat with 11 local models, 11 summary languages and verified citations, full-text search, Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export",
+      "featureList": "0.5.3: guided setup with collapsible engine cards, dual-track recording with independent mute, audio-only recording before transcription setup, WAV/MP3/Opus import, Parakeet v3 (parakeet-tdt-0.6b-v3, automatic detection across 25 European languages) and optional Qwen3-ASR (0.6B Q8_0 and 1.7B Q4_K via CrispASR v0.8.60, 52 languages and dialects including Persian/Farsi, legacy non-AVX2 CPU safety, optional local custom vocabulary and bidirectional RTL/LTR transcripts), bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal on Apple Silicon, token-free Speakrs 0.8.1, Summaries & Chat with 7 local models, 11 summary languages and verified citations, full-text search, Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
       "author": {"@id": "https://avanevis.com/#org"}
     },
@@ -173,7 +173,7 @@
         <p class="hero-sub">Record meetings or import audio. Summarise transcripts and chat with your recordings using a local AI, with every answer cited.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" id="hero-download" href="#download" data-download-cta>Choose a desktop download</a>
-          <p class="download-note" data-download-note>v0.5.2 · Windows, macOS and Linux</p>
+          <p class="download-note" data-download-note>v0.5.3 · Windows, macOS and Linux</p>
         </div>
       </div>
       <div id="hero-animation" data-anim="hero">
@@ -226,7 +226,7 @@
   <section class="proof" id="proof" aria-label="Licence and exports">
     <div class="wrap">
       <ul class="proof-list">
-        <li>Free under the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.2/LICENSE.txt">MIT licence</a></li>
+        <li>Free under the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.3/LICENSE.txt">MIT licence</a></li>
         <li>No credits or paid tiers</li>
         <li><a class="text-link" href="/setup.html#exports">Five transcript formats and ZIP64 export</a></li>
       </ul>
@@ -291,7 +291,7 @@
           <div id="summaries-animation" data-anim="summaries">
             <span class="flow-number" aria-hidden="true">04</span>
             <h3>Summaries</h3>
-            <p>Local summaries with timestamp links across 11 models and 11 languages. <a class="text-link" href="/models.html#summary-models">Model tiers</a>.</p>
+            <p>Local summaries with timestamp links across 7 models and 11 languages, including long recordings and right-to-left text. <a class="text-link" href="/models.html#summary-models">Model tiers</a>.</p>
           </div>
         </li>
         <li id="find">
@@ -315,7 +315,7 @@
   <section class="section" id="download">
     <div class="wrap">
       <div class="section-head" data-motion-copy>
-        <h2>Download AvaNevis v0.5.2</h2>
+        <h2>Download AvaNevis v0.5.3</h2>
         <p>Choose the installer for your operating system.</p>
         <nav class="platform-links" aria-label="Download platforms">
           <a class="text-link" href="#download-windows">Windows</a>
@@ -327,20 +327,20 @@
         <article class="ledger-os" id="download-windows">
           <div class="ledger-os-head">
             <h3>Windows</h3>
-            <p>Windows 10 and 11, x64. SmartScreen may warn because the installer is unsigned. Setup asks before downloading Parakeet v3 (666.7 MB) and voice activity detector (2.3 MB), or optional Qwen3-ASR. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.2">Install guide</a></p>
+            <p>Windows 10 and 11, x64. SmartScreen may warn because the installer is unsigned. Setup asks before downloading Parakeet v3 (666.7 MB) and voice activity detector (2.3 MB), or optional Qwen3-ASR. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.3">Install guide</a></p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
-              <code>AvaNevis-Setup-0.5.2.exe</code>
-              <span>195 MiB</span>
+              <code>AvaNevis-Setup-0.5.3.exe</code>
+              <span>{{exe.size}}</span>
             </div>
-            <a class="btn btn-primary" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.exe">Download .exe</a>
+            <a class="btn btn-primary" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.3/AvaNevis-Setup-0.5.3.exe">Download .exe</a>
             <details class="sha-details">
               <summary>Verify download</summary>
               <div class="ledger-sha">
                 <span class="sha-label">SHA-256</span>
-                <code title="SHA-256">968ec15697313ca601d56923505e57556a90b7eb3d3a613ea4606d92a019325c</code>
-                <button class="sha-copy" type="button" data-sha="968ec15697313ca601d56923505e57556a90b7eb3d3a613ea4606d92a019325c" hidden>Copy SHA-256</button>
+                <code title="SHA-256">{{exe.sha256}}</code>
+                <button class="sha-copy" type="button" data-sha="{{exe.sha256}}" hidden>Copy SHA-256</button>
               </div>
             </details>
           </div>
@@ -348,20 +348,20 @@
         <article class="ledger-os" id="download-macos">
           <div class="ledger-os-head">
             <h3>macOS</h3>
-            <p>macOS 15 and later, Apple Silicon. Developer ID signed and Apple notarized. On v0.4.1, install the DMG manually once; v0.5.0 and later update in the app. Metal runtime included; setup asks before downloading Parakeet v3 or optional Qwen3-ASR. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.2/docs/guides/MACOS_INSTALLATION.md">Install guide</a></p>
+            <p>macOS 15 and later, Apple Silicon. Developer ID signed and Apple notarized. On v0.4.1, install the DMG manually once; v0.5.0 and later update in the app. Metal runtime included; setup asks before downloading Parakeet v3 or optional Qwen3-ASR. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.3/docs/guides/MACOS_INSTALLATION.md">Install guide</a></p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
-              <code>AvaNevis-Setup-0.5.2.dmg</code>
-              <span>974 MiB</span>
+              <code>AvaNevis-Setup-0.5.3.dmg</code>
+              <span>{{dmg.size}}</span>
             </div>
-            <a class="btn btn-primary" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.dmg">Download .dmg</a>
+            <a class="btn btn-primary" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.3/AvaNevis-Setup-0.5.3.dmg">Download .dmg</a>
             <details class="sha-details">
               <summary>Verify download</summary>
               <div class="ledger-sha">
                 <span class="sha-label">SHA-256</span>
-                <code title="SHA-256">2f55c397eb7aa9afe77479775e5509bb033219c901779040bae255dfcdcb47c6</code>
-                <button class="sha-copy" type="button" data-sha="2f55c397eb7aa9afe77479775e5509bb033219c901779040bae255dfcdcb47c6" hidden>Copy SHA-256</button>
+                <code title="SHA-256">{{dmg.sha256}}</code>
+                <button class="sha-copy" type="button" data-sha="{{dmg.sha256}}" hidden>Copy SHA-256</button>
               </div>
             </details>
           </div>
@@ -369,61 +369,61 @@
         <article class="ledger-os" id="download-linux">
           <div class="ledger-os-head">
             <h3>Linux</h3>
-            <p>x86_64. Linux Core Beta supports CachyOS and Omarchy 4 (Hyprland, Wayland, PipeWire); other distributions are experimental. Setup asks before downloading Parakeet v3 (666.7 MB) and voice activity detector (2.3 MB), or optional Qwen3-ASR. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.2/docs/guides/LINUX_EXPERIMENTAL.md">Install guide</a></p>
+            <p>x86_64. Linux Core Beta supports CachyOS and Omarchy 4 (Hyprland, Wayland, PipeWire); other distributions are experimental. Setup asks before downloading Parakeet v3 (666.7 MB) and voice activity detector (2.3 MB), or optional Qwen3-ASR. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.3/docs/guides/LINUX_EXPERIMENTAL.md">Install guide</a></p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
-              <code>AvaNevis-Setup-0.5.2.AppImage</code>
-              <span>257 MiB</span>
+              <code>AvaNevis-Setup-0.5.3.AppImage</code>
+              <span>{{appimage.size}}</span>
             </div>
-            <a class="btn btn-primary" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.AppImage">Download AppImage</a>
+            <a class="btn btn-primary" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.3/AvaNevis-Setup-0.5.3.AppImage">Download AppImage</a>
             <details class="sha-details">
               <summary>Verify download</summary>
               <div class="ledger-sha">
                 <span class="sha-label">SHA-256</span>
-                <code title="SHA-256">474f3059a4c623db4353632494bbc0a6a4d4c0c41d549b28d734049406bd0556</code>
-                <button class="sha-copy" type="button" data-sha="474f3059a4c623db4353632494bbc0a6a4d4c0c41d549b28d734049406bd0556" hidden>Copy SHA-256</button>
+                <code title="SHA-256">{{appimage.sha256}}</code>
+                <button class="sha-copy" type="button" data-sha="{{appimage.sha256}}" hidden>Copy SHA-256</button>
               </div>
             </details>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
-              <code>AvaNevis-Setup-0.5.2.deb</code>
-              <span>194 MiB, experimental</span>
+              <code>AvaNevis-Setup-0.5.3.deb</code>
+              <span>{{deb.size}}, experimental</span>
             </div>
-            <a class="btn btn-ghost" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.deb">Download .deb</a>
+            <a class="btn btn-ghost" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.3/AvaNevis-Setup-0.5.3.deb">Download .deb</a>
             <details class="sha-details">
               <summary>Verify download</summary>
               <div class="ledger-sha">
                 <span class="sha-label">SHA-256</span>
-                <code title="SHA-256">a804abbb85b76b542b3513e0116718884e525d0d2f89d9f829bd5b6fdd2f0962</code>
-                <button class="sha-copy" type="button" data-sha="a804abbb85b76b542b3513e0116718884e525d0d2f89d9f829bd5b6fdd2f0962" hidden>Copy SHA-256</button>
+                <code title="SHA-256">{{deb.sha256}}</code>
+                <button class="sha-copy" type="button" data-sha="{{deb.sha256}}" hidden>Copy SHA-256</button>
               </div>
             </details>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
-              <code>AvaNevis-Setup-0.5.2.pkg.tar.zst</code>
-              <span>238 MiB, Arch, CachyOS and Omarchy</span>
+              <code>AvaNevis-Setup-0.5.3.pkg.tar.zst</code>
+              <span>{{pkg.size}}, Arch, CachyOS and Omarchy</span>
             </div>
-            <a class="btn btn-ghost" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/AvaNevis-Setup-0.5.2.pkg.tar.zst">Download .pkg.tar.zst</a>
+            <a class="btn btn-ghost" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.3/AvaNevis-Setup-0.5.3.pkg.tar.zst">Download .pkg.tar.zst</a>
             <details class="sha-details">
               <summary>Verify download</summary>
               <div class="ledger-sha">
                 <span class="sha-label">SHA-256</span>
-                <code title="SHA-256">17e7ddb37d54ec10059ef02025a01be6a2dc7066039e69ae8c5ba5ac584bc7e9</code>
-                <button class="sha-copy" type="button" data-sha="17e7ddb37d54ec10059ef02025a01be6a2dc7066039e69ae8c5ba5ac584bc7e9" hidden>Copy SHA-256</button>
+                <code title="SHA-256">{{pkg.sha256}}</code>
+                <button class="sha-copy" type="button" data-sha="{{pkg.sha256}}" hidden>Copy SHA-256</button>
               </div>
             </details>
           </div>
         </article>
       </div>
-      <p class="upgrade-callout" id="upgrade">First launch and upgrading from v0.5.1 or earlier: see the <a class="text-link" href="/setup.html#first-launch">setup</a> and <a class="text-link" href="/setup.html#upgrade">v0.5.2 upgrade guide</a>.</p>
+      <p class="upgrade-callout" id="upgrade">First launch and upgrading from v0.5.2 or earlier: see the <a class="text-link" href="/setup.html#first-launch">setup</a> and <a class="text-link" href="/setup.html#upgrade">v0.5.3 upgrade guide</a>.</p>
       <p id="sha-status" class="sr-only" aria-live="polite"></p>
       <p class="runtime-note">Installers bundle the runtime (no Python needed) and run ffmpeg 8.1.2 separately under GPLv3.</p>
       <ul class="download-more">
-        <li><a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.2">Release notes for v0.5.2</a></li>
-        <li><a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.2/THIRD_PARTY_NOTICES.md">Third-party notices</a></li>
+        <li><a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.3">Release notes for v0.5.3</a></li>
+        <li><a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.3/THIRD_PARTY_NOTICES.md">Third-party notices</a></li>
         <li><a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/latest">Latest release</a></li>
       </ul>
     </div>
@@ -494,7 +494,7 @@
       <h2 data-motion-copy>Transcribe your first recording</h2>
       <div class="closing-cta">
         <a class="btn btn-primary" id="closing-download" href="#download" data-download-cta>Choose a desktop download</a>
-        <p class="closing-note" data-download-note>v0.5.2 · Windows, macOS and Linux</p>
+        <p class="closing-note" data-download-note>v0.5.3 · Windows, macOS and Linux</p>
       </div>
     </div>
   </section>
@@ -510,8 +510,8 @@
       <a class="text-link" href="/setup.html">Setup</a>
       <a class="text-link" href="/privacy.html">Privacy</a>
       <a class="text-link" href="/compare/">Compare</a>
-      <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/tree/v0.5.2/docs" target="_blank" rel="noopener">Docs</a>
-      <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.2" target="_blank" rel="noopener">Changelog</a>
+      <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/tree/v0.5.3/docs" target="_blank" rel="noopener">Docs</a>
+      <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.3" target="_blank" rel="noopener">Changelog</a>
       <a class="text-link" href="mailto:support@avanevis.com">support@avanevis.com</a>
     </nav>
     <p>AvaNevis is free and open source under the MIT licence. This site sets no cookies.</p>
