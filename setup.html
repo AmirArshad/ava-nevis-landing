@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AvaNevis setup and hardware requirements</title>
-<meta name="description" content="Setup guide and hardware requirements for AvaNevis v0.5.3. Check OS support, GPU drivers, Parakeet v3, Qwen3-ASR, local AI models and upgrades.">
+<meta name="description" content="Setup guide and hardware requirements for AvaNevis v0.5.4. Check OS support, GPU drivers, Parakeet v3, Qwen3-ASR, local AI models and upgrades.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://avanevis.com/setup.html">
 <link rel="describedby" type="text/markdown" href="https://avanevis.com/llms.txt">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="AvaNevis">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="AvaNevis setup and hardware requirements">
-<meta property="og:description" content="Setup guide and hardware requirements for AvaNevis v0.5.3. Check OS support, GPU drivers, Parakeet v3, Qwen3-ASR, local AI models and upgrades.">
+<meta property="og:description" content="Setup guide and hardware requirements for AvaNevis v0.5.4. Check OS support, GPU drivers, Parakeet v3, Qwen3-ASR, local AI models and upgrades.">
 <meta property="og:image" content="https://avanevis.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://avanevis.com/setup.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AvaNevis setup and hardware requirements">
-<meta name="twitter:description" content="Setup guide and hardware requirements for AvaNevis v0.5.3. Check OS support, GPU drivers, Parakeet v3, Qwen3-ASR, local AI models and upgrades.">
+<meta name="twitter:description" content="Setup guide and hardware requirements for AvaNevis v0.5.4. Check OS support, GPU drivers, Parakeet v3, Qwen3-ASR, local AI models and upgrades.">
 <meta name="twitter:image" content="https://avanevis.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="AvaNevis History view showing the Project planning transcript. Transcribe audio on your own computer.">
 <script type="application/ld+json">
@@ -31,10 +31,10 @@
   "@id": "https://avanevis.com/setup.html#page",
   "name": "AvaNevis setup and hardware requirements",
   "url": "https://avanevis.com/setup.html",
-  "description": "Setup guide and hardware requirements for AvaNevis v0.5.3. Check OS support, GPU drivers, Parakeet v3, Qwen3-ASR, local AI models and upgrades.",
+  "description": "Setup guide and hardware requirements for AvaNevis v0.5.4. Check OS support, GPU drivers, Parakeet v3, Qwen3-ASR, local AI models and upgrades.",
   "inLanguage": "en-GB",
   "datePublished": "2026-12-17",
-  "dateModified": "2026-12-23",
+  "dateModified": "{{release.date}}",
   "isPartOf": {"@id": "https://avanevis.com/#website"},
   "about": {"@id": "https://avanevis.com/#app"}
 }
@@ -87,9 +87,9 @@
 <main class="privacy-main">
   <article class="policy" id="setup">
     <h1>Setup and hardware requirements</h1>
-    <p class="meta">Applies to AvaNevis v0.5.3.</p>
+    <p class="meta">Applies to AvaNevis v0.5.4.</p>
 
-    <p>This page covers supported operating systems, installer notes, guided setup, local transcription, speaker identification, Summaries &amp; Chat models, upgrades to v0.5.3 and export formats. For full language lists, download sizes and measured benchmarks, see <a class="text-link" href="/models.html">local models, languages and benchmarks</a>.</p>
+    <p>This page covers supported operating systems, installer notes, guided setup, local transcription, speaker identification, Summaries &amp; Chat models, upgrades to v0.5.4 and export formats. For download sizes and measured benchmarks, see <a class="text-link" href="/models.html">local models, languages and benchmarks</a>. For the languages you can transcribe and summarise, see <a class="text-link" href="/languages.html">languages</a>.</p>
 
     <h2 id="requirements">Operating systems and hardware requirements</h2>
     <p>AvaNevis runs on desktop computers. There’s no mobile app.</p>
@@ -103,26 +103,26 @@
     <h2 id="install">Installers and signing</h2>
     <p>Every installer includes the runtime, so you don’t need to install Python. AvaNevis runs <code>ffmpeg 8.1.2</code> as a separate process under GPLv3.</p>
     <ul>
-      <li><strong>Windows:</strong> Windows SmartScreen may show a warning because the installer is unsigned. Read the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.3">Windows installation guidance</a> before running <code>AvaNevis-Setup-0.5.3.exe</code>.</li>
-      <li><strong>macOS:</strong> the macOS DMG is Developer ID signed and Apple notarized. Updates happen in the app. Read the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.3/docs/guides/MACOS_INSTALLATION.md">macOS installation guidance</a>.</li>
-      <li><strong>Linux:</strong> choose the AppImage, the experimental <code>.deb</code> package or <code>.pkg.tar.zst</code> for Arch, CachyOS and Omarchy. Read the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.3/docs/guides/LINUX_EXPERIMENTAL.md">Linux installation guidance</a>.</li>
+      <li><strong>Windows:</strong> Windows SmartScreen may show a warning because the installer is unsigned. Read the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.4">Windows installation guidance</a> before running <code>AvaNevis-Setup-0.5.4.exe</code>.</li>
+      <li><strong>macOS:</strong> the macOS DMG is Developer ID signed and Apple notarized. Updates happen in the app. Read the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.4/docs/guides/MACOS_INSTALLATION.md">macOS installation guidance</a>.</li>
+      <li><strong>Linux:</strong> choose the AppImage, the experimental <code>.deb</code> package or <code>.pkg.tar.zst</code> for Arch, CachyOS and Omarchy. Read the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.4/docs/guides/LINUX_EXPERIMENTAL.md">Linux installation guidance</a>.</li>
     </ul>
-    <p><a class="btn btn-primary" href="/#download">Go to v0.5.3 downloads</a></p>
-    <p>See <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.3/THIRD_PARTY_NOTICES.md">third-party notices</a> for bundled component licences.</p>
+    <p><a class="btn btn-primary" href="/#download">Go to v0.5.4 downloads</a></p>
+    <p>See <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.4/THIRD_PARTY_NOTICES.md">third-party notices</a> for bundled component licences.</p>
 
     <h2 id="first-launch">First launch and recording controls</h2>
-    <p>Guided setup opens on a new install. It adds Parakeet v3, tests your microphone and offers optional add-ons.</p>
+    <p>Guided setup opens on a new install. It asks which languages you record in, suggests Parakeet v3, Qwen3-ASR or both, tests your microphone and offers optional add-ons.</p>
     <ul>
       <li><strong>Explicit downloads:</strong> nothing downloads until you select a setup button. You can skip setup and run it again from <strong>Settings</strong>, under <strong>About</strong>.</li>
       <li><strong>Progress across tabs:</strong> the <strong>Downloads</strong> indicator in the top bar shows progress on every tab. Select it to cancel a download or open its settings.</li>
       <li><strong>Microphone check:</strong> use <strong>Test mic</strong> for a 15-second level check before you record.</li>
-      <li><strong>Record before setup:</strong> choose <strong>Record audio only</strong> to record before Parakeet v3 is set up. After setup, open the recording in History and select <strong>Transcribe</strong>.</li>
+      <li><strong>Record before setup:</strong> choose <strong>Record audio only</strong> to record before transcription is set up. After setup, open the recording in History and select <strong>Transcribe</strong>. It uses the engine you chose in <strong>Settings</strong>.</li>
       <li><strong>Dual-track capture and mute:</strong> AvaNevis writes your microphone and computer audio to disk in parallel, then mixes both tracks into one recording when you stop. Select <strong>Mute mic</strong> or <strong>Mute desktop</strong> on the live waveform to silence either track without losing sync or saving muted audio.</li>
       <li><strong>Crash recovery:</strong> if the app closes unexpectedly, AvaNevis can recover the audio already saved to disk.</li>
     </ul>
 
     <h2 id="transcription">Local transcription with Parakeet v3 and optional Qwen3-ASR</h2>
-    <p>AvaNevis v0.5.3 includes Parakeet v3 (<code>parakeet-tdt-0.6b-v3</code>) for automatic detection across 25 European languages and optional Qwen3-ASR (<code>0.6B</code> <code>Q8_0</code> or <code>1.7B</code> <code>Q4_K</code> via CrispASR <code>v0.8.60</code>) for 52 languages and dialects including Persian (Farsi). See <a class="text-link" href="/models.html">models, languages and benchmarks</a> for the full breakdown.</p>
+    <p>AvaNevis v0.5.4 includes Parakeet v3 (<code>parakeet-tdt-0.6b-v3</code>) for automatic detection across 25 European languages and optional Qwen3-ASR (<code>0.6B</code> <code>Q8_0</code> or <code>1.7B</code> <code>Q4_K</code> via CrispASR <code>v0.8.60</code>) for 52 languages and dialects including Persian (Farsi). See <a class="text-link" href="/models.html">models, languages and benchmarks</a> for the full breakdown.</p>
     <ul>
       <li><strong>First-time downloads on Windows and Linux:</strong> setup asks before downloading Parakeet v3 (666.7 MB) and the voice activity detector (2.3 MB), or optional Qwen3-ASR (1.01 GB for 0.6B, 1.61 GB for 1.7B).</li>
       <li><strong>Windows and Linux runtimes:</strong> Parakeet v3 starts with the bundled CPU runtime (int8), with optional NVIDIA CUDA 13 (fp32). Qwen3-ASR selects AVX2 or a legacy non-AVX2 CPU binary automatically, or uses NVIDIA CUDA 13.</li>
@@ -130,7 +130,7 @@
     </ul>
 
     <h2 id="speakers">Speaker identification</h2>
-    <p>The optional Speakrs 0.8.1 add-on groups speech by voice on your computer without a token. Rename a speaker once to update every passage from that speaker.</p>
+    <p>The optional Speakrs 0.8.1 add-on groups speech by voice on your computer. Rename a speaker once to update every passage from that speaker.</p>
     <p>Speakrs uses CoreML on Apple Silicon. On Windows and Linux, you need an NVIDIA GPU (Turing or newer) with driver 527.41 or newer on Windows or 525.60.13 or newer on Linux.</p>
     <p>Speaker assignment keeps the first word of each turn and short words inside another speaker’s turn. A short word at the border of two turns can still appear twice or be left out.</p>
 
@@ -143,11 +143,11 @@
         <h3>Summary formats and Chat controls</h3>
         <p>The recording tag determines the summary format. For meetings, select a timestamp under Topics, Decisions or Action items to read the original passage.</p>
         <p>Without a model, Chat shows a setup button. If your hardware can’t run Summaries &amp; Chat, Chat explains why and links to History search. Use <strong>Copy</strong> to keep citations, paragraphs and code blocks with a Chat answer.</p>
-        <p>Long multi-speaker summaries measure text exactly and split to fit. Right-to-left text renders correctly in summaries and Chat answers.</p>
+        <p>Long multi-speaker summaries measure text exactly and split to fit. Right-to-left text renders correctly in summaries and Chat answers. When the last part of a Chat answer has no source in your recordings, Chat leaves it out and says so.</p>
       </div>
       <div class="summary-meta-block">
-        <h3>11 summary languages</h3>
-        <p>English, Spanish, French, German, Chinese, Japanese, Italian, Punjabi, Hindi, Korean and Portuguese.</p>
+        <h3>Summary and Chat languages</h3>
+        <p>A summary is written in the language of the recording, or in one of 40 languages you choose in <strong>Settings</strong> or before the summary starts. Chat answers in the language of your question. See <a class="text-link" href="/languages.html#summaries">languages</a>.</p>
       </div>
     </div>
 
@@ -169,8 +169,10 @@
     <p>AvaNevis keeps your recordings, transcripts, summaries, Chat threads, tags and speaker names when you upgrade. Update in the app on Windows, macOS or Linux AppImage, install over the top, or run the upgrade command for your Linux <code>pacman</code> or <code>.deb</code> package.</p>
     <ul>
       <li><strong>Models and runtimes:</strong> Parakeet v3, Qwen3-ASR, Speaker Identification and current summary models need no Repair. If an installed summary model still runs on an older runtime, AvaNevis asks for <strong>Repair</strong> before its next use. Retired summary models keep working where already installed.</li>
-      <li><strong>Search index:</strong> the search index rebuilds once after updating to v0.5.3.</li>
-      <li><strong>Upgrading from v0.5.0 or earlier:</strong> older installs require a one-time Parakeet Repair (and CUDA 12 to CUDA 13 migration or a manual macOS DMG install from v0.4.1). See the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.3/docs/releases/v0.5.1.md#upgrading" target="_blank" rel="noopener">v0.5.1 upgrade notes</a>.</li>
+      <li><strong>Search index:</strong> the search index rebuilds once after updating to v0.5.4.</li>
+      <li><strong>Your languages:</strong> you don’t see setup again. <strong>Your languages</strong> in <strong>Settings</strong> is filled in from your recordings, and you can change it there.</li>
+      <li><strong>Transcripts made on the processor on Windows or Linux:</strong> on some x64 processors, Parakeet v3 could write garbled or empty text in v0.5.1 to v0.5.3. To replace such a transcript, import the audio again as a new recording. The <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.4" target="_blank" rel="noopener">release notes</a> have the steps.</li>
+      <li><strong>Upgrading from v0.5.0 or earlier:</strong> older installs require a one-time Parakeet Repair (and CUDA 12 to CUDA 13 migration or a manual macOS DMG install from v0.4.1). See the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.4/docs/releases/v0.5.1.md#upgrading" target="_blank" rel="noopener">v0.5.1 upgrade notes</a>.</li>
     </ul>
 
     <h2 id="exports">Transcript and library exports</h2>
@@ -191,11 +193,12 @@
       <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases" target="_blank" rel="noopener">Releases</a>
       <a class="text-link" href="https://github.com/sponsors/AmirArshad" target="_blank" rel="noopener">Support AvaNevis</a>
       <a class="text-link" href="/models.html">Models</a>
+      <a class="text-link" href="/languages.html">Languages</a>
       <a class="text-link" href="/setup.html">Setup</a>
       <a class="text-link" href="/privacy.html">Privacy</a>
       <a class="text-link" href="/compare/">Compare</a>
-      <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/tree/v0.5.3/docs" target="_blank" rel="noopener">Docs</a>
-      <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.3" target="_blank" rel="noopener">Changelog</a>
+      <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/tree/v0.5.4/docs" target="_blank" rel="noopener">Docs</a>
+      <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.4" target="_blank" rel="noopener">Changelog</a>
       <a class="text-link" href="mailto:support@avanevis.com">support@avanevis.com</a>
     </nav>
     <p>AvaNevis is free and open source under the MIT licence.</p>

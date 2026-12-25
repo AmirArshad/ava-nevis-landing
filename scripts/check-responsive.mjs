@@ -164,6 +164,17 @@ async function checkWidth(browser, baseUrl, width) {
     if (modelsMetrics.navHeight > 66) failures.push(`360px: models.html .site-nav height is ${modelsMetrics.navHeight}px (> 66px)`);
     await page.screenshot({ path: join(SCREENSHOT_DIR, 'models-360.png'), fullPage: true });
 
+    /* Languages page renders cleanly with a single-row header and zero overflow at 360px. */
+    await page.goto(`${baseUrl}/languages.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const languagesMetrics = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      navHeight: document.querySelector('.site-nav').getBoundingClientRect().height
+    }));
+    if (languagesMetrics.overflow > 0) failures.push(`360px: languages.html overflows by ${languagesMetrics.overflow}px`);
+    if (languagesMetrics.navHeight > 66) failures.push(`360px: languages.html .site-nav height is ${languagesMetrics.navHeight}px (> 66px)`);
+    await page.screenshot({ path: join(SCREENSHOT_DIR, 'languages-360.png'), fullPage: true });
+
     /* Setup page renders cleanly with a single-row header and zero .model-table overflow at 360px. */
     await page.goto(`${baseUrl}/setup.html`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
@@ -201,6 +212,17 @@ async function checkWidth(browser, baseUrl, width) {
     if (modelsDesktop.overflow > 0) failures.push(`1440px: models.html overflows by ${modelsDesktop.overflow}px`);
     if (modelsDesktop.navHeight > 66) failures.push(`1440px: models.html .site-nav height is ${modelsDesktop.navHeight}px (> 66px)`);
     await page.screenshot({ path: join(SCREENSHOT_DIR, 'models-1440.png'), fullPage: true });
+
+    /* Languages page renders cleanly as a single-row 64px header at desktop width. */
+    await page.goto(`${baseUrl}/languages.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const languagesDesktop = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      navHeight: document.querySelector('.site-nav').getBoundingClientRect().height
+    }));
+    if (languagesDesktop.overflow > 0) failures.push(`1440px: languages.html overflows by ${languagesDesktop.overflow}px`);
+    if (languagesDesktop.navHeight > 66) failures.push(`1440px: languages.html .site-nav height is ${languagesDesktop.navHeight}px (> 66px)`);
+    await page.screenshot({ path: join(SCREENSHOT_DIR, 'languages-1440.png'), fullPage: true });
 
     /* Setup page renders cleanly as a single-row 64px header at desktop width. */
     await page.goto(`${baseUrl}/setup.html`, { waitUntil: 'networkidle' });
@@ -317,7 +339,7 @@ async function checkDownloadCases(browser, baseUrl) {
       if (item.target === 'macos' && !text.includes('Apple notarized')) failures.push('macOS signing details missing');
       if (item.target === 'windows' && !text.includes('SmartScreen')) failures.push(`${item.name}: installer warning missing from group`);
       const releaseFile = await group.getByRole('link', { name: /^Download / }).first().getAttribute('href');
-      if (!releaseFile.startsWith('https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.3/')) {
+      if (!releaseFile.startsWith('https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.4/')) {
         failures.push(`${item.name}: platform download does not lead to a release file`);
       }
     }
