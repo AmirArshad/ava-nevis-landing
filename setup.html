@@ -143,7 +143,7 @@
         <h3>Summary formats and Chat controls</h3>
         <p>The recording tag determines the summary format. For meetings, select a timestamp under Topics, Decisions or Action items to read the original passage.</p>
         <p>Without a model, Chat shows a setup button. If your hardware can’t run Summaries &amp; Chat, Chat explains why and links to History search. Use <strong>Copy</strong> to keep citations, paragraphs and code blocks with a Chat answer.</p>
-        <p>Long multi-speaker summaries measure text exactly and split to fit. Right-to-left text renders correctly in summaries and Chat answers. When the last part of a Chat answer has no source in your recordings, Chat leaves it out and says so.</p>
+        <p>Long multi-speaker summaries measure text exactly and split to fit. Right-to-left text renders correctly in summaries and Chat answers. When Chat cannot find the end of an answer in your recordings, it leaves that part out and says so.</p>
       </div>
       <div class="summary-meta-block">
         <h3>Summary and Chat languages</h3>
@@ -170,8 +170,8 @@
     <ul>
       <li><strong>Models and runtimes:</strong> Parakeet v3, Qwen3-ASR, Speaker Identification and current summary models need no Repair. If an installed summary model still runs on an older runtime, AvaNevis asks for <strong>Repair</strong> before its next use. Retired summary models keep working where already installed.</li>
       <li><strong>Search index:</strong> the search index rebuilds once after updating to v0.5.4.</li>
-      <li><strong>Your languages:</strong> you don’t see setup again. <strong>Your languages</strong> in <strong>Settings</strong> is filled in from your recordings, and you can change it there.</li>
-      <li><strong>Transcripts made on the processor on Windows or Linux:</strong> on some x64 processors, Parakeet v3 could write garbled or empty text in v0.5.1 to v0.5.3. To replace such a transcript, import the audio again as a new recording. The <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.4" target="_blank" rel="noopener">release notes</a> have the steps.</li>
+      <li><strong>Your languages:</strong> the update does not open guided setup again. <strong>Your languages</strong> in <strong>Settings</strong> is filled in from your recordings, and you can change it there.</li>
+      <li><strong>CPU transcripts on Windows or Linux:</strong> on some x64 CPUs, Parakeet v3 could write garbled or empty text in v0.5.1 to v0.5.3. To replace an affected transcript, import the audio file again as a new recording. The <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.4" target="_blank" rel="noopener">release notes</a> have the steps.</li>
       <li><strong>Upgrading from v0.5.0 or earlier:</strong> older installs require a one-time Parakeet Repair (and CUDA 12 to CUDA 13 migration or a manual macOS DMG install from v0.4.1). See the <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.4/docs/releases/v0.5.1.md#upgrading" target="_blank" rel="noopener">v0.5.1 upgrade notes</a>.</li>
     </ul>
 
