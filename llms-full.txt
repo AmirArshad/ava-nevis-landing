@@ -47,11 +47,11 @@ Before you start, use Test mic for a 15-second level check. During recording, se
 
 If transcription isn’t set up yet, choose Record audio only when you start. After setup, open the recording in History and select Transcribe. It uses the engine you chose in Settings.
 
-## Transcribe in 25 European languages or 52 multilingual languages and dialects
+## Transcribe 39 languages on your computer
 
-AvaNevis transcribes 39 languages on your computer. Guided setup asks which languages you record in and suggests Parakeet v3, Qwen3-ASR or both. Full lists: [Languages](https://avanevis.com/languages.html).
+Together, Parakeet v3 (25 European languages) and optional Qwen3-ASR (30 languages, plus 22 Chinese dialects with Auto-detect) transcribe 39 languages on your computer. Guided setup asks which languages you record in and suggests Parakeet v3, Qwen3-ASR or both. Full lists: [Languages](https://avanevis.com/languages.html).
 
-AvaNevis v0.5.4 includes Parakeet v3 (parakeet-tdt-0.6b-v3) for automatic detection across 25 European languages and optional Qwen3-ASR (0.6B Q8_0 at 1.01 GB or 1.7B Q4_K at 1.61 GB via CrispASR v0.8.60) for 52 languages and dialects including Persian (Farsi), with 30 explicit language choices plus Auto, optional local custom vocabulary and bidirectional RTL/LTR transcripts. Cancel and Retry are dependable for Parakeet v3 and Qwen3-ASR, including multi-hour recordings. Full model catalog, language lists and benchmarks: [Local models, languages and benchmarks](https://avanevis.com/models.html).
+AvaNevis v0.5.4 includes Parakeet v3 (parakeet-tdt-0.6b-v3) for automatic detection across 25 European languages and optional Qwen3-ASR (0.6B Q8_0 at 1.01 GB or 1.7B Q4_K at 1.61 GB via CrispASR v0.8.60) for 52 languages and dialects including Persian (Farsi), with 30 language choices plus Auto-detect, optional local custom vocabulary and bidirectional RTL/LTR transcripts. Cancel and Retry are dependable for Parakeet v3 and Qwen3-ASR, including multi-hour recordings. Full model catalog, language lists and benchmarks: [Local models, languages and benchmarks](https://avanevis.com/models.html).
 
 On Windows and Linux, Parakeet v3 starts with the included CPU runtime (int8) with optional NVIDIA CUDA 13 (fp32), and Qwen3-ASR selects AVX2 or a legacy non-AVX2 CPU binary automatically or uses NVIDIA CUDA 13.
 
@@ -71,9 +71,9 @@ In the example, Speaker 1 becomes Alex at 00:00 and 01:04. Speaker 2 stays the s
 
 With the optional Summaries & Chat add-on, choose from 7 local language models to summarise your transcript. Ministral 3 14B, Qwen3.5 4B, Gemma 4 E4B and Qwen 3.8 27B are no longer offered for new installs; installed copies keep working and are marked as no longer recommended.
 
-The recording tag determines the format. For meetings, select a timestamp under Topics, Decisions or Action items to read the original passage. Long multi-speaker summaries measure text exactly and split to fit. Right-to-left text (Persian, Arabic and others) renders right to left. Each paragraph follows the script most of its letters are in.
+The recording tag determines the format. For meetings, select a timestamp under Topics, Decisions or Action items to read the original passage. Long multi-speaker summaries measure text exactly and split to fit. Persian, Arabic and other right-to-left text reads correctly, including lines that mix it with English.
 
-A summary is written in the language of the recording, or in one of 40 languages you choose in Settings or before the summary starts: every language AvaNevis can transcribe, plus Punjabi. When a summary may not be fully in the language you asked for, AvaNevis saves it with a note. Each model card states what the model’s maker says about languages: Qwen3.5 9B and the Gemma 4 models list many languages, and Inkling 2 Mini is best in English. The makers of Bonsai 2 9B, Bonsai 2.5 27B and Qwen 4 35B-A3B state no other languages, so results with them may vary.
+A summary is written in the language of the recording, or in one of 40 languages you choose in Settings or before the summary starts: every language AvaNevis can transcribe, plus Punjabi. When a summary may not be fully in the language you asked for, AvaNevis saves it with a note. Each model card states what the model’s maker says about languages: Qwen3.5 9B and the Gemma 4 models list many languages, and Inkling 2 Mini is best in English. The makers of Bonsai 2 9B, Bonsai 2.5 27B and Qwen 4 35B-A3B say nothing about languages other than English, so results in those may vary.
 
 AvaNevis runs llama.cpp b13171 with CUDA 13.5 on Windows and Linux or Metal on Apple Silicon. Setup prompts appear only on compatible hardware. Dismiss a prompt and it stays hidden after you restart. Repair replaces outdated runtimes and can be cancelled cleanly.
 
@@ -99,7 +99,7 @@ Without a model, Chat shows a setup button. If your hardware can’t run Summari
 
 Chat answers in the language of your question, or in one you ask for. A quote keeps the language of the recording, with a translation in brackets, and a question in English can find a passage in a recording in another language.
 
-AvaNevis checks each citation against the transcript and saves the conversation locally. Select a citation to read the passage at that timestamp. When the last part of an answer has no source in your recordings, Chat leaves it out and says so.
+AvaNevis checks each citation against the transcript and saves the conversation locally. Select a citation to read the passage at that timestamp. When Chat cannot find the end of an answer in your recordings, it leaves that part out and says so.
 
 Use Copy to keep citations, paragraphs and code blocks with the answer.
 
@@ -133,9 +133,9 @@ The Downloads indicator in the top bar shows progress on every tab. Select it to
 
 ### Upgrading
 
-AvaNevis keeps your recordings, transcripts, summaries, Chat threads, tags and speaker names. Update in the app on Windows, macOS or Linux AppImage, install over the top, or run the upgrade command for your Linux pacman or .deb package. Parakeet v3, Qwen3-ASR, Speaker Identification and current summary models need no Repair; a summary model on an older runtime asks for Repair before its next use, and retired summary models keep working where already installed. The search index rebuilds once after updating to v0.5.4. You don’t see setup again: Your languages in Settings is filled in from your recordings.
+AvaNevis keeps your recordings, transcripts, summaries, Chat threads, tags and speaker names. Update in the app on Windows, macOS or Linux AppImage, install over the top, or run the upgrade command for your Linux pacman or .deb package. Parakeet v3, Qwen3-ASR, Speaker Identification and current summary models need no Repair; a summary model on an older runtime asks for Repair before its next use, and retired summary models keep working where already installed. The search index rebuilds once after updating to v0.5.4. The update does not open guided setup again: Your languages in Settings is filled in from your recordings.
 
-On some x64 processors, Parakeet v3 on the processor could write garbled or empty text on Windows and Linux in v0.5.1 to v0.5.3. To replace such a transcript, import the audio again as a new recording. The [release notes](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.4) have the steps.
+On some x64 CPUs on Windows and Linux, Parakeet v3 on the CPU could write garbled or empty text in v0.5.1 to v0.5.3. To replace an affected transcript, import the audio file again as a new recording. The [release notes](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.4) have the steps.
 
 For older installs (v0.5.0 or earlier, including CUDA 12 migration or a manual macOS DMG install from v0.4.1), see the [v0.5.1 upgrade notes](https://github.com/AmirArshad/ava-nevis/blob/v0.5.4/docs/releases/v0.5.1.md#upgrading).
 
@@ -144,12 +144,12 @@ The installers include the runtime, so you don’t need to install Python. AvaNe
 ### Known limits in v0.5.4
 
 - A finished recording cannot be transcribed a second time; import its audio as a new recording.
-- Chat refuses an answer when a part without a source stands in the middle of it. Asking again usually works.
+- Chat refuses an answer when a sentence in the middle of it cannot be found in your recordings. Asking again usually works.
 - A model download starts again from the beginning after the app was quit during the download.
-- The ZIP export dialog does not trap Tab or close on Esc; close it with its buttons.
-- Speaker Identification can occasionally misplace a short word at a turn border.
+- In the ZIP export window, the Tab key can move outside the window and Esc does not close it; close it with its buttons.
+- Speaker Identification can occasionally misplace a short word where one speaker stops and the next starts.
 - On Linux, switching microphones during a recording may not show an in-app message.
-- On macOS, a microphone that stalls or switches during a recording is early against the computer’s audio from then on.
+- On macOS, if the microphone stalls or switches to another device during a recording, the microphone runs ahead of the computer’s audio for the rest of that recording.
 
 ## Inspect the source code
 
@@ -162,7 +162,7 @@ Full setup, hardware, model and upgrade reference: [Setup and hardware requireme
 - [Operating systems and hardware requirements](https://avanevis.com/setup.html#requirements): Windows 10 and 11 (x64), macOS 15 or later (Apple Silicon) and Linux (x86_64; Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire; other distributions and desktops are experimental). No mobile app. CPU transcription works on Windows and Linux; on Apple Silicon, optional add-ons use Metal or CoreML; on Windows and Linux, CUDA 13 features (Parakeet GPU transcription and Summaries & Chat) require a Turing or newer NVIDIA GPU with driver 580.00 on Windows or 580.65.06 on Linux, while Speakrs speaker identification requires driver 527.41 on Windows or 525.60.13 on Linux.
 - [Installers and signing](https://avanevis.com/setup.html#install): Windows SmartScreen unsigned warning, Developer ID signed and Apple notarized macOS DMG, Linux AppImage, experimental `.deb` and `.pkg.tar.zst`, bundled runtime (no Python needed) and `ffmpeg 8.1.2` under GPLv3.
 - [First launch and recording controls](https://avanevis.com/setup.html#first-launch): guided setup that starts with your languages, explicit downloads, Downloads indicator, 15-second Test mic check, Record audio only, dual-track capture with independent Mute mic and Mute desktop, and crash recovery.
-- [Local transcription with Parakeet v3](https://avanevis.com/setup.html#transcription): `parakeet-tdt-0.6b-v3` across 25 European languages, bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal (`parakeet-mlx 0.8.1`) on Apple Silicon.
+- [Local transcription with Parakeet v3 and optional Qwen3-ASR](https://avanevis.com/setup.html#transcription): `parakeet-tdt-0.6b-v3` across 25 European languages, bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal (`parakeet-mlx 0.8.1`) on Apple Silicon. Optional Qwen3-ASR covers 52 languages and dialects including Persian (Farsi).
 - [Speaker identification](https://avanevis.com/setup.html#speakers): Speakrs 0.8.1 with CoreML on Apple Silicon and CUDA on Turing or newer NVIDIA GPUs.
 - [Summaries & Chat models](https://avanevis.com/setup.html#models): `llama.cpp b13171`, 7 local models across Compact, Balanced and High-Capability, Qwen4-35B-A3B shard and memory requirements, summary and Chat languages, meeting summary format and Chat controls.
 - [Upgrading](https://avanevis.com/setup.html#upgrade): in-app or package upgrades keep your library, current models need no Repair, and older installs link to the v0.5.1 upgrade notes.
@@ -173,7 +173,7 @@ Full setup, hardware, model and upgrade reference: [Setup and hardware requireme
 Full reference: [Languages](https://avanevis.com/languages.html).
 
 - Parakeet v3 finds the spoken language on its own across 25 European languages: Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian.
-- Optional Qwen3-ASR offers 30 language choices plus Auto: Persian (Farsi), English, Arabic, Cantonese, Chinese, Czech, Danish, Dutch, Filipino, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Macedonian, Malay, Polish, Portuguese, Romanian, Russian, Spanish, Swedish, Thai, Turkish and Vietnamese. Auto also covers 22 Chinese dialects.
+- Optional Qwen3-ASR offers 30 language choices plus Auto-detect: Persian (Farsi), English, Arabic, Cantonese, Chinese, Czech, Danish, Dutch, Filipino, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Macedonian, Malay, Polish, Portuguese, Romanian, Russian, Spanish, Swedish, Thai, Turkish and Vietnamese. Auto-detect also covers 22 Chinese dialects.
 - Summaries: 40 languages, which is every language AvaNevis can transcribe plus Punjabi.
 - Chat answers in the language of your question and can find passages in recordings in other languages.
 - Accuracy depends on the language, the model and the quality of the audio. See the [measured benchmarks](https://avanevis.com/models.html#benchmarks).
@@ -199,13 +199,13 @@ Do I need a GPU?
 No for transcription on Windows and Linux, which includes a CPU runtime. Optional Summaries & Chat and Windows or Linux speaker identification require a compatible NVIDIA GPU or Apple Silicon.
 
 Which languages can I transcribe?
-AvaNevis transcribes 39 languages on your computer. Parakeet v3 detects 25 European languages automatically. Optional Qwen3-ASR offers 30 language choices plus Auto, including Persian (Farsi), Arabic, Chinese, Japanese, Korean and Hindi. See the full language list.
+AvaNevis transcribes 39 languages on your computer. Parakeet v3 detects 25 European languages automatically. Optional Qwen3-ASR offers 30 language choices plus Auto-detect, including Persian (Farsi), Arabic, Chinese, Japanese, Korean and Hindi. See the full language list.
 
 Can I get summaries and answers in another language?
 Yes. With the optional Summaries & Chat add-on, a summary is written in the language of the recording or in one of 40 languages you choose. Chat answers in the language of your question and can find passages in recordings in other languages.
 
 How can I check a chat answer?
-Every Chat answer includes clickable citations with the recording title and timestamp. Select a citation to jump straight to the speaker’s exact words.
+Chat answers that draw on your recordings include clickable citations with the recording title and timestamp. Select a citation to jump straight to the speaker’s exact words.
 
 What happens when I delete a recording?
 AvaNevis removes the audio file, transcript, summary, speaker labels and search index entries from your computer.

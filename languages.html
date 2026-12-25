@@ -86,10 +86,10 @@
 
 <main class="privacy-main">
   <article class="policy" id="languages">
-    <h1>Languages</h1>
+    <h1>Transcription and summary languages</h1>
     <p class="meta">Applies to AvaNevis v0.5.4.</p>
 
-    <p>AvaNevis transcribes 39 languages on your own computer and writes summaries in 40. Tell setup which languages you record in, and it suggests the transcription engine that fits. Summaries follow the language of the recording, and Chat answers in the language of your question. Transcription, summaries, Chat and translation all run on your computer.</p>
+    <p>AvaNevis transcribes 39 languages offline and writes summaries in 40, all on your own computer. Tell setup which languages you record in, and it suggests the transcription engine that fits. Summaries follow the language of the recording unless you choose another, and Chat answers in the language of your question.</p>
 
     <h2 id="transcription">Languages you can transcribe</h2>
     <p>Two transcription engines cover different languages. You can install both and switch between them in <strong>Settings</strong>, under <strong>Transcription</strong>.</p>
@@ -100,8 +100,8 @@
         <p>Finds the spoken language on its own: Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian.</p>
       </div>
       <div class="summary-meta-block">
-        <h3>Qwen3-ASR (30 language choices plus Auto)</h3>
-        <p>Optional. Choose the spoken language or leave it on Auto: Persian (Farsi), English, Arabic, Cantonese, Chinese, Czech, Danish, Dutch, Filipino, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Macedonian, Malay, Polish, Portuguese, Romanian, Russian, Spanish, Swedish, Thai, Turkish and Vietnamese. Auto also covers 22 Chinese dialects.</p>
+        <h3>Qwen3-ASR (30 language choices plus Auto-detect)</h3>
+        <p>Optional. Choose the spoken language or leave it on Auto-detect: Persian (Farsi), English, Arabic, Cantonese, Chinese, Czech, Danish, Dutch, Filipino, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Macedonian, Malay, Polish, Portuguese, Romanian, Russian, Spanish, Swedish, Thai, Turkish and Vietnamese. Auto-detect also covers 22 Chinese dialects.</p>
       </div>
     </div>
 
@@ -115,8 +115,15 @@
 
     <h2 id="summaries">Summaries in the language you choose</h2>
     <p>With the optional Summaries &amp; Chat add-on, a summary is written in the language of the recording. To get it in another language, choose one in <strong>Settings</strong> or in the window that opens before a summary starts. An Italian recording gets an Italian summary, or an English one if you choose English.</p>
-    <p>You can choose from 40 languages, which is every language AvaNevis can transcribe plus Punjabi: Arabic, Bulgarian, Cantonese, Chinese, Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Macedonian, Malay, Maltese, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese.</p>
-    <p>How well a summary reads depends on the model and the language. Each model card in the app states what the model’s maker says about languages: Qwen3.5 9B and the Gemma 4 models list many languages, and Inkling 2 Mini is best in English. The makers of Bonsai 2 9B, Bonsai 2.5 27B and Qwen 4 35B-A3B state no other languages, so results with them may vary. When a summary may not be fully in the language you asked for, AvaNevis saves it with a note, so you can try again or use another model.</p>
+    <p>You can choose from 40 languages, which is every language AvaNevis can transcribe plus Punjabi:</p>
+    <ul>
+      <li><strong>A to D:</strong> Arabic, Bulgarian, Cantonese, Chinese, Croatian, Czech, Danish and Dutch.</li>
+      <li><strong>E to H:</strong> English, Estonian, Filipino, Finnish, French, German, Greek, Hindi and Hungarian.</li>
+      <li><strong>I to M:</strong> Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Macedonian, Malay and Maltese.</li>
+      <li><strong>P to R:</strong> Persian, Polish, Portuguese, Punjabi, Romanian and Russian.</li>
+      <li><strong>S to V:</strong> Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese.</li>
+    </ul>
+    <p>How well a summary reads depends on the model and the language. Each of the <a class="text-link" href="/models.html#summary-models">7 summary models</a> has a card in the app that states what its maker says about languages: Qwen3.5 9B and the Gemma 4 models list many languages, and Inkling 2 Mini is best in English. The makers of Bonsai 2 9B, Bonsai 2.5 27B and Qwen 4 35B-A3B say nothing about languages other than English, so results in those may vary. When a summary may not be fully in the language you asked for, AvaNevis saves it with a note, so you can try again or use another model.</p>
 
     <h2 id="chat">Chat in your own language</h2>
     <ul>
