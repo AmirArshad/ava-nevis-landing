@@ -118,6 +118,7 @@ Portable ZIP64 Export includes audio, transcripts, summaries, speaker labels, Ch
 
 ## History, playback and deleted recordings
 
+- Recent recordings on Home: the first screen lists your ten latest recordings, with running work first. Open one there to play it, read the transcript and summary, change speaker names, export it or delete it.
 - Playback: the transcript follows the audio, and you can step from passage to passage. Choose from five speeds between 0.75 and 2.
 - Speaker colours: three colours and a small mark beside each name help you tell speakers apart. From the fourth speaker on, the colours repeat.
 - Recording details: date, length, language and tag stand under the title. Select the engine to see which model made the transcript.
