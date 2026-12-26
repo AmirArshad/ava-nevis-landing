@@ -255,9 +255,9 @@ test('release facts are filled in (if this fails, run npm run release:fill after
   assert.deepEqual(left, [], 'DO NOT DEPLOY: unfilled release placeholders');
 });
 
-test('download links and SHA-256 values match the v0.5.4 release facts', async () => {
+test('download links and SHA-256 values match the v0.5.5 release facts', async () => {
   const html = await read('index.html');
-  const base = 'https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.4/';
+  const base = 'https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.5/';
   const index = await read('llms.txt');
   const full = await read('llms-full.txt');
   const { installers } = RELEASE;
@@ -265,7 +265,7 @@ test('download links and SHA-256 values match the v0.5.4 release facts', async (
   const entries = html.split('<div class="ledger-asset">').slice(1);
   assert.equal(entries.length, Object.keys(installers).length);
   for (const [key, [bytes, sha]] of Object.entries(installers)) {
-    const file = `AvaNevis-Setup-0.5.4.${INSTALLERS[key]}`;
+    const file = `AvaNevis-Setup-0.5.5.${INSTALLERS[key]}`;
     assert.match(bytes, /^[1-9]\d*$/, `byte count for ${file}`);
     assert.match(sha, /^[0-9a-f]{64}$/, `SHA-256 for ${file}`);
     const size = Math.ceil(bytes / 1048576) + ' MiB';
@@ -537,8 +537,8 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.ok(app.screenshot.startsWith('https://avanevis.com/'), 'absolute screenshot URL');
   assert.equal(app.datePublished, '2026-12-02', 'datePublished present');
   assert.equal(app.dateModified, RELEASE.date, 'dateModified present');
-  assert.equal(app.softwareVersion, '0.5.4');
-  assert.equal(app.releaseNotes, 'https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.4', 'releaseNotes present');
+  assert.equal(app.softwareVersion, '0.5.5');
+  assert.equal(app.releaseNotes, 'https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.5', 'releaseNotes present');
   assert.equal(app.codeRepository, 'https://github.com/AmirArshad/ava-nevis', 'codeRepository present');
   const org = byType('Organization');
   assert.deepEqual(org.sameAs, ['https://github.com/AmirArshad/ava-nevis'], 'organisation sameAs GitHub');
@@ -588,7 +588,7 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.equal(privacyBlocks[0]['@type'], 'WebPage', 'privacy page type');
   assert.equal(privacyBlocks[0].url, 'https://avanevis.com/privacy.html', 'privacy canonical URL');
   assert.equal(privacyBlocks[0].dateModified, RELEASE.date, 'privacy dateModified matches the visible last-updated date');
-  assert.ok(privacy.includes(`Last updated: ${RELEASE.longDate}. Applies to AvaNevis v0.5.4.`), 'visible last-updated date');
+  assert.ok(privacy.includes(`Last updated: ${RELEASE.longDate}. Applies to AvaNevis v0.5.5.`), 'visible last-updated date');
 });
 
 test('robots.txt allows search and AI crawlers and declares the sitemap', async () => {
@@ -689,7 +689,7 @@ test('Project planning outputs have visible fallback headings and transcript lin
   assert.match(panels[0][2], /id="turn-feedback".*00:32.*Speaker 2/);
 });
 
-test('0.5.4 describes local processing and the active model tiers', async () => {
+test('0.5.5 describes local processing and the active model tiers', async () => {
   const html = await read('index.html');
   const setup = await read('setup.html');
   const table = setup.match(/<table class="model-table">([\s\S]*?)<\/table>/)[1];
@@ -713,7 +713,7 @@ test('0.5.4 describes local processing and the active model tiers', async () => 
   assert.match(setup, /Developer ID signed and Apple notarized/);
 });
 
-test('v0.5.4 setup and upgrade steps are on setup.html and in llms-full.txt', async () => {
+test('v0.5.5 setup and upgrade steps are on setup.html and in llms-full.txt', async () => {
   const html = await read('index.html');
   const setup = await read('setup.html');
   const full = await read('llms-full.txt');
