@@ -87,6 +87,27 @@ AvaNevis runs llama.cpp b13171 with CUDA 13.5 on Windows and Linux or Metal on A
 
 Before downloading Qwen4-35B-A3B, setup checks for at least 16 GiB on NVIDIA GPUs or 24 GiB on Apple Silicon. The two UD-IQ2_XXS shards total 23.40 GB. For more working memory, use at least 24 GiB on NVIDIA or 32 GiB on Apple Silicon.
 
+### Usage rules for Inkling 2 Mini
+
+Thinking Machines Lab makes Inkling 2 Mini and publishes it under the Apache 2.0 licence. Its model card also links to a Model Acceptable Use Policy. These rules come from the maker, not from AvaNevis. The policy says that by accessing, downloading or using the model, you agree to it.
+
+The policy allows lawful use. These are the main things it does not allow:
+
+- Illegal acts: breaking the law, or helping or allowing someone else to.
+- Harm to people: violence, weapons, self-harm, exploitation of children, human trafficking or illegal drugs.
+- Hate and harassment: threatening, bullying or degrading people or groups.
+- Sexual content: sexual content involving minors or without consent, or explicit content that has no scientific, educational, documentary or artistic purpose.
+- Private information: collecting, inferring or sharing private or sensitive information about people without authorisation, or tracking or profiling them.
+- Decisions about people: automated decisions that affect someone’s rights, for example in work, finance, housing or healthcare, or medical, legal or financial advice without the required licence.
+- Deception: scams, spam, harmful false information, impersonating real people or presenting AI text as written by a person.
+- Attacks and misuse: malicious code, attacks on computer systems, violating the rights of others or bypassing the safeguards of the model.
+
+You are responsible for how you use the model. If you let other people use it through your own product or service, the policy makes you responsible for their use too.
+
+Inkling 2 Mini is an AI model and can make mistakes. Its maker says it can state incorrect information with confidence and that quality can be lower in languages other than English. Check summaries and answers against the recording.
+
+This is a short summary, not the full rules and not legal advice. It covers the policy marked “Last updated July 15, 2026”. The maker can change the policy at any time, and the original text is the one that counts: https://thinkingmachines.ai/model-acceptable-use-policy/ and https://huggingface.co/thinkingmachines/Inkling-2-Mini. On this site: https://avanevis.com/models.html#inkling-2-mini-rules
+
 ## Search and export transcripts
 
 Search for a word or phrase across transcripts, including text in languages without spaces. Search follows renamed speakers. Select a timestamp to play that part of the recording.

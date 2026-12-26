@@ -434,6 +434,10 @@ test('privacy and setup pages have shared nav wrapper and link back to the home 
   assert.ok(models.includes('href="/#download"'), 'models.html download link back to home');
   assert.ok(models.includes('aria-current="page"'), 'models.html marks Models as current page');
 
+  /* The app links to this address. */
+  const rules = models.split('id="inkling-2-mini-rules"')[1]?.split('<h2')[0] || '';
+  assert.ok(rules.includes('href="https://thinkingmachines.ai/model-acceptable-use-policy/"'), 'models.html#inkling-2-mini-rules links to the original policy');
+
   const languages = await read('languages.html');
   assert.ok(languages.includes('class="site-nav-inner"'), 'languages.html uses site-nav-inner');
   assert.ok(languages.includes('href="/"'), 'languages.html links back to /');

@@ -23,6 +23,7 @@ Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is 
 - [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.5/AvaNevis-Setup-0.5.5.pkg.tar.zst): Arch, CachyOS and Omarchy, {{pkg.size}}.
 - [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
 - [Local models, languages and benchmarks](https://avanevis.com/models.html): Parakeet v3, optional Qwen3-ASR 0.6B Q8_0 and 1.7B Q4_K, Speakrs 0.8.1, 7 Summaries & Chat models, full language lists and measured local benchmarks.
+- [Usage rules for Inkling 2 Mini](https://avanevis.com/models.html#inkling-2-mini-rules): the main points of the maker’s Model Acceptable Use Policy, with links to the original.
 - [Languages](https://avanevis.com/languages.html): the 39 languages AvaNevis transcribes on your computer, the 40 summary languages, Chat in your own language and what to expect.
 - [Setup and hardware requirements](https://avanevis.com/setup.html): operating systems, GPU drivers, Parakeet v3, optional Qwen3-ASR, 7 local models, upgrades to v0.5.5 and exports.
 - [First launch](https://avanevis.com/setup.html#first-launch): guided setup for your languages, transcription, your microphone and optional add-ons.
