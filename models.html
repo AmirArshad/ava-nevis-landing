@@ -151,6 +151,7 @@
 
     <h2 id="summary-models">Summaries &amp; Chat models</h2>
     <p>The optional Summaries &amp; Chat add-on runs 7 curated GGUF models on <code>llama.cpp b13171</code> with a 32,768-token context window, using CUDA 13.5 on Windows and Linux or Metal on Apple Silicon. AvaNevis loads one local language model at a time and checks available memory before setup.</p>
+    <p>Summaries and Chat answers are written by AI. Every model can get things wrong, and quality varies by language. Check important details against the recording.</p>
 
     <div class="table-scroll">
       <table class="model-table">
@@ -212,24 +213,7 @@
     <p class="model-note">Ministral 3 14B, Qwen3.5 4B, Gemma 4 E4B and Qwen 3.8 27B are no longer offered for new installs. Installed copies keep working and are marked as no longer recommended.</p>
     <p class="model-note">Each model card in the app states what the model’s maker says about languages. Qwen3.5 9B and the Gemma 4 models list many languages, and Inkling 2 Mini is best in English. The makers of Bonsai 2 9B, Bonsai 2.5 27B and Qwen 4 35B-A3B say nothing about languages other than English, so results in those may vary. See <a class="text-link" href="/languages.html#summaries">summary languages</a>.</p>
     <p class="model-note">Memory guidance is advisory; Qwen 4 35B-A3B enforces a 16 GiB NVIDIA / 24 GiB Apple Silicon setup floor and lazy-loads its second shard from disk. See <a class="text-link" href="/setup.html#requirements">hardware and driver requirements</a>.</p>
-    <p class="model-note">The maker of Inkling 2 Mini sets rules for its use. Read the <a class="text-link" href="#inkling-2-mini-rules">usage rules</a> before you download it.</p>
-
-    <h2 id="inkling-2-mini-rules">Usage rules for Inkling 2 Mini</h2>
-    <p>Thinking Machines Lab makes Inkling 2 Mini and publishes it under the Apache 2.0 licence. Its model card also links to a Model Acceptable Use Policy. These rules come from the maker, not from AvaNevis. The policy says that by accessing, downloading or using the model, you agree to it.</p>
-    <p>The policy allows lawful use. These are the main things it does not allow:</p>
-    <ul>
-      <li><strong>Illegal acts:</strong> breaking the law, or helping or allowing someone else to.</li>
-      <li><strong>Harm to people:</strong> violence, weapons, self-harm, exploitation of children, human trafficking or illegal drugs.</li>
-      <li><strong>Hate and harassment:</strong> threatening, bullying or degrading people or groups.</li>
-      <li><strong>Sexual content:</strong> sexual content involving minors or without consent, or explicit content that has no scientific, educational, documentary or artistic purpose.</li>
-      <li><strong>Private information:</strong> collecting, inferring or sharing private or sensitive information about people without authorisation, or tracking or profiling them.</li>
-      <li><strong>Decisions about people:</strong> automated decisions that affect someone’s rights, for example in work, finance, housing or healthcare, or medical, legal or financial advice without the required licence.</li>
-      <li><strong>Deception:</strong> scams, spam, harmful false information, impersonating real people or presenting AI text as written by a person.</li>
-      <li><strong>Attacks and misuse:</strong> malicious code, attacks on computer systems, violating the rights of others or bypassing the safeguards of the model.</li>
-    </ul>
-    <p>You are responsible for how you use the model. If you let other people use it through your own product or service, the policy makes you responsible for their use too.</p>
-    <p>Inkling 2 Mini is an AI model and can make mistakes. Its maker says it can state incorrect information with confidence and that quality can be lower in languages other than English. Check summaries and answers against the recording.</p>
-    <p>This is a short summary, not the full rules and not legal advice. It covers the policy marked “Last updated July 15, 2026”. The maker can change the policy at any time, and the original text is the one that counts: <a class="text-link" href="https://thinkingmachines.ai/model-acceptable-use-policy/" target="_blank" rel="noopener">Model Acceptable Use Policy</a> and <a class="text-link" href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener">Inkling 2 Mini model card</a>.</p>
+    <p class="model-note">Inkling 2 Mini has <a class="text-link" href="#inkling-2-mini-rules">usage rules from its maker</a>.</p>
 
     <h2 id="benchmarks">Measured local benchmarks</h2>
     <p>The figures below come from AvaNevis release qualification runs on real desktop hardware and public test audio. Results depend on your CPU, GPU, audio quality and language.</p>
@@ -280,6 +264,21 @@
 
     <p><a class="btn btn-primary" href="/#download">Go to v0.5.5 downloads</a></p>
     <p><a class="text-link" href="/setup.html">Read setup and hardware requirements</a> · <a class="text-link" href="/">Back to the AvaNevis home page</a></p>
+
+    <details class="sha-details model-rules" id="inkling-2-mini-rules">
+      <summary>Usage rules for Inkling 2 Mini</summary>
+      <p>Inkling 2 Mini is made by Thinking Machines Lab, not AvaNevis. The maker publishes it under the Apache 2.0 licence and sets its own usage rules. Those rules say that you agree to them when you download or use the model, and that you are responsible for how you use it.</p>
+      <p>In short, do not use it to:</p>
+      <ul>
+        <li>break the law or harm people, including violence, weapons, self-harm and any sexual content involving children,</li>
+        <li>harass people, spread hate or make sexual content about someone without their consent,</li>
+        <li>collect, infer or share private information about people, or track them, without authorisation,</li>
+        <li>scam or deceive people, pretend to be a real person or present AI text as written by a person,</li>
+        <li>make automated decisions that affect people’s rights, for example in work, finance, housing or healthcare, or give medical, legal or financial advice without the required licence.</li>
+      </ul>
+      <p>The maker also says that the model can state wrong information with confidence, and that quality can be lower in languages other than English.</p>
+      <p>This is a short summary of the policy last updated on 15 July 2026. It leaves out some rules and is not legal advice. The maker can change the policy, and only the maker’s current policy counts. Read the <a class="text-link" href="https://thinkingmachines.ai/model-acceptable-use-policy/" target="_blank" rel="noopener">full policy on the maker’s site</a> or the <a class="text-link" href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener">model card</a>.</p>
+    </details>
   </article>
 </main>
 

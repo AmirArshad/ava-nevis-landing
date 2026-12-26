@@ -1458,6 +1458,16 @@ html.js .mobile-menu.is-open {
   color: var(--accent);
 }
 
+.model-rules {
+  margin-top: var(--space-8);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-soft);
+}
+
+.policy .model-rules :is(p, li) {
+  font-size: 0.875rem;
+}
+
 .ledger-sha {
   display: flex;
   flex-wrap: wrap;

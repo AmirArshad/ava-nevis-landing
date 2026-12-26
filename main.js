@@ -360,6 +360,20 @@
     });
   });
 
+  /* A link to a collapsed section, such as the one from the app, opens it. */
+  function openLinkedDetails() {
+    var target = document.getElementById(window.location.hash.slice(1));
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  }
+  openLinkedDetails();
+  window.addEventListener('hashchange', openLinkedDetails);
+  /* Open it before the page scrolls, and again when the hash stays the same. */
+  document.querySelectorAll('a[href="#inkling-2-mini-rules"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      document.getElementById('inkling-2-mini-rules').open = true;
+    });
+  });
+
   initSectionMotion();
 
   function fallbackCopy(text) {
