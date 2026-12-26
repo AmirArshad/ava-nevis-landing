@@ -6,6 +6,8 @@ AvaNevis v0.5.5 records your microphone and desktop on separate tracks without a
 
 With Summaries & Chat, choose from 7 local language models for structured summaries and questions across recordings. A summary is written in the language of the recording or in one of 40 languages you choose, and Chat answers in the language of your question. Check answers against verified transcript citations. Both add-ons require compatible hardware and separate downloads.
 
+Import WAV, MP3, Opus or M4A audio, or the first audio track of an MP4, MOV, M4V, MKV, WebM or AVI video. A deleted recording can be restored for 30 days.
+
 Save transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Export saves your library.
 
 - [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, language lists, benchmarks, privacy details, SHA-256 hashes and FAQ.
@@ -24,6 +26,7 @@ Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is 
 - [Languages](https://avanevis.com/languages.html): the 39 languages AvaNevis transcribes on your computer, the 40 summary languages, Chat in your own language and what to expect.
 - [Setup and hardware requirements](https://avanevis.com/setup.html): operating systems, GPU drivers, Parakeet v3, optional Qwen3-ASR, 7 local models, upgrades to v0.5.5 and exports.
 - [First launch](https://avanevis.com/setup.html#first-launch): guided setup for your languages, transcription, your microphone and optional add-ons.
+- [History](https://avanevis.com/setup.html#history): playback, speaker colours, Recently Deleted and Needs attention.
 - [Upgrading](https://avanevis.com/setup.html#upgrade): in-app or package upgrades keep your library, current models need no Repair, and older installs link to legacy migration notes.
 - [All v0.5.5 downloads](https://avanevis.com/#download): every installer. On Windows and Linux, setup asks before downloading Parakeet v3 (666.7 MB) and the voice activity detector (2.3 MB), or optional Qwen3-ASR.
 
@@ -49,7 +52,7 @@ Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is 
 ## Privacy
 
 - [Privacy](https://avanevis.com/#privacy): record without an account or audio uploads.
-- [Privacy policy](https://avanevis.com/privacy.html#recording-storage): local storage, deletion, setup downloads and update checks.
+- [Privacy policy](https://avanevis.com/privacy.html#recording-storage): local storage, Recently Deleted, permanent deletion, download hosts and update checks.
 
 ## FAQ
 

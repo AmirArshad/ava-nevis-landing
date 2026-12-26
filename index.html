@@ -62,7 +62,7 @@
       "codeRepository": "https://github.com/AmirArshad/ava-nevis",
       "screenshot": "https://avanevis.com/assets/hero-history-desktop.png",
       "description": "Free offline audio transcriber for Windows, macOS and Linux. Record meetings, transcribe audio and use optional local AI for summaries and chat.",
-      "featureList": "0.5.5: guided setup that asks which languages you record in and suggests the transcription engine that fits, dual-track recording with independent mute, audio-only recording before transcription setup, WAV/MP3/Opus import, Parakeet v3 (parakeet-tdt-0.6b-v3, automatic detection across 25 European languages) and optional Qwen3-ASR (0.6B Q8_0 and 1.7B Q4_K via CrispASR v0.8.60, 52 languages and dialects including Persian/Farsi, legacy non-AVX2 CPU safety, optional local custom vocabulary and bidirectional RTL/LTR transcripts), bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal on Apple Silicon, Speakrs 0.8.1 speaker identification, Summaries & Chat with 7 local models, summaries in the language of the recording or one of 40 languages, Chat answers in the language of the question and verified citations, full-text search, Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export",
+      "featureList": "0.5.5: guided setup that asks which languages you record in and suggests the transcription engine that fits, dual-track recording with independent mute, audio-only recording before transcription setup, WAV/MP3/Opus/M4A import and the first audio track of MP4/MOV/M4V/MKV/WebM/AVI videos, Recently Deleted with restore for 30 days, Parakeet v3 (parakeet-tdt-0.6b-v3, automatic detection across 25 European languages) and optional Qwen3-ASR (0.6B Q8_0 and 1.7B Q4_K via CrispASR v0.8.60, 52 languages and dialects including Persian/Farsi, legacy non-AVX2 CPU safety, optional local custom vocabulary and bidirectional RTL/LTR transcripts), bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal on Apple Silicon, Speakrs 0.8.1 speaker identification, Summaries & Chat with 7 local models, summaries in the language of the recording or one of 40 languages, Chat answers in the language of the question and verified citations, full-text search, Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
       "author": {"@id": "https://avanevis.com/#org"}
     },
@@ -80,7 +80,7 @@
         {
           "@type": "Question",
           "name": "Can I transcribe a file I already have?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Import a WAV, MP3 or Opus file to transcribe it locally."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Import a WAV, MP3, Opus or M4A file to transcribe it locally. You can also import an MP4, MOV, M4V, MKV, WebM or AVI video. AvaNevis imports its first audio track and leaves the video unchanged."}
         },
         {
           "@type": "Question",
@@ -125,7 +125,7 @@
         {
           "@type": "Question",
           "name": "What happens when I delete a recording?",
-          "acceptedAnswer": {"@type": "Answer", "text": "AvaNevis removes the audio file, transcript, summary, speaker labels and search index entries from your computer."}
+          "acceptedAnswer": {"@type": "Answer", "text": "The recording moves to Recently Deleted with its transcript, summary and speaker names. You can restore it for 30 days, and then AvaNevis deletes it permanently. Until then it still uses storage. To free the space sooner, open Recently Deleted and choose Delete now."}
         }
       ]
     }
@@ -217,13 +217,13 @@
         </figure>
       </div>
     </div>
-    <div class="wrap"><p class="compatibility">Record Zoom, Google Meet, Microsoft Teams, Discord, Slack and browser audio without a bot. Import WAV, MP3 or Opus files.</p></div>
+    <div class="wrap"><p class="compatibility">Record Zoom, Google Meet, Microsoft Teams, Discord, Slack and browser audio without a bot. Import WAV, MP3, Opus or M4A audio, or the audio of a video.</p></div>
   </section>
 
   <section class="section privacy-brief" id="privacy">
     <div class="wrap privacy-compact" data-motion-copy>
       <h2>Your recordings stay on your computer.</h2>
-      <p class="privacy-lead">Audio, transcripts and summaries stay on your computer with no account or telemetry. Setup downloads only the models you choose, and Direct builds check GitHub Releases for updates.</p>
+      <p class="privacy-lead">Audio, transcripts and summaries stay on your computer with no account or telemetry. Setup downloads only the models you choose, and Direct builds check GitHub Releases for updates unless you turn that off.</p>
       <a class="text-link" href="/privacy.html#recording-storage">Read the privacy policy</a>
     </div>
   </section>
@@ -275,7 +275,7 @@
           <div id="record-animation" data-anim="record">
             <span class="flow-number" aria-hidden="true">01</span>
             <h3>Record</h3>
-            <p>Separate mic and desktop tracks with live mute, or <strong>Record audio only</strong> before setup.</p>
+            <p>Separate mic and desktop tracks with live mute, or <strong>Record audio only</strong> before setup. The app shows how much longer you can record with the storage you have.</p>
           </div>
         </li>
         <li id="transcribe">
@@ -289,7 +289,7 @@
           <div id="speakers-animation" data-anim="speakers">
             <span class="flow-number" aria-hidden="true">03</span>
             <h3>Speakers</h3>
-            <p>Optional Speakrs 0.8.1 groups voices on your computer. Rename once to update all.</p>
+            <p>Optional Speakrs 0.8.1 groups voices on your computer and gives them colours. Rename once to update all.</p>
           </div>
         </li>
         <li id="summaries">
@@ -303,7 +303,7 @@
           <div id="find-animation" data-anim="find">
             <span class="flow-number" aria-hidden="true">05</span>
             <h3>Search and export</h3>
-            <p>Search by phrase and jump to playback. Export Markdown, TXT, JSON, SRT, VTT or Portable ZIP64 Export.</p>
+            <p>Search by phrase and jump to playback. The transcript follows the audio. Export Markdown, TXT, JSON, SRT, VTT or Portable ZIP64 Export.</p>
           </div>
         </li>
         <li id="chat">
@@ -456,7 +456,7 @@
       <div class="faq-list">
         <details>
           <summary>Can I transcribe a file I already have?</summary>
-          <p>Yes. Import a WAV, MP3 or Opus file to transcribe it locally.</p>
+          <p>Yes. Import a WAV, MP3, Opus or M4A file to transcribe it locally. You can also import an MP4, MOV, M4V, MKV, WebM or AVI video. AvaNevis imports its first audio track and leaves the video unchanged.</p>
         </details>
         <details>
           <summary>Does AvaNevis upload my audio?</summary>
@@ -492,7 +492,7 @@
         </details>
         <details>
           <summary>What happens when I delete a recording?</summary>
-          <p>AvaNevis removes the audio file, transcript, summary, speaker labels and search index entries from your computer.</p>
+          <p>The recording moves to Recently Deleted with its transcript, summary and speaker names. You can restore it for 30 days, and then AvaNevis deletes it permanently. Until then it still uses storage. To free the space sooner, open Recently Deleted and choose Delete now.</p>
         </details>
       </div>
     </div>

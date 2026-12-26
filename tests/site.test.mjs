@@ -720,7 +720,7 @@ test('v0.5.5 setup and upgrade steps are on setup.html and in llms-full.txt', as
   const plain = text => text.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
   assert.ok(html.includes('href="/setup.html#first-launch"'), 'index.html links to setup.html#first-launch');
   assert.ok(html.includes('href="/setup.html#upgrade"'), 'index.html links to setup.html#upgrade');
-  for (const id of ['requirements', 'install', 'first-launch', 'transcription', 'speakers', 'models', 'upgrade', 'exports']) {
+  for (const id of ['requirements', 'install', 'first-launch', 'transcription', 'speakers', 'models', 'history', 'upgrade', 'exports']) {
     assert.ok(setup.includes(`id="${id}"`), `setup.html has #${id}`);
   }
   for (const text of ['Record audio only', 'llama.cpp b13171', 'CUDA 13', '666.7 MB',

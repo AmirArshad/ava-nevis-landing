@@ -93,21 +93,34 @@
 
     <h2 id="recording-storage">Where recordings are stored and how to delete them</h2>
     <ul>
-      <li><strong>Audio recordings.</strong> Captured from your microphone and desktop audio, or imported from files you choose.</li>
+      <li><strong>Audio recordings.</strong> Captured from your microphone and desktop audio, or imported from audio and video files you choose. From a video, AvaNevis stores only the first audio track.</li>
       <li><strong>Transcripts, search indexes and related files.</strong> Speaker names, summaries and Chat threads stay in the app's user-data directory.</li>
-      <li><strong>Exports.</strong> Files you save (Markdown, plain text, JSON, SRT, VTT) go only where you choose. Portable ZIP64 Export saves recordings, transcripts, summaries, speaker labels, Chat histories and portable settings with a SHA-256 manifest. It excludes models you can download again and search indexes you can rebuild. It removes folder names from your computer in portable settings, valid JSON files and failed-transcript error lines. Damaged library or JSON files are included as they are and may contain folder names from your computer; the app warns you when this happens. If a recording cannot be read, the export continues and lists what was left out. Keep the archive private.</li>
+      <li><strong>Exports.</strong> Files you save (Markdown, plain text, JSON, SRT, VTT) go only where you choose. Portable ZIP64 Export saves recordings, transcripts, summaries, speaker labels, Chat histories and portable settings with a SHA-256 manifest. It excludes recordings in Recently Deleted, models you can download again and search indexes you can rebuild. It removes folder names from your computer in portable settings, valid JSON files and failed-transcript error lines. Damaged library or JSON files are included as they are and may contain folder names from your computer; the app warns you when this happens. If a recording cannot be read, the export continues and lists what was left out. Keep the archive private.</li>
     </ul>
-    <p>AvaNevis keeps audio in the <code>recordings</code> folder inside its user-data directory. To remove a recording, select it in History and choose Delete. This removes the stored audio, transcript, metadata and related files. If a library file is damaged, AvaNevis saves a local backup copy in the recordings folder before repairing it. Original imported files and exports you saved elsewhere remain in place.</p>
+    <p>AvaNevis keeps audio in the <code>recordings</code> folder inside its user-data directory. To delete a recording, select it in History and choose Delete. The recording moves to Recently Deleted with its audio, transcript, summary, speaker names and other related files. These files stay on your computer, in the <code>recently-deleted</code> folder beside <code>recordings</code>, and still use storage.</p>
+    <ul>
+      <li><strong>Restore:</strong> you can put a deleted recording back in History for 30 days.</li>
+      <li><strong>Permanent deletion:</strong> after 30 days AvaNevis deletes the recording from your computer. It checks once a day while the app is open and needs a second check a day later, so a recording can stay longer than 30 days.</li>
+      <li><strong>Delete sooner:</strong> open Recently Deleted from History, or from <strong>Settings</strong> under <strong>Storage &amp; Data</strong>. Choose <strong>Delete now</strong> for one recording or <strong>Delete all</strong>. You cannot undo this.</li>
+    </ul>
+    <p>Some copies are not deleted with a recording:</p>
+    <ul>
+      <li>Chat answers keep the words they quoted from it.</li>
+      <li>Original imported files and exports you saved elsewhere remain in place.</li>
+      <li>Backup or sync tools on your computer may keep their own copies.</li>
+    </ul>
+    <p>If a library file is damaged, AvaNevis saves a local backup copy in the recordings folder before repairing it. If AvaNevis finds audio it cannot match to a recording, such as part of a recording you discarded, it keeps the audio on your computer and lists it under <strong>Needs attention</strong> in History.</p>
     <p>Uninstalling AvaNevis may leave the user-data directory on disk. Delete that folder to remove the app data that remains there. Delete any original imports or exports separately if you no longer want them.</p>
 
     <h2>When AvaNevis uses the network</h2>
     <p>AvaNevis works offline for recording and for transcription with downloaded models. It uses the internet only for these tasks:</p>
     <ul>
-      <li><strong>Transcription setup.</strong> Downloads Parakeet v3 model files, or the optional Qwen3-ASR model and its runtime, with your approval so transcription runs on your device. If you choose an NVIDIA GPU on Windows or Linux, it also downloads the CUDA 13 runtime.</li>
-      <li><strong>Optional add-ons.</strong> Speaker identification and Summaries &amp; Chat install only when you start their setup. They download models from Hugging Face and runtime packages from official release hosts. They never fall back to cloud processing.</li>
-      <li><strong>Update checks.</strong> By default, an idle Direct build only checks GitHub Releases for updates. AvaNevis disables Electron spellcheck and background dictionary downloads on all platforms. If you enable automatic downloads, the app also downloads updates. Store builds use the store for updates.</li>
+      <li><strong>Transcription setup.</strong> Downloads Parakeet v3 model files, or the optional Qwen3-ASR model and its runtime, with your approval so transcription runs on your device. The app shows the exact size and source before the download. If you choose an NVIDIA GPU on Windows or Linux, it also downloads the CUDA 13 runtime.</li>
+      <li><strong>Optional add-ons.</strong> Speaker identification and Summaries &amp; Chat install only when you start their setup. They never fall back to cloud processing.</li>
+      <li><strong>Download hosts.</strong> Models come from Hugging Face. Speech and speaker models come from the AvaNevis copy there. If that copy cannot be reached, the app asks the original publisher’s copy, which is also on Hugging Face. Runtime packages come from GitHub and the Python Package Index (<code>files.pythonhosted.org</code>).</li>
+      <li><strong>Update checks.</strong> By default, an idle Direct build only checks GitHub Releases for updates, shortly after launch and every six hours. If you enable automatic downloads, the app also downloads updates. To stop both, turn off <strong>Check for updates automatically</strong> in <strong>Settings</strong>, under <strong>Updates</strong>. The app then connects only when you start something that needs the network. Store builds use the store for updates. AvaNevis disables Electron spellcheck and background dictionary downloads on all platforms.</li>
     </ul>
-    <p>Model hosts such as Hugging Face and GitHub Releases see standard request metadata like your IP address. That is the same metadata they see when you download a file in a browser. AvaNevis never sends your recordings, transcripts, or personal content to any service.</p>
+    <p>Download hosts such as Hugging Face, GitHub and the Python Package Index see standard request metadata like your IP address. That is the same metadata they see when you download a file in a browser. AvaNevis never sends your recordings, transcripts, or personal content to any service.</p>
 
     <h2>Speaker identification</h2>
     <p>Speakrs 0.8.1 runs locally with CoreML on Apple Silicon and driver-only CUDA on Turing or newer NVIDIA GPUs on Windows and Linux.</p>
