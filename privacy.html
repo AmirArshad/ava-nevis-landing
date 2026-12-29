@@ -97,11 +97,11 @@
       <li><strong>Transcripts, search indexes and related files.</strong> Speaker names, summaries and Chat threads stay in the app's user-data directory.</li>
       <li><strong>Exports.</strong> Files you save (Markdown, plain text, JSON, SRT, VTT) go only where you choose. Portable ZIP64 Export saves recordings, transcripts, summaries, speaker labels, Chat histories and portable settings with a SHA-256 manifest. It excludes recordings in Recently Deleted, models you can download again and search indexes you can rebuild. It removes folder names from your computer in portable settings, valid JSON files and failed-transcript error lines. Damaged library or JSON files are included as they are and may contain folder names from your computer; the app warns you when this happens. If a recording cannot be read, the export continues and lists what was left out. Keep the archive private.</li>
     </ul>
-    <p>AvaNevis keeps audio in the <code>recordings</code> folder inside its user-data directory. To delete a recording, select it in History and choose Delete. The recording moves to Recently Deleted with its audio, transcript, summary, speaker names and other related files. These files stay on your computer, in the <code>recently-deleted</code> folder beside <code>recordings</code>, and still use storage.</p>
+    <p>AvaNevis keeps audio in the <code>recordings</code> folder inside its user-data directory. To delete a recording, open it in History or on Home and choose <strong>Delete recording</strong> from the <strong>⋯</strong> menu. The recording moves to Recently Deleted with its audio, transcript, summary, speaker names and other related files. These files stay on your computer, in the <code>recently-deleted</code> folder beside <code>recordings</code>, and still use storage.</p>
     <ul>
       <li><strong>Restore:</strong> you can put a deleted recording back in History for 30 days.</li>
       <li><strong>Permanent deletion:</strong> after 30 days AvaNevis deletes the recording from your computer. It checks once a day while the app is open and needs a second check a day later, so a recording can stay longer than 30 days.</li>
-      <li><strong>Delete sooner:</strong> open Recently Deleted from History, or from <strong>Settings</strong> under <strong>Storage &amp; Data</strong>. Choose <strong>Delete now</strong> for one recording or <strong>Delete all</strong>. You cannot undo this.</li>
+      <li><strong>Delete sooner:</strong> open Recently Deleted from History, or from <strong>Settings</strong> under <strong>Storage &amp; Data</strong>. Choose <strong>Delete now</strong> for one recording or <strong>Delete all</strong>. You cannot undo this. The next time the app updates its search file, usually within seconds, it also erases the words of the transcript there.</li>
     </ul>
     <p>Some copies are not deleted with a recording:</p>
     <ul>
@@ -110,7 +110,7 @@
       <li>Backup or sync tools on your computer may keep their own copies.</li>
     </ul>
     <p>If a library file is damaged, AvaNevis saves a local backup copy in the recordings folder before repairing it. If AvaNevis finds audio it cannot match to a recording, such as part of a recording you discarded, it keeps the audio on your computer and lists it under <strong>Needs attention</strong> in History.</p>
-    <p>Uninstalling AvaNevis may leave the user-data directory on disk. Delete that folder to remove the app data that remains there. Delete any original imports or exports separately if you no longer want them.</p>
+    <p>If you uninstall a version that you downloaded directly, the user-data directory stays on disk. Delete that folder to remove the app data that remains there. If you uninstall the Microsoft Store version, Windows deletes your recordings with the app, so export them first. Delete any original imports or exports separately if you no longer want them.</p>
 
     <h2>When AvaNevis uses the network</h2>
     <p>AvaNevis works offline for recording and for transcription with downloaded models. It uses the internet only for these tasks:</p>

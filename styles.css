@@ -707,7 +707,7 @@ html.js .mobile-menu.is-open {
 
 @media (max-width: 767px) {
   .hero-specimen {
-    width: min(88%, 370px);
+    width: min(100%, 370px);
     margin-inline: auto;
   }
 

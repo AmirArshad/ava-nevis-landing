@@ -62,7 +62,7 @@
       "codeRepository": "https://github.com/AmirArshad/ava-nevis",
       "screenshot": "https://avanevis.com/assets/hero-history-desktop.png",
       "description": "Free offline audio transcriber for Windows, macOS and Linux. Record meetings, transcribe audio and use optional local AI for summaries and chat.",
-      "featureList": "0.5.5: guided setup that asks which languages you record in and suggests the transcription engine that fits, dual-track recording with independent mute, audio-only recording before transcription setup, WAV/MP3/Opus/M4A import and the first audio track of MP4/MOV/M4V/MKV/WebM/AVI videos, Recently Deleted with restore for 30 days, Parakeet v3 (parakeet-tdt-0.6b-v3, automatic detection across 25 European languages) and optional Qwen3-ASR (0.6B Q8_0 and 1.7B Q4_K via CrispASR v0.8.60, 52 languages and dialects including Persian/Farsi, legacy non-AVX2 CPU safety, optional local custom vocabulary and bidirectional RTL/LTR transcripts), bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal on Apple Silicon, Speakrs 0.8.1 speaker identification, Summaries & Chat with 7 local models, summaries in the language of the recording or one of 40 languages, Chat answers in the language of the question and verified citations, full-text search, Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export",
+      "featureList": "0.5.5: guided setup that asks which languages you record in and suggests the transcription engine that fits, dual-track recording with independent mute, audio-only recording before transcription setup, WAV/MP3/Opus/M4A import and the first audio track of MP4/MOV/M4V/MKV/WebM/AVI videos, Recently Deleted with restore for 30 days, Parakeet v3 (parakeet-tdt-0.6b-v3, automatic detection across 25 European languages) and optional Qwen3-ASR (0.6B Q8_0 and 1.7B Q4_K via CrispASR v0.8.61, 52 languages and dialects including Persian/Farsi, legacy non-AVX2 CPU safety, optional local custom vocabulary and bidirectional RTL/LTR transcripts), bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal on Apple Silicon, Speakrs 0.8.1 speaker identification for Parakeet v3 transcripts, Summaries & Chat with 7 local models, summaries in the language of the recording or one of 40 languages, Chat answers in the language of the question and verified citations, full-text search, Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
       "author": {"@id": "https://avanevis.com/#org"}
     },
@@ -110,7 +110,7 @@
         {
           "@type": "Question",
           "name": "Which languages can I transcribe?",
-          "acceptedAnswer": {"@type": "Answer", "text": "AvaNevis transcribes 39 languages on your computer. Parakeet v3 detects 25 European languages automatically. Optional Qwen3-ASR offers 30 language choices plus Auto-detect, including Persian (Farsi), Arabic, Chinese, Japanese, Korean and Hindi. See the full language list."}
+          "acceptedAnswer": {"@type": "Answer", "text": "AvaNevis transcribes 39 languages on your computer. Parakeet v3 detects 25 European languages automatically. Optional Qwen3-ASR offers 30 language choices plus Auto-detect, including Persian (Farsi), Arabic, Chinese, Japanese, Korean and Hindi. Speaker labels work with Parakeet v3 only. See the full language list."}
         },
         {
           "@type": "Question",
@@ -175,7 +175,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>Transcribe audio on your own computer.</h1>
-        <p class="hero-sub">Record meetings or import audio. Summarise transcripts and chat with your recordings using a local AI, with every answer cited.</p>
+        <p class="hero-sub">Record meetings or import audio. Summarise transcripts and chat with your recordings using a local AI, with citations you can check.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" id="hero-download" href="#download" data-download-cta>Choose a desktop download</a>
           <p class="download-note" data-download-note>v0.5.5 · Windows, macOS and Linux</p>
@@ -192,27 +192,32 @@
           <div class="stage-frame">
             <picture data-caption="Microphone and desktop audio">
               <source media="(max-width: 767px)" srcset="assets/record-panel-mobile.png" width="584" height="515">
-              <img src="assets/record-panel-desktop.png" alt="AvaNevis recording with separate Mute mic and Mute desktop controls" width="664" height="701" fetchpriority="high" decoding="async">
+              <img src="assets/record-panel-desktop.png" alt="AvaNevis while it records, with sound bars and mute buttons for the microphone and the desktop audio above the list of recent recordings" width="664" height="701" fetchpriority="high" decoding="async">
             </picture>
             <picture data-caption="Sample transcript from AvaNevis" aria-hidden="true">
               <source media="(max-width: 767px)" srcset="assets/hero-history-mobile.png" width="584" height="515">
-              <img src="assets/hero-history-desktop.png" alt="AvaNevis History view showing the Project planning recording on the Transcript tab, with timestamped turns from Speaker 1 and Speaker 2" width="664" height="701" fetchpriority="low" decoding="async">
+              <img src="assets/hero-history-desktop.png" alt="AvaNevis History view showing the Project planning recording on the Transcript tab, with timestamped turns from Alex and Robin and the passage that is playing marked" width="664" height="701" fetchpriority="low" decoding="async">
             </picture>
             <picture data-caption="Project planning summary" aria-hidden="true">
               <source media="(max-width: 767px)" srcset="assets/summary-panel-mobile.png" width="584" height="515">
-              <img src="assets/summary-panel-desktop.png" alt="Project planning summary with overview, metadata, and topics" width="664" height="701" fetchpriority="low" decoding="async">
+              <img src="assets/summary-panel-desktop.png" alt="Project planning summary with timestamped decisions and action items" width="664" height="701" fetchpriority="low" decoding="async">
             </picture>
-            <picture data-caption="Chat with a verified citation" aria-hidden="true">
+            <picture data-caption="Chat with timestamped citations" aria-hidden="true">
               <source media="(max-width: 767px)" srcset="assets/chat-hero-mobile.png" width="584" height="515">
-              <img src="assets/chat-hero-desktop.png" alt="Chat answer citing Speaker 2 at 00:32" width="664" height="701" fetchpriority="low" decoding="async">
+              <img src="assets/chat-hero-desktop.png" alt="Chat answer about what Robin agreed to do, with citations at 00:32, 00:49 and 01:08 that link to the recording" width="664" height="701" fetchpriority="low" decoding="async">
             </picture>
           </div>
           <figcaption>Microphone and desktop audio</figcaption>
           <div class="sr-only">
             <p>Sample transcript from AvaNevis, Project planning:</p>
-            <p>00:00, Speaker 1: Let’s start by outlining the goals for the next milestone. We want to make the experience easier to use and keep the work focused on the essentials.</p>
-            <p>00:32, Speaker 2: That sounds good. I’ll gather feedback from the team and share a short summary before our next meeting.</p>
-            <p>01:04, Speaker 1: Great. We can review the results together and agree on the next steps.</p>
+            <p>00:00, Alex: Let’s start by outlining the goals for the next milestone.</p>
+            <p>00:03, Alex: We want to make the experience easier to use and keep the work focused on the essentials.</p>
+            <p>00:08, Robin: Most of the questions we get are about search and export, so I would begin there.</p>
+            <p>00:13, Alex: Agreed, search and export come first, and the new settings page moves to the milestone after that.</p>
+            <p>00:20, Robin: Do we keep the release in the middle of January?</p>
+            <p>00:23, Alex: Yes, the date stays, and anything that takes longer moves to the release after that.</p>
+            <p>00:32, Robin: I’ll gather feedback from the team and share a short summary before our next meeting.</p>
+            <p>00:37, Alex: Please ask about the export formats too, and I will prepare a first draft of the plan by Thursday.</p>
           </div>
         </figure>
       </div>
@@ -242,31 +247,31 @@
     <div class="wrap">
       <div class="section-head" data-motion-copy>
         <h2>From a recording to a cited answer</h2>
-        <p>Select any timestamp in a summary or Chat answer to verify the speaker’s exact words.</p>
+        <p>Select a citation in a Chat answer to check the speaker’s exact words.</p>
       </div>
       <div class="outputs" aria-label="Project planning" role="group">
         <div class="output-panel" id="output-transcript">
           <h3>Transcript</h3>
           <p id="turn-start" tabindex="-1"><time datetime="PT0S">00:00</time> <strong>Alex</strong> Let’s start by outlining the goals for the next milestone.</p>
-          <p id="turn-feedback" tabindex="-1"><time datetime="PT32S">00:32</time> <strong>Speaker 2</strong> That sounds good. I’ll gather feedback from the team and share a short summary before our next meeting.</p>
-          <p id="turn-review" tabindex="-1"><time datetime="PT64S">01:04</time> <strong>Alex</strong> Great. We can review the results together and agree on the next steps.</p>
+          <p id="turn-feedback" tabindex="-1"><time datetime="PT32S">00:32</time> <strong>Robin</strong> I’ll gather feedback from the team and share a short summary before our next meeting.</p>
+          <p id="turn-review" tabindex="-1"><time datetime="PT64S">01:04</time> <strong>Alex</strong> Great, we can review the results together and agree on the next steps.</p>
         </div>
         <div class="output-panel" id="output-speakers">
           <h3>Speakers</h3>
-          <p>Rename Speaker 1 to Alex to update both passages.</p>
-          <p><strong>Speaker 1 → Alex</strong> at 00:00 and 01:04</p>
-          <p><strong>Speaker 2</strong> stays unchanged at 00:32.</p>
+          <p>Name each voice once to update all of its passages.</p>
+          <p><strong>Speaker 2 → Alex</strong> at 00:00 and 01:04</p>
+          <p><strong>Speaker 1 → Robin</strong> at 00:32</p>
         </div>
         <div class="output-panel" id="output-summary">
           <h3>Summary</h3>
-          <p><a class="text-link" href="#turn-start">00:00</a> <strong>Topics</strong> Goals for the next milestone.</p>
-          <p><a class="text-link" href="#turn-review">01:04</a> <strong>Decisions</strong> Review the feedback together.</p>
-          <p><a class="text-link" href="#turn-feedback">00:32</a> <strong>Action items</strong> Speaker 2 will gather team feedback and share a summary before the next meeting.</p>
+          <p><strong>Topics</strong> The release is scheduled for mid-January. (00:20, 00:23)</p>
+          <p><strong>Decisions</strong> Keep the release date in mid-January. (Alex, 00:23)</p>
+          <p><strong>Action items</strong> Gather feedback from the team and share a summary. (Robin, before next meeting, 00:32)</p>
         </div>
         <div class="output-panel" id="output-chat">
           <h3>Chat and citations</h3>
-          <p><strong>What follow-up did Speaker 2 commit to?</strong></p>
-          <p>Speaker 2 agreed to gather feedback from the team and share a short summary before the next meeting.</p>
+          <p><strong>What did Robin agree to do before the next meeting?</strong></p>
+          <p>Robin agreed to gather feedback from the team and share a short summary before the next meeting.</p>
           <p>Verified citation <a class="text-link" href="#turn-feedback">[Project planning, 00:32]</a></p>
         </div>
       </div>
@@ -289,14 +294,14 @@
           <div id="speakers-animation" data-anim="speakers">
             <span class="flow-number" aria-hidden="true">03</span>
             <h3>Speakers</h3>
-            <p>Optional Speakrs 0.8.1 groups voices on your computer and gives them colours. Rename once to update all.</p>
+            <p>Optional Speakrs 0.8.1 groups the voices in a Parakeet v3 transcript on your computer and gives them colours. Rename once to update all.</p>
           </div>
         </li>
         <li id="summaries">
           <div id="summaries-animation" data-anim="summaries">
             <span class="flow-number" aria-hidden="true">04</span>
             <h3>Summaries</h3>
-            <p>Local summaries with timestamp links across 7 models, in the language of the recording or one of 40 you choose. Long recordings and right-to-left text included. <a class="text-link" href="/models.html#summary-models">Model tiers</a>.</p>
+            <p>Local summaries from 7 models, in the language of the recording or one of 40 you choose. Meeting summaries give the time of each topic, decision and action item. <a class="text-link" href="/models.html#summary-models">Model tiers</a>.</p>
           </div>
         </li>
         <li id="find">
@@ -480,7 +485,7 @@
         </details>
         <details>
           <summary>Which languages can I transcribe?</summary>
-          <p>AvaNevis transcribes 39 languages on your computer. Parakeet v3 detects 25 European languages automatically. Optional Qwen3-ASR offers 30 language choices plus Auto-detect, including Persian (Farsi), Arabic, Chinese, Japanese, Korean and Hindi. See the <a class="text-link" href="/languages.html">full language list</a>.</p>
+          <p>AvaNevis transcribes 39 languages on your computer. Parakeet v3 detects 25 European languages automatically. Optional Qwen3-ASR offers 30 language choices plus Auto-detect, including Persian (Farsi), Arabic, Chinese, Japanese, Korean and Hindi. Speaker labels work with Parakeet v3 only. See the <a class="text-link" href="/languages.html">full language list</a>.</p>
         </details>
         <details>
           <summary>Can I get summaries and answers in another language?</summary>

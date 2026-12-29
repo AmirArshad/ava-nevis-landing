@@ -110,24 +110,24 @@
             <th scope="row">Parakeet v3<br><code>parakeet-tdt-0.6b-v3</code></th>
             <td data-label="Format">ONNX <code>int8</code> / <code>fp32</code>, MLX <code>bfloat16</code></td>
             <td data-label="Download">666.7 MB CPU (+ 2.3 MB VAD)</td>
-            <td data-label="Runtime and hardware">Default engine. Bundled CPU runtime on Windows and Linux, optional NVIDIA CUDA 13, bundled Metal (<code>parakeet-mlx 0.8.1</code>) on Apple Silicon.</td>
+            <td data-label="Runtime and hardware">Default engine. Bundled CPU runtime on Windows and Linux, optional NVIDIA CUDA 13, bundled Metal (<code>parakeet-mlx 0.8.2</code>) on Apple Silicon.</td>
           </tr>
           <tr>
             <th scope="row">Qwen3-ASR 0.6B<br><code>qwen3-asr-0.6b</code></th>
             <td data-label="Format">GGUF <code>Q8_0</code></td>
             <td data-label="Download">1.01 GB</td>
-            <td data-label="Runtime and hardware">Optional via CrispASR <code>v0.8.60</code>. Built for CPUs and 8 GB RAM machines (automatic AVX2 or legacy non-AVX2 CPU binary), NVIDIA CUDA 13 or Apple Silicon Metal.</td>
+            <td data-label="Runtime and hardware">Optional via CrispASR <code>v0.8.61</code>. Built for CPUs and 8 GB RAM machines (automatic AVX2 or legacy non-AVX2 CPU binary), NVIDIA CUDA 13 or Apple Silicon Metal.</td>
           </tr>
           <tr>
             <th scope="row">Qwen3-ASR 1.7B<br><code>qwen3-asr-1.7b</code></th>
             <td data-label="Format">GGUF <code>Q4_K</code></td>
             <td data-label="Download">1.61 GB</td>
-            <td data-label="Runtime and hardware">Optional via CrispASR <code>v0.8.60</code>. Recommended for NVIDIA CUDA 13 GPUs, Apple Silicon Macs or 16 GB+ RAM desktops. Gated on 8 GB RAM hosts.</td>
+            <td data-label="Runtime and hardware">Optional via CrispASR <code>v0.8.61</code>. Recommended for NVIDIA CUDA 13 GPUs, Apple Silicon Macs or 16 GB+ RAM desktops. Gated on 8 GB RAM hosts.</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="model-note">Qwen3-ASR also supports an optional local custom vocabulary (up to 1,000 characters, saved only on your device) and bidirectional RTL/LTR transcript rendering for mixed Persian or Arabic and English lines.</p>
+    <p class="model-note">Speaker identification works with Parakeet v3 only. Qwen3-ASR supports an optional local custom vocabulary (up to 1,000 characters, saved only on your device) and bidirectional RTL/LTR transcript rendering for mixed Persian or Arabic and English lines.</p>
 
     <h2 id="languages">Supported languages</h2>
     <p>Together, the two engines transcribe 39 languages.</p>
@@ -147,10 +147,10 @@
     </div>
 
     <h2 id="speaker-model">Speaker identification</h2>
-    <p>Optional speaker identification uses <strong>Speakrs 0.8.1</strong> on your device. It runs on CoreML on Apple Silicon and directly on the NVIDIA driver on Windows (driver 527.41 or newer) and Linux (driver 525.60.13 or newer). Rename a speaker once to update every turn from that voice.</p>
+    <p>Optional speaker identification uses <strong>Speakrs 0.8.1</strong> on your device. It works with Parakeet v3. Speaker labels are not available for recordings transcribed with Qwen3-ASR. It runs on CoreML on Apple Silicon and directly on the NVIDIA driver on Windows (driver 527.41 or newer) and Linux (driver 525.60.13 or newer). Rename a speaker once to update every turn from that voice.</p>
 
     <h2 id="summary-models">Summaries &amp; Chat models</h2>
-    <p>The optional Summaries &amp; Chat add-on runs 7 curated GGUF models on <code>llama.cpp b13171</code> with a 32,768-token context window, using CUDA 13.5 on Windows and Linux or Metal on Apple Silicon. AvaNevis loads one local language model at a time and checks available memory before setup.</p>
+    <p>The optional Summaries &amp; Chat add-on runs 7 curated GGUF models on <code>llama.cpp b13368</code> with a 32,768-token context window, using CUDA 13.5 on Windows and Linux or Metal on Apple Silicon. AvaNevis loads one local language model at a time and checks available memory before setup.</p>
     <p>Summaries and Chat answers are written by AI. Every model can get things wrong, and quality varies by language. Check important details against the recording.</p>
 
     <div class="table-scroll">

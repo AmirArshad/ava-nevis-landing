@@ -2,7 +2,7 @@
 
 > AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux. Transcribe and summarise meetings on your own computer. AvaNevis keeps audio and transcripts on your device and collects no telemetry.
 
-AvaNevis v0.5.5 records your microphone and desktop on separate tracks without a meeting bot. Parakeet v3 transcribes offline in 25 European languages, and optional Qwen3-ASR covers 52 languages and dialects including Persian (Farsi) with legacy CPU safety, local custom vocabulary and bidirectional RTL/LTR transcripts. Optional Speakrs 0.8.1 groups speech by voice on your computer.
+AvaNevis v0.5.5 records your microphone and desktop on separate tracks without a meeting bot. Parakeet v3 transcribes offline in 25 European languages, and optional Qwen3-ASR covers 52 languages and dialects including Persian (Farsi) with legacy CPU safety, local custom vocabulary and bidirectional RTL/LTR transcripts. Optional Speakrs 0.8.1 groups the speech in Parakeet v3 transcripts by voice on your computer.
 
 With Summaries & Chat, choose from 7 local language models for structured summaries and questions across recordings. A summary is written in the language of the recording or in one of 40 languages you choose, and Chat answers in the language of your question. Check answers against verified transcript citations. Both add-ons require compatible hardware and separate downloads.
 
@@ -28,7 +28,7 @@ Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is 
 - [Setup and hardware requirements](https://avanevis.com/setup.html): operating systems, GPU drivers, Parakeet v3, optional Qwen3-ASR, 7 local models, upgrades to v0.5.5 and exports.
 - [First launch](https://avanevis.com/setup.html#first-launch): guided setup for your languages, transcription, your microphone and optional add-ons.
 - [History](https://avanevis.com/setup.html#history): playback, speaker colours, Recently Deleted and Needs attention.
-- [Upgrading](https://avanevis.com/setup.html#upgrade): in-app or package upgrades keep your library, current models need no Repair, and older installs link to legacy migration notes.
+- [Upgrading](https://avanevis.com/setup.html#upgrade): in-app or package upgrades keep your library, one Repair for the parts with a newer runtime, and older installs link to legacy migration notes.
 - [All v0.5.5 downloads](https://avanevis.com/#download): every installer. On Windows and Linux, setup asks before downloading Parakeet v3 (666.7 MB) and the voice activity detector (2.3 MB), or optional Qwen3-ASR.
 
 ## Features
@@ -36,7 +36,7 @@ Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is 
 - [How it works](https://avanevis.com/#how-it-works): follow a cited answer back to the sample transcript.
 - [Record](https://avanevis.com/#record): record microphone and desktop audio on separate tracks, mix them on stop, and mute either track live. Record audio only if transcription isn’t set up yet.
 - [Transcribe](https://avanevis.com/#transcribe): Parakeet v3 (25 European languages) or optional Qwen3-ASR (52 languages and dialects including Persian) on your device.
-- [Speakers](https://avanevis.com/#speakers): speaker identification with names you can change.
+- [Speakers](https://avanevis.com/#speakers): speaker identification for Parakeet v3 transcripts, with names you can change.
 - [Summaries](https://avanevis.com/#summaries): summary formats, 40 summary languages and hardware requirements by model.
 - [Search and export](https://avanevis.com/#find): full-text search across transcripts, export in five formats.
 - [Chat](https://avanevis.com/#chat): ask across all recordings or a single recording in your own language, with saved local threads, on-demand model loading and verified citations.

@@ -168,7 +168,7 @@ test('all 16 sections and the animation slots exist', async () => {
   }
   const heroSlot = html.match(/<div id="hero-animation"[^>]*>[\s\S]*?<\/figure>\s*<\/div>/)?.[0] || '';
   assert.ok(heroSlot.includes('Sample transcript from AvaNevis'), 'hero caption is present');
-  assert.ok(heroSlot.includes('That sounds good.') && heroSlot.includes('Speaker 2'), 'hero includes accessible transcript text');
+  assert.ok(heroSlot.includes('share a short summary before our next meeting.') && heroSlot.includes('Robin'), 'hero includes accessible transcript text');
   for (const capture of [
     'assets/hero-history-desktop.png', 'assets/hero-history-mobile.png',
     'assets/record-panel-desktop.png', 'assets/record-panel-mobile.png',
@@ -687,10 +687,12 @@ test('Project planning outputs have visible fallback headings and transcript lin
     assert.match(body, /<h3>.+<\/h3>/);
     assert.doesNotMatch(body, /\bhidden\b/);
   }
-  assert.match(panels[1][2], /Speaker 1 → Alex/);
-  assert.equal((panels[2][2].match(/href="#turn-/g) || []).length, 3);
+  assert.match(panels[1][2], /Speaker 2 → Alex[\s\S]*Speaker 1 → Robin/);
+  // Times in an app summary are plain text. Only Chat citations are links.
+  assert.equal((panels[2][2].match(/\d\d:\d\d/g) || []).length, 4);
+  assert.doesNotMatch(panels[2][2], /href=/);
   assert.match(panels[3][2], /href="#turn-feedback">\[Project planning, 00:32\]/);
-  assert.match(panels[0][2], /id="turn-feedback".*00:32.*Speaker 2/);
+  assert.match(panels[0][2], /id="turn-feedback".*00:32.*Robin/);
 });
 
 test('0.5.5 describes local processing and the active model tiers', async () => {
@@ -727,9 +729,9 @@ test('v0.5.5 setup and upgrade steps are on setup.html and in llms-full.txt', as
   for (const id of ['requirements', 'install', 'first-launch', 'transcription', 'speakers', 'models', 'history', 'upgrade', 'exports']) {
     assert.ok(setup.includes(`id="${id}"`), `setup.html has #${id}`);
   }
-  for (const text of ['Record audio only', 'llama.cpp b13171', 'CUDA 13', '666.7 MB',
+  for (const text of ['Record audio only', 'llama.cpp b13368', 'CUDA 13', '666.7 MB',
     '527.41', '525.60.13', '580.00', '580.65.06',
-    'v0.5.1 upgrade notes']) {
+    'v0.5.1 upgrade notes', '656 MB', 'need no Repair. Until you repair']) {
     assert.ok(plain(setup).includes(text) && full.includes(text), text);
   }
   for (const stale of ['670.6 MB', '1.4 GB', '1.6 GB']) {
