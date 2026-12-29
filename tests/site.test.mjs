@@ -77,13 +77,13 @@ test('required assets exist and are valid images', async () => {
     'assets/logo-1024.png': { width: 1024, height: 1024 },
     'assets/logo-256.png': { width: 256, height: 256 },
     'assets/og-image.png': { width: 1200, height: 630 },
-    'assets/hero-history-desktop.png': { width: 1328, height: 1402 },
+    'assets/hero-history-desktop.png': { width: 1328, height: 1096 },
     'assets/hero-history-mobile.png': { width: 1168, height: 1030 },
-    'assets/record-panel-desktop.png': { width: 1328, height: 1402 },
+    'assets/record-panel-desktop.png': { width: 1328, height: 1096 },
     'assets/record-panel-mobile.png': { width: 1168, height: 1030 },
-    'assets/summary-panel-desktop.png': { width: 1328, height: 1402 },
+    'assets/summary-panel-desktop.png': { width: 1328, height: 1096 },
     'assets/summary-panel-mobile.png': { width: 1168, height: 1030 },
-    'assets/chat-hero-desktop.png': { width: 1328, height: 1402 },
+    'assets/chat-hero-desktop.png': { width: 1328, height: 1096 },
     'assets/chat-hero-mobile.png': { width: 1168, height: 1030 }
   };
   for (const [rel, expected] of Object.entries(pngs)) {
