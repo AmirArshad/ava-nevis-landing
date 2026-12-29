@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offline meeting and audio transcription | AvaNevis</title>
-<meta name="description" content="Free offline audio transcriber for Windows, macOS and Linux. Record meetings, transcribe audio and use optional local AI for summaries and chat.">
+<title>Offline audio, video and meeting transcription | AvaNevis</title>
+<meta name="description" content="Free offline audio and video transcriber for Windows, macOS and Linux. Record meetings, import files and use optional local AI for summaries and chat.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://avanevis.com/">
 <link rel="describedby" type="text/markdown" href="https://avanevis.com/llms.txt">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="AvaNevis">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Transcribe audio on your own computer.">
-<meta property="og:description" content="Record audio or import a file. AvaNevis gives you a timestamped transcript on your device. Free and open source.">
+<meta property="og:description" content="Record audio or import an audio or video file. AvaNevis gives you a timestamped transcript on your device. Free and open source.">
 <meta property="og:image" content="https://avanevis.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://avanevis.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Transcribe audio on your own computer.">
-<meta name="twitter:description" content="Record audio or import a file. AvaNevis gives you a timestamped transcript on your device. Free and open source.">
+<meta name="twitter:description" content="Record audio or import an audio or video file. AvaNevis gives you a timestamped transcript on your device. Free and open source.">
 <meta name="twitter:image" content="https://avanevis.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="AvaNevis History view showing the Project planning transcript. Transcribe audio on your own computer.">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -42,14 +42,14 @@
       "name": "AvaNevis",
       "url": "https://avanevis.com/",
       "inLanguage": "en-GB",
-      "description": "Free offline audio transcriber for Windows, macOS and Linux. Record meetings, transcribe audio and use optional local AI for summaries and chat."
+      "description": "Free offline audio and video transcriber for Windows, macOS and Linux. Record meetings, import files and use optional local AI for summaries and chat."
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://avanevis.com/#app",
       "name": "AvaNevis",
       "applicationCategory": "MultimediaApplication",
-      "applicationSubCategory": "Audio transcription",
+      "applicationSubCategory": "Audio and video transcription",
       "operatingSystem": ["Windows 10 x64", "Windows 11 x64", "macOS 15 and later on Apple Silicon", "Linux x86_64"],
       "softwareVersion": "0.5.5",
       "datePublished": "2026-12-02",
@@ -61,7 +61,7 @@
       "releaseNotes": "https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.5",
       "codeRepository": "https://github.com/AmirArshad/ava-nevis",
       "screenshot": "https://avanevis.com/assets/hero-history-desktop.png",
-      "description": "Free offline audio transcriber for Windows, macOS and Linux. Record meetings, transcribe audio and use optional local AI for summaries and chat.",
+      "description": "Free offline audio and video transcriber for Windows, macOS and Linux. Record meetings, import files and use optional local AI for summaries and chat.",
       "featureList": "0.5.5: guided setup that asks which languages you record in and suggests the transcription engine that fits, dual-track recording with independent mute, audio-only recording before transcription setup, WAV/MP3/Opus/M4A import and the first audio track of MP4/MOV/M4V/MKV/WebM/AVI videos, Recently Deleted with restore for 30 days, Parakeet v3 (parakeet-tdt-0.6b-v3, automatic detection across 25 European languages) and optional Qwen3-ASR (0.6B Q8_0 and 1.7B Q4_K via CrispASR v0.8.61, 52 languages and dialects including Persian/Farsi, legacy non-AVX2 CPU safety, optional local custom vocabulary and bidirectional RTL/LTR transcripts), bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal on Apple Silicon, Speakrs 0.8.1 speaker identification for Parakeet v3 transcripts, Summaries & Chat with 7 local models, summaries in the language of the recording or one of 40 languages, Chat answers in the language of the question and verified citations, full-text search, Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
       "author": {"@id": "https://avanevis.com/#org"}
@@ -79,8 +79,13 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can I transcribe a file I already have?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Import a WAV, MP3, Opus or M4A file to transcribe it locally. You can also import an MP4, MOV, M4V, MKV, WebM or AVI video. AvaNevis imports its first audio track and leaves the video unchanged."}
+          "name": "Can I transcribe an audio file I already have?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Import a WAV, MP3, Opus or M4A file."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I transcribe a video?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Import an MP4, MOV, M4V, MKV, WebM or AVI file. AvaNevis transcribes its first audio track on your computer and leaves the video unchanged. It cannot open a video from a link."}
         },
         {
           "@type": "Question",
@@ -175,7 +180,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>Transcribe audio on your own computer.</h1>
-        <p class="hero-sub">Record meetings or import audio. Summarise transcripts and chat with your recordings using a local AI, with citations you can check.</p>
+        <p class="hero-sub">Record meetings or import audio and video files. Summarise transcripts and chat with your recordings using a local AI, with citations you can check.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" id="hero-download" href="#download" data-download-cta>Choose a desktop download</a>
           <p class="download-note" data-download-note>v0.5.5 · Windows, macOS and Linux</p>
@@ -222,13 +227,13 @@
         </figure>
       </div>
     </div>
-    <div class="wrap"><p class="compatibility">Record Zoom, Google Meet, Microsoft Teams, Discord, Slack and browser audio without a bot. Import WAV, MP3, Opus or M4A audio, or the audio of a video.</p></div>
+    <div class="wrap"><p class="compatibility">Record Zoom, Google Meet, Microsoft Teams, Discord, Slack and browser audio without a bot. Transcribe audio and video files such as MP3, WAV, MP4 and MOV.</p></div>
   </section>
 
   <section class="section privacy-brief" id="privacy">
     <div class="wrap privacy-compact" data-motion-copy>
       <h2>Your recordings stay on your computer.</h2>
-      <p class="privacy-lead">Audio, transcripts and summaries stay on your computer with no account or telemetry. Setup downloads only the models you choose, and Direct builds check GitHub Releases for updates unless you turn that off.</p>
+      <p class="privacy-lead">No account, telemetry or audio uploads. Setup downloads only the models you choose, and you can turn off the update check on GitHub.</p>
       <a class="text-link" href="/privacy.html#recording-storage">Read the privacy policy</a>
     </div>
   </section>
@@ -326,7 +331,7 @@
     <div class="wrap">
       <div class="section-head" data-motion-copy>
         <h2>Download AvaNevis v0.5.5</h2>
-        <p>Choose the installer for your operating system.</p>
+        <p>Setup asks before downloading Parakeet v3 or optional Qwen3-ASR.</p>
         <nav class="platform-links" aria-label="Download platforms">
           <a class="text-link" href="#download-windows">Windows</a>
           <a class="text-link" href="#download-macos">macOS</a>
@@ -337,7 +342,7 @@
         <article class="ledger-os" id="download-windows">
           <div class="ledger-os-head">
             <h3>Windows</h3>
-            <p>Windows 10 and 11, x64. SmartScreen may warn because the installer is unsigned. Setup asks before downloading Parakeet v3 (666.7 MB) and voice activity detector (2.3 MB), or optional Qwen3-ASR. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.5">Install guide</a></p>
+            <p>Windows 10 and 11, x64. SmartScreen may warn because the installer is unsigned. Parakeet v3 is a 666.7 MB download, plus 2.3 MB for voice detection. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.5">Install guide</a></p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
@@ -358,7 +363,7 @@
         <article class="ledger-os" id="download-macos">
           <div class="ledger-os-head">
             <h3>macOS</h3>
-            <p>macOS 15 and later, Apple Silicon. Developer ID signed and Apple notarized. Updates happen in the app. Metal runtime included; setup asks before downloading Parakeet v3 or optional Qwen3-ASR. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.5/docs/guides/MACOS_INSTALLATION.md">Install guide</a></p>
+            <p>macOS 15 and later, Apple Silicon. Developer ID signed and Apple notarized. Updates happen in the app. Metal runtime included. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.5/docs/guides/MACOS_INSTALLATION.md">Install guide</a></p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
@@ -379,7 +384,7 @@
         <article class="ledger-os" id="download-linux">
           <div class="ledger-os-head">
             <h3>Linux</h3>
-            <p>x86_64. Linux Core Beta supports CachyOS and Omarchy 4 (Hyprland, Wayland, PipeWire); other distributions are experimental. Setup asks before downloading Parakeet v3 (666.7 MB) and voice activity detector (2.3 MB), or optional Qwen3-ASR. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.5/docs/guides/LINUX_EXPERIMENTAL.md">Install guide</a></p>
+            <p>x86_64. Linux Core Beta supports CachyOS and Omarchy 4 (Hyprland, Wayland, PipeWire); other distributions are experimental. Parakeet v3 is a 666.7 MB download, plus 2.3 MB for voice detection. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.5/docs/guides/LINUX_EXPERIMENTAL.md">Install guide</a></p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
@@ -460,8 +465,12 @@
       </div>
       <div class="faq-list">
         <details>
-          <summary>Can I transcribe a file I already have?</summary>
-          <p>Yes. Import a WAV, MP3, Opus or M4A file to transcribe it locally. You can also import an MP4, MOV, M4V, MKV, WebM or AVI video. AvaNevis imports its first audio track and leaves the video unchanged.</p>
+          <summary>Can I transcribe an audio file I already have?</summary>
+          <p>Yes. Import a WAV, MP3, Opus or M4A file.</p>
+        </details>
+        <details>
+          <summary>Can I transcribe a video?</summary>
+          <p>Yes. Import an MP4, MOV, M4V, MKV, WebM or AVI file. AvaNevis transcribes its first audio track on your computer and leaves the video unchanged. It cannot open a video from a link.</p>
         </details>
         <details>
           <summary>Does AvaNevis upload my audio?</summary>

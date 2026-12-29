@@ -1,8 +1,8 @@
 # AvaNevis
 
-> AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux.
+> AvaNevis is a free, open-source audio recorder and local transcriber for meetings, audio files and videos on Windows, macOS and Linux.
 
-## Transcribe and summarise meetings on your own computer.
+## Transcribe and summarise meetings, audio files and videos on your own computer
 
 AvaNevis records your microphone and desktop on separate tracks and transcribes the audio offline. Use local AI to ask questions across recordings and check answers against verified transcript citations.
 
@@ -37,7 +37,7 @@ A deleted recording moves to Recently Deleted. You can restore it for 30 days, a
 
 In “Project planning”, Robin promises to collect feedback. Select the citation in the Chat answer to check their words.
 
-1. Record or import. Record a call or add an audio file to your library.
+1. Record or import. Record a call or import an audio or video file.
 2. Transcribe. AvaNevis timestamps each passage. At 00:32, Robin mentions feedback.
 3. Search. Search for “feedback” to find that passage without installing an add-on.
 4. Export. Save a transcript as text or subtitles, or export your library.
@@ -54,9 +54,9 @@ If transcription isn’t set up yet, choose Record audio only when you start. Af
 
 ## Transcribe 39 languages on your computer
 
-Together, Parakeet v3 (25 European languages) and optional Qwen3-ASR (30 languages, plus 22 Chinese dialects with Auto-detect) transcribe 39 languages on your computer. Guided setup asks which languages you record in and suggests Parakeet v3, Qwen3-ASR or both. Full lists: [Languages](https://avanevis.com/languages.html).
+Parakeet v3 (parakeet-tdt-0.6b-v3) detects 25 European languages automatically. Optional Qwen3-ASR (0.6B Q8_0 or 1.7B Q4_K via CrispASR v0.8.61) covers 52 languages and dialects: 30 language choices, including Persian (Farsi), plus 22 Chinese dialects with Auto-detect. Together they transcribe 39 languages. Guided setup asks which languages you record in and suggests Parakeet v3, Qwen3-ASR or both.
 
-AvaNevis v0.5.5 includes Parakeet v3 (parakeet-tdt-0.6b-v3) for automatic detection across 25 European languages and optional Qwen3-ASR (0.6B Q8_0 at 1.01 GB or 1.7B Q4_K at 1.61 GB via CrispASR v0.8.61) for 52 languages and dialects including Persian (Farsi), with 30 language choices plus Auto-detect, optional local custom vocabulary and bidirectional RTL/LTR transcripts. Speaker labels work with Parakeet v3 only. Cancel and Retry are dependable for Parakeet v3 and Qwen3-ASR, including multi-hour recordings. Full model catalog, language lists and benchmarks: [Local models, languages and benchmarks](https://avanevis.com/models.html).
+Qwen3-ASR supports an optional local custom vocabulary and transcripts that mix right-to-left and left-to-right text. Speaker labels work with Parakeet v3 only. Model catalogue and benchmarks: [Local models, languages and benchmarks](https://avanevis.com/models.html).
 
 On Windows and Linux, Parakeet v3 starts with the included CPU runtime (int8) with optional NVIDIA CUDA 13 (fp32), and Qwen3-ASR selects AVX2 or a legacy non-AVX2 CPU binary automatically or uses NVIDIA CUDA 13.
 
@@ -66,7 +66,7 @@ Measured Persian CPU accuracy on 32 public Google FLEURS fa_ir clips (405.18 s, 
 
 ## Name a speaker once
 
-The optional Speakrs 0.8.1 add-on groups the speech in a Parakeet v3 transcript by voice on your computer. Speaker labels are not available for recordings transcribed with Qwen3-ASR. It keeps the first word of each turn and short words inside another speaker’s turn. Select the number of speakers above the transcript to name each voice, with a short voice sample to help. One name updates every passage from that speaker.
+The optional Speakrs 0.8.1 add-on groups the speech in a Parakeet v3 transcript by voice on your computer. Speaker labels are not available for recordings transcribed with Qwen3-ASR. Select the number of speakers above the transcript to name each voice, with a short voice sample to help. One name updates every passage from that speaker.
 
 Speakrs uses CoreML on Apple Silicon. On Windows and Linux, you need an NVIDIA GPU (Turing or newer) and its driver for CUDA.
 
@@ -76,7 +76,7 @@ In the example, Speaker 2 becomes Alex at 00:00 and 01:04, and Speaker 1 becomes
 
 With the optional Summaries & Chat add-on, choose from 7 local language models to summarise your transcript. Ministral 3 14B, Qwen3.5 4B, Gemma 4 E4B and Qwen 3.8 27B are no longer offered for new installs; installed copies keep working and are marked as no longer recommended.
 
-The recording tag determines the format. For meetings, each topic, decision and action item gives the times to look up in the transcript. Long multi-speaker summaries measure text exactly and split to fit. Persian, Arabic and other right-to-left text reads correctly, including lines that mix it with English.
+The recording tag determines the format. For meetings, each topic, decision and action item gives the times to look up in the transcript. Persian, Arabic and other right-to-left text reads correctly, including lines that mix it with English.
 
 A summary is written in the language of the recording, or in one of 40 languages you choose in Settings or before the summary starts: every language AvaNevis can transcribe, plus Punjabi. When a summary may not be fully in the language you asked for, AvaNevis saves it with a note. Each model card states what the model’s maker says about languages: Qwen3.5 9B and the Gemma 4 models list many languages, and Inkling 2 Mini is best in English. The makers of Bonsai 2 9B, Bonsai 2.5 27B and Qwen 4 35B-A3B say nothing about languages other than English, so results in those may vary.
 
@@ -118,10 +118,8 @@ Portable ZIP64 Export includes audio, transcripts, summaries, speaker labels, Ch
 
 - Recent recordings on Home: Home lists running work first, then your ten latest recordings. Open one there to do everything you can do in History. When no other recording is open, a new recording or imported file opens by itself once its transcript is ready.
 - Playback: the transcript follows the audio, and you can step from passage to passage. Choose from five speeds between 0.75 and 2.
-- Speaker colours: six colours and a small mark beside each name help you tell speakers apart. From the seventh speaker on, the colours repeat.
-- Recording details: date, length, language, tag and models stand under the title. Select Transcript there to see the model and processor that wrote it, or Summary to see the summary’s model, style and language.
+- Recording details: select Transcript or Summary under the title to see which model wrote it.
 - Retry transcription: if a new transcript would replace speaker names or text you edited, AvaNevis asks first and offers to save a copy.
-- Recently Deleted: a deleted recording can be restored for 30 days with its transcript, names and summary. It still uses storage until it is deleted permanently. Choose Delete now to free the space sooner.
 - Needs attention: when AvaNevis cannot use something in your recordings folder, History lists it with the reason.
 - Typefaces: titles and transcripts use Cascadia Mono, and text in Arabic script uses Vazirmatn. Both are included in the app.
 
@@ -205,14 +203,6 @@ The MIT licence lets you read, modify and redistribute the AvaNevis code. You ca
 Full setup, hardware, model and upgrade reference: [Setup and hardware requirements](https://avanevis.com/setup.html).
 
 - [Operating systems and hardware requirements](https://avanevis.com/setup.html#requirements): Windows 10 and 11 (x64), macOS 15 or later (Apple Silicon) and Linux (x86_64; Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire; other distributions and desktops are experimental). No mobile app. CPU transcription works on Windows and Linux; on Apple Silicon, optional add-ons use Metal or CoreML; on Windows and Linux, CUDA 13 features (Parakeet GPU transcription and Summaries & Chat) require a Turing or newer NVIDIA GPU with driver 580.00 on Windows or 580.65.06 on Linux, while Speakrs speaker identification requires driver 527.41 on Windows or 525.60.13 on Linux.
-- [Installers and signing](https://avanevis.com/setup.html#install): Windows SmartScreen unsigned warning, Developer ID signed and Apple notarized macOS DMG, Linux AppImage, experimental `.deb` and `.pkg.tar.zst`, bundled runtime (no Python needed) and `ffmpeg 8.1.2` under GPLv3.
-- [First launch and recording controls](https://avanevis.com/setup.html#first-launch): guided setup that starts with your languages, explicit downloads, Downloads indicator, 15-second Test mic check, Record audio only, dual-track capture with independent Mute mic and Mute desktop, and crash recovery.
-- [Local transcription with Parakeet v3 and optional Qwen3-ASR](https://avanevis.com/setup.html#transcription): `parakeet-tdt-0.6b-v3` across 25 European languages, bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal (`parakeet-mlx 0.8.2`) on Apple Silicon. Optional Qwen3-ASR covers 52 languages and dialects including Persian (Farsi).
-- [Speaker identification](https://avanevis.com/setup.html#speakers): for Parakeet v3 transcripts, Speakrs 0.8.1 with CoreML on Apple Silicon and CUDA on Turing or newer NVIDIA GPUs.
-- [Summaries & Chat models](https://avanevis.com/setup.html#models): `llama.cpp b13368`, 7 local models across Compact, Balanced and High-Capability, Qwen4-35B-A3B shard and memory requirements, summary and Chat languages, meeting summary format and Chat controls.
-- [History, playback and deleted recordings](https://avanevis.com/setup.html#history): playback, speaker colours, recording details, Recently Deleted and Needs attention.
-- [Upgrading](https://avanevis.com/setup.html#upgrade): in-app or package upgrades keep your library, one Repair for the parts with a newer runtime, and older installs link to the v0.5.1 upgrade notes.
-- [Transcript and library exports](https://avanevis.com/setup.html#exports): Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export with SHA-256 manifest.
 
 ## Languages
 
@@ -220,14 +210,14 @@ Full reference: [Languages](https://avanevis.com/languages.html).
 
 - Parakeet v3 finds the spoken language on its own across 25 European languages: Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian.
 - Optional Qwen3-ASR offers 30 language choices plus Auto-detect: Persian (Farsi), English, Arabic, Cantonese, Chinese, Czech, Danish, Dutch, Filipino, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Macedonian, Malay, Polish, Portuguese, Romanian, Russian, Spanish, Swedish, Thai, Turkish and Vietnamese. Auto-detect also covers 22 Chinese dialects.
-- Summaries: 40 languages, which is every language AvaNevis can transcribe plus Punjabi.
-- Chat answers in the language of your question and can find passages in recordings in other languages.
-- Accuracy depends on the language, the model and the quality of the audio. See the [measured benchmarks](https://avanevis.com/models.html#benchmarks).
 
 ## Frequently asked questions
 
-Can I transcribe a file I already have?
-Yes. Import a WAV, MP3, Opus or M4A file to transcribe it locally. You can also import an MP4, MOV, M4V, MKV, WebM or AVI video. AvaNevis imports its first audio track and leaves the video unchanged.
+Can I transcribe an audio file I already have?
+Yes. Import a WAV, MP3, Opus or M4A file.
+
+Can I transcribe a video?
+Yes. Import an MP4, MOV, M4V, MKV, WebM or AVI file. AvaNevis transcribes its first audio track on your computer and leaves the video unchanged. It cannot open a video from a link.
 
 Does AvaNevis upload my audio?
 No. AvaNevis processes audio, transcripts and optional add-ons on your computer.
@@ -258,7 +248,7 @@ The recording moves to Recently Deleted with its transcript, summary and speaker
 
 ## Transcribe your first recording
 
-Download AvaNevis, install the transcription model and open an audio file.
+Download AvaNevis, install the transcription model and record or import an audio or video file.
 
 ## Comparisons
 

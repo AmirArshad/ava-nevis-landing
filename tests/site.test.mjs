@@ -449,7 +449,7 @@ test('privacy and setup pages have shared nav wrapper and link back to the home 
 
 test('SEO: titles, descriptions, canonicals and social cards', async () => {
   const pages = {
-    'index.html': { url: 'https://avanevis.com/', title: 'Offline meeting and audio transcription | AvaNevis' },
+    'index.html': { url: 'https://avanevis.com/', title: 'Offline audio, video and meeting transcription | AvaNevis' },
     'models.html': { url: 'https://avanevis.com/models.html', title: 'AvaNevis local models, languages and benchmarks' },
     'languages.html': { url: 'https://avanevis.com/languages.html', title: 'Transcription and summary languages | AvaNevis' },
     'setup.html': { url: 'https://avanevis.com/setup.html', title: 'AvaNevis setup and hardware requirements' },
@@ -698,9 +698,11 @@ test('Project planning outputs have visible fallback headings and transcript lin
 test('0.5.5 describes local processing and the active model tiers', async () => {
   const html = await read('index.html');
   const setup = await read('setup.html');
-  const table = setup.match(/<table class="model-table">([\s\S]*?)<\/table>/)[1];
-  assert.equal(new Set([...table.matchAll(/<code>(.*?)<\/code>/g)].map(m => m[1])).size, 7);
+  const models = await read('models.html');
+  const table = models.match(/<h2 id="summary-models">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/)[1];
+  assert.equal(new Set([...table.matchAll(/<th scope="row">.*?<code>(.*?)<\/code>/g)].map(m => m[1])).size, 7);
   assert.match(table, /Compact[\s\S]*Balanced[\s\S]*High-Capability.*qwen4-35b-a3b/);
+  assert.ok(setup.includes('href="/models.html#summary-models"'), 'setup links to the model table');
   for (const file of ['index.html', 'setup.html', 'llms-full.txt', 'privacy.html']) {
     const text = await read(file);
     assert.doesNotMatch(text, /Pyannote|Tokens you provide|token-free|without a token|bonsai-2-27b-q2-0|Parakeet v2/i);
