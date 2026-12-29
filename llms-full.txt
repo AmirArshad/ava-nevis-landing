@@ -191,6 +191,7 @@ The installers include the runtime, so you don’t need to install Python. AvaNe
 - Devices that you plug in or remove may not appear in the lists until you refresh them.
 - Speaker Identification does not run on recordings transcribed with Qwen3-ASR.
 - Speaker Identification can occasionally misplace a short word where one speaker stops and the next starts.
+- On Linux without the NVIDIA driver, the app is busy for about 25 seconds after each start.
 - On Linux, when a microphone disappears, the system may move the recording to another microphone without a message in the app.
 - On macOS, if the microphone stalls or switches to another device during a recording, the microphone runs ahead of the computer’s audio for the rest of that recording.
 
