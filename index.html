@@ -62,7 +62,7 @@
       "codeRepository": "https://github.com/AmirArshad/ava-nevis",
       "screenshot": "https://avanevis.com/assets/hero-history-desktop.png",
       "description": "Free offline audio and video transcriber for Windows, macOS and Linux. Record meetings, import files and use optional local AI for summaries and chat.",
-      "featureList": "0.5.6: guided setup that asks which languages you record in and picks the transcription model for each of 70 languages, dual-track recording with independent mute, audio-only recording before transcription setup, WAV/MP3/Opus/M4A import and the first audio track of MP4/MOV/M4V/MKV/WebM/AVI videos, Recently Deleted with restore for 30 days, Parakeet v3 (parakeet-tdt-0.6b-v3, automatic detection across 25 European languages), TinyASR (small models for 51 languages including Persian/Farsi, Arabic, Hindi, Japanese and Korean, on the processor) and Qwen3-ASR (0.6B Q8_0 and 1.7B Q4_K via CrispASR v0.8.61, for Chinese, Cantonese and Filipino, legacy non-AVX2 CPU safety and optional local custom vocabulary), Retranscribe in another language or with another model, bidirectional RTL/LTR transcripts, bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal on Apple Silicon, Speakrs 0.8.1 speaker identification for Parakeet v3 and TinyASR transcripts, Summaries & Chat with 7 local models, summaries in the language of the recording or one of 40 languages, Chat answers in the language of the question and verified citations, full-text search, Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export",
+      "featureList": "0.5.6: guided setup that asks which languages you record in and picks the transcription model for each of 70 languages, dual-track recording with independent mute, audio-only recording before transcription setup, WAV/MP3/Opus/M4A import and the first audio track of MP4/MOV/M4V/MKV/WebM/AVI videos, Recently Deleted with restore for 30 days, Parakeet v3 (parakeet-tdt-0.6b-v3, first choice for 16 European languages, automatic detection across 25 European languages), TinyASR (small models for 51 languages including Persian/Farsi, Arabic, Hindi, Japanese and Korean, on the processor) and Qwen3-ASR (0.6B Q8_0 and 1.7B Q4_K via CrispASR v0.8.61, for Chinese, Cantonese and Filipino, legacy non-AVX2 CPU safety and optional local custom vocabulary), Retranscribe in another language or with another model, bidirectional RTL/LTR transcripts, bundled int8 CPU and optional CUDA 13 fp32 on Windows and Linux, bundled Metal on Apple Silicon, Speakrs 0.8.1 speaker identification for Parakeet v3 and TinyASR transcripts, Summaries & Chat with 7 local models, summaries in the language of the recording or one of 40 languages, Chat answers in the language of the question and verified citations, full-text search, Markdown, plain text, JSON, SRT, VTT and Portable ZIP64 Export",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
       "author": {"@id": "https://avanevis.com/#org"}
     },
@@ -110,7 +110,7 @@
         {
           "@type": "Question",
           "name": "Do I need a GPU?",
-          "acceptedAnswer": {"@type": "Answer", "text": "No for transcription on Windows and Linux, which includes a CPU runtime. Optional Summaries & Chat and Windows or Linux speaker identification require a compatible NVIDIA GPU or Apple Silicon."}
+          "acceptedAnswer": {"@type": "Answer", "text": "No for transcription. Optional Summaries & Chat and speaker identification need a compatible NVIDIA GPU on Windows and Linux, or a Mac with Apple Silicon."}
         },
         {
           "@type": "Question",
@@ -120,7 +120,7 @@
         {
           "@type": "Question",
           "name": "Can I run TinyASR on Windows, macOS or Linux?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Yes. AvaNevis includes the program that runs TinyASR and picks the model for 51 languages, such as Persian, Arabic, Hindi and Japanese. It needs no graphics card. TinyASR is made by its own developers, not by AvaNevis."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. AvaNevis includes the program that runs TinyASR and picks it for 51 languages, such as Persian, Arabic, Hindi and Japanese. It needs no graphics card. TinyASR is made by its own developers, not by AvaNevis."}
         },
         {
           "@type": "Question",
@@ -302,7 +302,7 @@
           <div id="speakers-animation" data-anim="speakers">
             <span class="flow-number" aria-hidden="true">03</span>
             <h3>Speakers</h3>
-            <p>Optional Speakrs 0.8.1 groups the voices in a transcript on your computer and gives them colours. Rename once to update all.</p>
+            <p>Optional Speakrs 0.8.1 labels the voices in Parakeet v3 and TinyASR transcripts on your computer. Rename a speaker once to update every passage.</p>
           </div>
         </li>
         <li id="summaries">
@@ -334,7 +334,7 @@
     <div class="wrap">
       <div class="section-head" data-motion-copy>
         <h2>Download AvaNevis v0.5.6</h2>
-        <p>Setup asks before it downloads a transcription model.</p>
+        <p>Setup asks before it downloads the models for your languages. See <a class="text-link" href="/models.html#transcription-models">model sizes</a>.</p>
         <nav class="platform-links" aria-label="Download platforms">
           <a class="text-link" href="#download-windows">Windows</a>
           <a class="text-link" href="#download-macos">macOS</a>
@@ -345,7 +345,7 @@
         <article class="ledger-os" id="download-windows">
           <div class="ledger-os-head">
             <h3>Windows</h3>
-            <p>Windows 10 and 11, x64. SmartScreen may warn because the installer is unsigned. Parakeet v3 is a 666.7 MB download, plus 2.3 MB for voice detection. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.6">Install guide</a></p>
+            <p>Windows 10 and 11, x64. SmartScreen may warn because the installer is unsigned. For English, Parakeet v3 is a 666.7 MB download, plus 2.3 MB for voice detection. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.6">Install guide</a></p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
@@ -387,7 +387,7 @@
         <article class="ledger-os" id="download-linux">
           <div class="ledger-os-head">
             <h3>Linux</h3>
-            <p>x86_64. Linux Core Beta supports CachyOS and Omarchy 4 (Hyprland, Wayland, PipeWire); other distributions are experimental. Parakeet v3 is a 666.7 MB download, plus 2.3 MB for voice detection. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.6/docs/guides/LINUX_EXPERIMENTAL.md">Install guide</a></p>
+            <p>x86_64. Linux Core Beta supports CachyOS and Omarchy 4 (Hyprland, Wayland, PipeWire); other distributions are experimental. For English, Parakeet v3 is a 666.7 MB download, plus 2.3 MB for voice detection. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.6/docs/guides/LINUX_EXPERIMENTAL.md">Install guide</a></p>
           </div>
           <div class="ledger-asset">
             <div class="ledger-asset-info">
@@ -493,7 +493,7 @@
         </details>
         <details>
           <summary>Do I need a GPU?</summary>
-          <p>No for transcription on Windows and Linux, which includes a CPU runtime. Optional Summaries &amp; Chat and Windows or Linux speaker identification require a compatible NVIDIA GPU or Apple Silicon.</p>
+          <p>No for transcription. Optional Summaries &amp; Chat and speaker identification need a compatible NVIDIA GPU on Windows and Linux, or a Mac with Apple Silicon.</p>
         </details>
         <details>
           <summary>Which languages can I transcribe?</summary>
@@ -501,7 +501,7 @@
         </details>
         <details>
           <summary>Can I run TinyASR on Windows, macOS or Linux?</summary>
-          <p>Yes. AvaNevis includes the program that runs TinyASR and picks the model for 51 languages, such as Persian, Arabic, Hindi and Japanese. It needs no graphics card. TinyASR is made by its own developers, not by AvaNevis.</p>
+          <p>Yes. AvaNevis includes the program that runs TinyASR and picks it for 51 languages, such as Persian, Arabic, Hindi and Japanese. It needs no graphics card. TinyASR is made by its own developers, not by AvaNevis.</p>
         </details>
         <details>
           <summary>Can I get summaries and answers in another language?</summary>

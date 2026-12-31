@@ -128,9 +128,9 @@
     <h2 id="transcription">Local transcription with Parakeet v3, TinyASR and Qwen3-ASR</h2>
     <p>AvaNevis picks the model for each of your <a class="text-link" href="/languages.html">languages</a>. See <a class="text-link" href="/models.html">models and benchmarks</a> for all sizes. Quiet speech is made louder for the transcription only, so your recording does not change.</p>
     <ul>
-      <li><strong>First-time downloads on Windows and Linux:</strong> Parakeet v3 (666.7 MB) with the voice activity detector (2.3 MB), TinyASR (from 38 MB) or Qwen3-ASR (from 1.01 GB). The first model also brings a 5.8 MB language check, which the TinyASR size includes.</li>
-      <li><strong>Windows and Linux runtimes:</strong> Parakeet v3 starts with the bundled CPU runtime (int8), with optional NVIDIA CUDA 13 (fp32). Qwen3-ASR selects AVX2 or a legacy non-AVX2 CPU binary automatically, or uses NVIDIA CUDA 13. TinyASR runs on the CPU.</li>
-      <li><strong>macOS runtime:</strong> on Apple Silicon, Parakeet v3 uses the bundled Metal runtime (<code>parakeet-mlx 0.8.2</code>) and Qwen3-ASR uses CrispASR Metal. TinyASR runs on the processor.</li>
+      <li><strong>First-time downloads:</strong> TinyASR starts at 38 MB and Qwen3-ASR at 1.01 GB. On Windows and Linux, Parakeet v3 is 666.7 MB, plus 2.3 MB for voice detection. The first model also brings a 5.8 MB language check, which the TinyASR size includes.</li>
+      <li><strong>Windows and Linux runtimes:</strong> Parakeet v3 starts with the bundled CPU runtime (int8), with optional NVIDIA CUDA 13 (fp32). Qwen3-ASR selects AVX2 or a legacy non-AVX2 CPU binary automatically, or uses NVIDIA CUDA 13. TinyASR runs on the CPU, also on a Mac.</li>
+      <li><strong>macOS runtime:</strong> on Apple Silicon, Parakeet v3 uses the bundled Metal runtime (<code>parakeet-mlx 0.8.2</code>) and Qwen3-ASR uses CrispASR Metal.</li>
     </ul>
 
     <h2 id="speakers">Speaker identification</h2>
@@ -171,7 +171,7 @@
 
     <h2 id="upgrade">Upgrading</h2>
     <p>AvaNevis keeps your recordings, transcripts, summaries, Chat threads, tags and speaker names when you upgrade. Update in the app on Windows, macOS or Linux AppImage, install over the top, or run the upgrade command for your Linux <code>pacman</code> or <code>.deb</code> package.</p>
-    <p>From v0.5.5, you need no Repair. After the update, the <strong>Update your models</strong> window can list better models for your languages, the 5.8 MB language check and old models that nothing uses any more, with their sizes. Nothing downloads until you choose it, and your old model stays until the new one is ready.</p>
+    <p>From v0.5.5, you need no Repair. After the update, the <strong>Update your models</strong> window can list better models for your languages, the 5.8 MB language check and unused models, with their sizes. Nothing downloads until you choose it, and your old model stays until the new one is ready.</p>
     <ul>
       <li><strong>Upgrading from v0.5.4 or earlier:</strong> the same window lists the parts that need a Repair. The <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.6/docs/releases/v0.5.5.md#select-repair-once-after-the-update" target="_blank" rel="noopener">v0.5.5 release notes</a> give the sizes.</li>
       <li><strong>Garbled transcripts from v0.5.1 to v0.5.3:</strong> on some x64 CPUs on Windows and Linux, Parakeet v3 could write garbled or empty text. Open the recording and select <strong>Retranscribe</strong>.</li>
