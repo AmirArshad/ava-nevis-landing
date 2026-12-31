@@ -114,21 +114,21 @@
           </tr>
           <tr>
             <th scope="row">TinyASR</th>
-            <td data-label="Format"><code>INT4</code></td>
-            <td data-label="Download">38 to 47 MB for the first model with the 5.8 MB language check, 30 to 40 MB for each further one</td>
-            <td data-label="Runtime and hardware">Bundled. Runs on the processor on Windows, macOS and Linux.</td>
+            <td data-label="Format"><code>int4</code></td>
+            <td data-label="Download">38 to 47 MB for the first model, 30 to 40 MB for each extra one</td>
+            <td data-label="Runtime and hardware">Bundled CPU runtime on Windows, macOS and Linux.</td>
           </tr>
           <tr>
             <th scope="row">Qwen3-ASR 0.6B<br><code>qwen3-asr-0.6b</code></th>
             <td data-label="Format">GGUF <code>Q8_0</code></td>
             <td data-label="Download">1.01 GB</td>
-            <td data-label="Runtime and hardware">Optional via CrispASR <code>v0.8.61</code>. Built for CPUs and 8 GB RAM machines (automatic AVX2 or legacy non-AVX2 CPU binary), NVIDIA CUDA 13 or Apple Silicon Metal.</td>
+            <td data-label="Runtime and hardware">Uses CrispASR <code>v0.8.61</code>. Built for CPUs and 8 GB RAM machines (automatic AVX2 or legacy non-AVX2 CPU binary), NVIDIA CUDA 13 or Apple Silicon Metal.</td>
           </tr>
           <tr>
             <th scope="row">Qwen3-ASR 1.7B<br><code>qwen3-asr-1.7b</code></th>
             <td data-label="Format">GGUF <code>Q4_K</code></td>
             <td data-label="Download">1.61 GB</td>
-            <td data-label="Runtime and hardware">Optional via CrispASR <code>v0.8.61</code>. Recommended for NVIDIA CUDA 13 GPUs, Apple Silicon Macs or 16 GB+ RAM desktops. Gated on 8 GB RAM hosts.</td>
+            <td data-label="Runtime and hardware">Uses CrispASR <code>v0.8.61</code>. Recommended for NVIDIA CUDA 13 GPUs, Apple Silicon Macs or 16 GB+ RAM desktops. Gated on 8 GB RAM hosts.</td>
           </tr>
         </tbody>
       </table>
@@ -136,25 +136,10 @@
     <p class="model-note">Qwen3-ASR supports an optional local custom vocabulary (up to 1,000 characters, saved only on your device).</p>
 
     <h2 id="tinyasr">TinyASR in AvaNevis</h2>
-    <p>TinyASR is a family of small speech recognition models. Each one covers one language or a few related ones. It runs on your processor on Windows, macOS and Linux, without a graphics card.</p>
-    <p>TinyASR is made by its own developers, not by AvaNevis. They publish it under the Apache 2.0 licence as <a class="text-link" href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TelegramMessenger/TinyASR</a>. AvaNevis includes the program that runs it and downloads the models from an <a class="text-link" href="https://huggingface.co/avanevis/tinyasr" target="_blank" rel="noopener">unmodified copy</a>.</p>
+    <p>TinyASR is a family of small speech recognition models that run without a graphics card. Each one covers one language or a few related ones. TinyASR is an independent project, not made by AvaNevis, and is published under the Apache 2.0 licence as <a class="text-link" href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TelegramMessenger/TinyASR</a>. AvaNevis downloads the models from an <a class="text-link" href="https://huggingface.co/avanevis/tinyasr" target="_blank" rel="noopener">unmodified copy</a>.</p>
 
     <h2 id="languages">Supported languages</h2>
-    <p>Together, the models transcribe 70 languages. See <a class="text-link" href="/languages.html">languages</a> for the full list.</p>
-    <div class="summary-meta">
-      <div class="summary-meta-block">
-        <h3>Parakeet v3 (16 languages)</h3>
-        <p>First choice for English, French, German, Spanish and 12 other European languages. Detects the spoken language when it takes all your languages.</p>
-      </div>
-      <div class="summary-meta-block">
-        <h3>TinyASR (51 languages)</h3>
-        <p>First choice for Persian (Farsi), Arabic, Hindi, Japanese, Korean, Turkish and 45 other languages.</p>
-      </div>
-      <div class="summary-meta-block">
-        <h3>Qwen3-ASR (3 languages)</h3>
-        <p>First choice for Chinese, Cantonese and Filipino. You can also choose it for 27 other languages.</p>
-      </div>
-    </div>
+    <p>AvaNevis transcribes 70 languages. Parakeet v3 is the default for 16 European languages, Qwen3-ASR for Chinese, Cantonese and Filipino, and TinyASR for the other 51. See <a class="text-link" href="/languages.html">the default model for each language</a>.</p>
 
     <h2 id="speaker-model">Speaker identification</h2>
     <p>Optional <strong>Speakrs 0.8.1</strong> labels the speakers in Parakeet v3 and TinyASR transcripts, but not in Qwen3-ASR transcripts. It runs on CoreML on Apple Silicon, and on an NVIDIA GPU on Windows (driver 527.41 or newer) and Linux (driver 525.60.13 or newer). Rename a speaker once to update every turn from that voice.</p>
@@ -228,10 +213,10 @@
     <h2 id="benchmarks">Measured local benchmarks</h2>
     <p>These figures come from our own tests with real desktop hardware and public test audio. Results depend on your CPU, GPU, audio quality and language.</p>
 
-    <h3 id="tinyasr-benchmark">TinyASR beside Parakeet v3 and Qwen3-ASR</h3>
-    <p>Share of wrong words in about 30 short public clips of read speech (Google FLEURS) for each language, measured on a Mac. Lower is better. Qwen3-ASR is the 1.7B model.</p>
+    <h3 id="tinyasr-benchmark">TinyASR compared with Parakeet v3 and Qwen3-ASR</h3>
+    <p>Percentage of wrong words in about 30 short clips of people reading aloud (Google FLEURS) for each language. Lower is better. We ran them on a Mac, with the 1.7B model of Qwen3-ASR.</p>
     <table class="model-table compact-table">
-      <caption>Word error rate of TinyASR and the other model for the language</caption>
+      <caption>Word error rate</caption>
       <thead>
         <tr><th scope="col">Language</th><th scope="col">TinyASR</th><th scope="col">Other model</th></tr>
       </thead>
@@ -246,8 +231,8 @@
         <tr><th scope="row">German</th><td>6.3%</td><td>3.9% <span>Parakeet v3</span></td></tr>
       </tbody>
     </table>
-    <p class="model-note">TinyASR also made fewer errors in Macedonian, Bulgarian, Estonian, Slovak and Slovenian. Parakeet v3 made fewer in French, Italian, Portuguese and Russian, and Qwen3-ASR in Chinese and Cantonese. In Hindi, Indonesian, Japanese, Korean, Malay, Thai and Vietnamese, TinyASR and Qwen3-ASR were about equal. The Persian figures come from a separate test with TinyASR’s default settings, and Parakeet v3 was tested in a different build from the one in the app.</p>
-    <p class="model-note">Meetings are harder than read speech. We tested meetings in English only, where TinyASR left out more words than Parakeet v3.</p>
+    <p class="model-note">In seven more languages, among them Hindi, Japanese and Korean, TinyASR and Qwen3-ASR were about equal. Persian was tested separately, and Parakeet v3 outside the desktop app.</p>
+    <p class="model-note">Meetings are harder to transcribe than read speech. We tested them in English only, where TinyASR missed more words than Parakeet v3.</p>
 
     <h3>Parakeet v3 transcription and app performance</h3>
     <ul>

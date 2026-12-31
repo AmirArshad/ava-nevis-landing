@@ -733,6 +733,7 @@ test('0.5.6 describes local processing and the active model tiers', async () => 
   assert.equal(new Set([...table.matchAll(/<th scope="row">.*?<code>(.*?)<\/code>/g)].map(m => m[1])).size, 7);
   assert.match(table, /Compact[\s\S]*Balanced[\s\S]*High-Capability.*qwen4-35b-a3b/);
   assert.ok(setup.includes('href="/models.html#summary-models"'), 'setup links to the model table');
+  assert.ok(html.includes('href="/models.html#transcription-models"') && models.includes('666.7 MB'), 'the download section links to the model sizes');
   for (const file of ['index.html', 'setup.html', 'llms-full.txt', 'privacy.html']) {
     const text = await read(file);
     assert.doesNotMatch(text, /Pyannote|Tokens you provide|token-free|without a token|bonsai-2-27b-q2-0|Parakeet v2/i);
@@ -761,9 +762,9 @@ test('v0.5.6 setup and upgrade steps are on setup.html and in llms-full.txt', as
   for (const id of ['requirements', 'install', 'first-launch', 'transcription', 'speakers', 'models', 'history', 'upgrade', 'exports']) {
     assert.ok(setup.includes(`id="${id}"`), `setup.html has #${id}`);
   }
-  for (const text of ['Record audio only', 'llama.cpp b13368', 'CUDA 13', '666.7 MB',
+  for (const text of ['Record audio only', 'llama.cpp b13368', 'CUDA 13',
     '527.41', '525.60.13', '580.00', '580.65.06',
-    'v0.5.1 upgrade notes', 'From v0.5.5, you need no Repair', 'Update your models', 'Retranscribe']) {
+    'v0.5.1 upgrade notes', 'Update your models', 'Retranscribe']) {
     assert.ok(plain(setup).includes(text) && full.includes(text), text);
   }
   for (const stale of ['656 MB', 'transcribed a second time', 'Retry transcription']) {

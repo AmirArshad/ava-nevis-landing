@@ -25,7 +25,7 @@ You don’t need an account. AvaNevis never uploads audio or collects telemetry.
 
 ### When AvaNevis uses the network
 
-Setup downloads the transcription models for your languages and a 5.8 MB language check. If you add speaker identification or Summaries & Chat, setup downloads the software and models you choose. The app shows the exact size and source of each download first. Models come from Hugging Face. Speech and speaker models come from the AvaNevis copy there, and from the original publisher’s copy if that one cannot be reached. Runtime packages come from GitHub and the Python Package Index.
+Setup downloads the transcription models for your languages and a small file that detects a wrong language. If you add speaker identification or Summaries & Chat, setup downloads the software and models you choose. The app shows the exact size and source of each download first. Models come from Hugging Face. Speech and speaker models come from the AvaNevis copy there, and from the original publisher’s copy if that one cannot be reached. Runtime packages come from GitHub and the Python Package Index.
 
 By default, the only network request an idle Direct build makes is a GitHub Releases update check. You can turn it off in Settings, under Updates. AvaNevis disables Electron spellcheck and background dictionary downloads on all platforms.
 
@@ -60,15 +60,15 @@ Choose the languages you record in, and AvaNevis picks the model for each one. Y
 - TinyASR: first choice for 51 languages, including Persian (Farsi), Arabic, Hindi, Japanese, Korean and Turkish. Each small model covers one language or a few related ones.
 - Qwen3-ASR (0.6B Q8_0 or 1.7B Q4_K via CrispASR v0.8.61): first choice for Chinese, Cantonese and Filipino. Supports an optional local custom vocabulary.
 
-Auto-detect works when Parakeet v3 takes all your languages. Otherwise a recording starts in your usual language, and you can change it until you select Stop. If a recording does not sound like the language you chose, the app can say so and offer to transcribe it again. Quiet speech is made louder for the transcription only.
+AvaNevis detects the spoken language when all your languages use Parakeet v3. Otherwise a recording starts in the language you use most, and you can change it until you select Stop. If a recording does not sound like the language you chose, the app can say so and offer to transcribe it again. Quiet speech is made louder for the transcription only.
 
 On Windows and Linux, Parakeet v3 starts with the included CPU runtime (int8) with optional NVIDIA CUDA 13 (fp32), and Qwen3-ASR selects AVX2 or a legacy non-AVX2 CPU binary automatically or uses NVIDIA CUDA 13. On Apple Silicon, Parakeet v3 uses the built-in Metal runtime (parakeet-mlx 0.8.2) and Qwen3-ASR uses CrispASR Metal. TinyASR runs on the processor on every computer.
 
 ### TinyASR in AvaNevis
 
-TinyASR is a family of small speech recognition models. It is made by its own developers, not by AvaNevis. They publish it under the Apache 2.0 licence as TelegramMessenger/TinyASR on Hugging Face. AvaNevis includes the program that runs it and downloads the models from an unmodified copy, avanevis/tinyasr. The first model is a download of 38 to 47 MB with the 5.8 MB language check, each further one 30 to 40 MB. It needs no graphics card.
+TinyASR is a family of small speech recognition models that run without a graphics card. It is an independent project, not made by AvaNevis, and is published under the Apache 2.0 licence as TelegramMessenger/TinyASR on Hugging Face. AvaNevis downloads the models from an unmodified copy, avanevis/tinyasr: 38 to 47 MB for the first model, 30 to 40 MB for each extra one.
 
-Word error rate in about 30 short public clips of read speech (Google FLEURS) for each language, measured on a Mac. Lower is better.
+Word error rate in about 30 short clips of people reading aloud (Google FLEURS) for each language, measured on a Mac. Lower is better.
 
 - Persian: TinyASR 5.0%, Qwen3-ASR 1.7B 20.2%
 - Arabic: TinyASR 4.3%, Qwen3-ASR 1.7B 8.2%
@@ -79,7 +79,7 @@ Word error rate in about 30 short public clips of read speech (Google FLEURS) fo
 - English: TinyASR 7.4%, Parakeet v3 3.9%
 - German: TinyASR 6.3%, Parakeet v3 3.9%
 
-TinyASR also made fewer errors in Macedonian, Bulgarian, Estonian, Slovak and Slovenian. Parakeet v3 made fewer in French, Italian, Portuguese and Russian, and Qwen3-ASR in Chinese and Cantonese. In Hindi, Indonesian, Japanese, Korean, Malay, Thai and Vietnamese, TinyASR and Qwen3-ASR 1.7B were about equal. The Persian figures come from a separate test with TinyASR’s default settings, and Parakeet v3 was tested in a different build from the one in the app. Meetings are harder than read speech. We tested meetings in English only, where TinyASR left out more words than Parakeet v3.
+In seven more languages, among them Hindi, Japanese and Korean, TinyASR and Qwen3-ASR were about equal. Persian was tested separately, and Parakeet v3 outside the desktop app. Meetings are harder to transcribe than read speech. We tested them in English only, where TinyASR missed more words than Parakeet v3.
 
 More: [Local models and benchmarks](https://avanevis.com/models.html).
 
@@ -97,7 +97,7 @@ With the optional Summaries & Chat add-on, choose from 7 local language models t
 
 The recording tag determines the format. For meetings, each topic, decision and action item gives the times to look up in the transcript. Persian, Arabic and other right-to-left text reads correctly, including lines that mix it with English.
 
-A summary is written in the language of the recording, or in one of 40 languages you choose in Settings or before the summary starts (listed under Languages). When a summary may not be fully in the language you asked for, AvaNevis saves it with a note. Each model card states what the model’s maker says about languages: Qwen3.5 9B and the Gemma 4 models list many languages, and Inkling 2 Mini is best in English. The makers of Bonsai 2 9B, Bonsai 2.5 27B and Qwen 4 35B-A3B say nothing about languages other than English, so results in those may vary.
+AvaNevis writes a summary in the language of the recording if it is one of 40 languages (listed under Languages), and in English if not. You can choose another in Settings or before the summary starts. When a summary may not be fully in the language you asked for, AvaNevis saves it with a note. Each model card states what the model’s maker says about languages: Qwen3.5 9B and the Gemma 4 models list many languages, and Inkling 2 Mini is best in English. The makers of Bonsai 2 9B, Bonsai 2.5 27B and Qwen 4 35B-A3B say nothing about languages other than English, so results in those may vary.
 
 AvaNevis runs llama.cpp b13368 with CUDA 13.5 on Windows and Linux or Metal on Apple Silicon. Setup prompts appear only on compatible hardware. Dismiss a prompt and it stays hidden after you restart. Repair replaces outdated runtimes and can be cancelled cleanly.
 
@@ -139,7 +139,6 @@ Portable ZIP64 Export includes audio, transcripts, summaries, speaker labels, Ch
 - Playback: the transcript follows the audio, and you can step from passage to passage. Choose from five speeds between 0.75 and 2.
 - Recording details: select Transcript or Summary under the title to see which model wrote it.
 - Retranscribe: make a new transcript in another language or with another model. The old one stays until the new one is ready. If speaker names or text you edited would be lost, AvaNevis asks first and offers to save a copy.
-- Damaged recordings: when only part of the audio can be read, AvaNevis says so and keeps the transcript you have. Transcribe it anyway uses the part that is left.
 - Needs attention: when AvaNevis cannot use something in your recordings folder, the Library lists it with the reason.
 - Typefaces: titles and transcripts use Cascadia Mono, and text in Arabic script uses Vazirmatn. Both are included in the app.
 
@@ -161,7 +160,7 @@ In “Project planning”, the question is “What did Robin agree to do before 
 
 ## Download AvaNevis v0.5.6
 
-Setup asks before it downloads a transcription model. On Windows and Linux, Parakeet v3 is 666.7 MB, plus 2.3 MB for the voice activity detector. TinyASR is 38 to 47 MB for the first model. Qwen3-ASR is 1.01 GB (0.6B) or 1.61 GB (1.7B). The first model also brings a 5.8 MB language check, which the TinyASR size includes.
+Setup asks before it downloads a transcription model. On Windows and Linux, Parakeet v3 is 666.7 MB, plus 2.3 MB for the voice activity detector. TinyASR is 38 to 47 MB for the first model. Qwen3-ASR is 1.01 GB (0.6B) or 1.61 GB (1.7B). The first model also includes a 5.8 MB file that detects a wrong language. The TinyASR size already counts it.
 
 Windows 10 and 11, x64. Windows SmartScreen may show a warning because the installer is unsigned. Installation guidance: https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.6.
 
@@ -179,7 +178,7 @@ On Linux (x86_64), Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland,
 
 ### First launch
 
-Guided setup asks which languages you record in, shows the downloads they need, tests your microphone and offers the optional add-ons. Downloads start only when you select a setup button. You can go on while they run, choose Set up later, or run setup again from Settings, under About.
+Guided setup asks which languages you record in, shows the downloads they need, tests your microphone and offers the optional add-ons. Downloads start only when you select a setup button. You can continue setup while they run, choose Set up later, or run setup again from Settings, under About.
 
 The Downloads indicator in the top bar shows progress on every tab. Select it to cancel a download or open its settings.
 
@@ -187,11 +186,9 @@ The Downloads indicator in the top bar shows progress on every tab. Select it to
 
 AvaNevis keeps your recordings, transcripts, summaries, Chat threads, tags and speaker names. Update in the app on Windows, macOS or Linux AppImage, install over the top, or run the upgrade command for your Linux pacman or .deb package.
 
-From v0.5.5, you need no Repair. After the update, the Update your models window can list better models for your languages, the 5.8 MB language check and unused models, with their sizes. Nothing downloads until you choose it, and your old model stays until the new one is ready.
+After the update, the Update your models window lists better models for your languages, a small file that detects a wrong language, and unused models. Nothing downloads until you choose it, and your old model stays until the new one is ready.
 
-If you upgrade from v0.5.4 or earlier, the same window lists the parts that need a Repair. The [v0.5.5 release notes](https://github.com/AmirArshad/ava-nevis/blob/v0.5.6/docs/releases/v0.5.5.md#select-repair-once-after-the-update) give the sizes.
-
-On some x64 CPUs on Windows and Linux, Parakeet v3 could write garbled or empty text in v0.5.1 to v0.5.3. Open the recording and select Retranscribe.
+If you upgrade from v0.5.4 or earlier, the same window also lists parts to repair. The [v0.5.5 release notes](https://github.com/AmirArshad/ava-nevis/blob/v0.5.6/docs/releases/v0.5.5.md#select-repair-once-after-the-update) give the sizes.
 
 If you upgrade from v0.5.0 or earlier, also follow the [v0.5.1 upgrade notes](https://github.com/AmirArshad/ava-nevis/blob/v0.5.6/docs/releases/v0.5.1.md#upgrading).
 
@@ -200,7 +197,7 @@ The installers include the runtime, so you don’t need to install Python. AvaNe
 ### Known limits in v0.5.6
 
 - A model download that is paused or cut off starts again from the beginning. Finished models are kept.
-- The language check does not notice every wrong language. It was measured with read speech, not with meetings.
+- AvaNevis does not notice every recording in a wrong language.
 - Speaker names need a Mac or a supported NVIDIA GPU, and Qwen3-ASR gives none.
 - Speaker Identification can occasionally misplace a short word where one speaker stops and the next starts.
 - The Microsoft Store version has no Qwen3-ASR. Chinese and Cantonese use TinyASR there, and Filipino is not offered.
@@ -223,7 +220,7 @@ Full setup, hardware, model and upgrade reference: [Setup and hardware requireme
 
 Full reference: [Languages](https://avanevis.com/languages.html).
 
-The 70 transcription languages, each with its own name and the model AvaNevis picks. “Expect more mistakes” marks the eight languages in which 15% or more of the words were wrong in our test with read speech. “Less exact” means that one speaker’s part can include words from another speaker.
+The 70 transcription languages, each with its own name and default model. “Expect more mistakes” marks the eight languages in which 15% or more of the words were wrong in our test with read speech. “Less exact” means that more words can be given to the wrong speaker.
 
 - Afrikaans: TinyASR
 - Amharic, አማርኛ: TinyASR, expect more mistakes
@@ -236,9 +233,9 @@ The 70 transcription languages, each with its own name and the model AvaNevis pi
 - Bosnian, Bosanski: TinyASR
 - Bulgarian, Български: TinyASR
 - Burmese (Myanmar), မြန်မာဘာသာ: TinyASR, speaker names less exact
-- Cantonese, 粵語: Qwen3-ASR, speaker names with TinyASR and less exact
+- Cantonese, 粵語: Qwen3-ASR, switch to TinyASR for speaker names (less exact)
 - Central Kurdish (Sorani), کوردیی ناوەندی: TinyASR, expect more mistakes
-- Chinese (Mandarin), 中文: Qwen3-ASR, speaker names with TinyASR and less exact
+- Chinese (Mandarin), 中文: Qwen3-ASR, switch to TinyASR for speaker names (less exact)
 - Croatian, Hrvatski: Parakeet v3
 - Czech, Čeština: TinyASR
 - Danish, Dansk: Parakeet v3
@@ -324,11 +321,8 @@ No for transcription. Optional Summaries & Chat and speaker identification need 
 Which languages can I transcribe?
 AvaNevis transcribes 70 languages on your computer. Choose the languages you record in, and it picks Parakeet v3, TinyASR or Qwen3-ASR for each one. English, Spanish, Persian (Farsi), Arabic, Hindi, Chinese, Japanese and Korean are among them. See the full language list.
 
-Can I run TinyASR on Windows, macOS or Linux?
-Yes. AvaNevis includes the program that runs TinyASR and picks it for 51 languages, such as Persian, Arabic, Hindi and Japanese. It needs no graphics card. TinyASR is made by its own developers, not by AvaNevis.
-
 Can I get summaries and answers in another language?
-Yes. With the optional Summaries & Chat add-on, a summary is written in the language of the recording or in one of 40 languages you choose. Chat answers in the language of your question and can find passages in recordings in other languages.
+Yes. With the optional Summaries & Chat add-on, AvaNevis writes summaries in 40 languages. Chat answers in the language of your question and can find passages in recordings in other languages.
 
 How can I check a chat answer?
 Chat answers that draw on your recordings include clickable citations with the recording title and timestamp. Select a citation to jump straight to the speaker’s exact words.

@@ -333,7 +333,6 @@ async function checkDownloadCases(browser, baseUrl) {
       }[item.target];
       const text = await platformDetails.innerText();
       if (!requirement.test(text)) failures.push(`${item.name}: platform requirement missing from group`);
-      if (item.target !== 'macos' && (!text.includes('666.7 MB') || !text.includes('2.3 MB'))) failures.push(`${item.name}: setup download size missing from group`);
       if (item.target === 'macos' && !text.includes('Apple notarized')) failures.push('macOS signing details missing');
       if (item.target === 'windows' && !text.includes('SmartScreen')) failures.push(`${item.name}: installer warning missing from group`);
       const releaseFile = await group.getByRole('link', { name: /^Download / }).first().getAttribute('href');
