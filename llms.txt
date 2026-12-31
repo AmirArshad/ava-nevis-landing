@@ -11,6 +11,7 @@ Transcribe audio files (WAV, MP3, Opus, M4A) and the first audio track of videos
 Save transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Export saves your library.
 
 - [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, language lists, benchmarks, privacy details, SHA-256 hashes and FAQ.
+- [AvaNevis in Persian (فارسی)](https://avanevis.com/fa/): every page of this site in Persian. The Persian index for crawlers is [here](https://avanevis.com/fa/llms.txt).
 
 ## Download v0.5.6
 

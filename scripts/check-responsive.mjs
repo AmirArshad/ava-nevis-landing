@@ -381,6 +381,135 @@ async function checkDownloadCases(browser, baseUrl) {
   await page.close();
 }
 
+/* The Persian pages read from right to left: nothing may stick out on either
+   side, and everything that moves has to follow the reading direction. */
+async function checkPersian(browser, baseUrl) {
+  const label = 'Persian';
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  const errors = [];
+  const failedRequests = [];
+  const thirdPartyRequests = [];
+  attachListeners(page, baseUrl, label, errors, failedRequests, thirdPartyRequests);
+  const expect = (ok, message) => { if (!ok) failures.push(`${label}: ${message}`); };
+
+  for (const path of ['', 'models.html', 'languages.html', 'setup.html', 'privacy.html', 'compare/', 'compare/otter.html',
+    'compare/granola.html', 'compare/fireflies.html', 'compare/macwhisper.html', 'compare/fathom.html']) {
+    await page.goto(`${baseUrl}/fa/${path}`, { waitUntil: 'networkidle' });
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+      const found = await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const root = document.documentElement;
+        return {
+          excess: root.scrollWidth - root.clientWidth,
+          cells: Math.max(0, ...[...document.querySelectorAll('th, td')].map(cell => cell.scrollWidth - cell.clientWidth)),
+          nav: document.querySelector('.site-nav').getBoundingClientRect().height,
+          wrapped: [...document.querySelectorAll('.nav-links a, .nav-actions a')].some(link => link.getClientRects().length && link.getBoundingClientRect().height > 46)
+        };
+      });
+      expect(found.excess <= 0 && found.cells <= 0, `fa/${path} overflows at ${width}px (page ${found.excess}, cells ${found.cells})`);
+      expect(found.nav <= 66 && !found.wrapped, `fa/${path}: the menu wraps at ${width}px`);
+      if (width === 360 || width === 1440) {
+        await page.screenshot({ path: join(SCREENSHOT_DIR, `fa-${path.replace(/\W/g, '-') || 'home'}-${width}.png`), fullPage: true });
+      }
+    }
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${baseUrl}/fa/`, { waitUntil: 'networkidle' });
+  const fonts = await page.evaluate(() => [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family.replace(/"/g, '')));
+  for (const name of ['Markazi Text', 'Vazirmatn']) expect(fonts.includes(name), `${name} did not load`);
+
+  const layout = await page.evaluate(() => {
+    const box = selector => document.querySelector(selector).getBoundingClientRect();
+    const buttons = [...document.querySelectorAll('.stage-controls button')].map(button => button.getBoundingClientRect().left);
+    return {
+      brand: box('.brand').left > box('.nav-actions').left,
+      hero: box('.hero-copy').left > box('.hero-specimen').left,
+      controls: buttons.every((left, index) => index === 0 || left < buttons[index - 1])
+    };
+  });
+  for (const [name, ok] of Object.entries(layout)) expect(ok, `${name} is not laid out from right to left`);
+
+  /* Picture switcher: the bar fills from the right, and the next picture waits on the left. */
+  const stage = await page.evaluate(() => {
+    const bar = document.querySelector('.stage-controls i');
+    bar.getAnimations().forEach(animation => { animation.pause(); animation.currentTime = 2500; });
+    const button = bar.parentElement.getBoundingClientRect();
+    const half = bar.getBoundingClientRect();
+    return { right: Math.abs(half.right - button.right) < 1, half: half.width < button.width * 0.6 && half.width > button.width * 0.4,
+      waiting: new DOMMatrix(getComputedStyle(document.querySelector('.stage-frame [aria-hidden="true"]')).transform).m41 };
+  });
+  expect(stage.right && stage.half, 'the picture timer does not fill from the right');
+  expect(stage.waiting < 0, 'the next picture does not come from the left');
+  await page.locator('.stage-controls button').nth(2).click();
+  await page.waitForTimeout(500);
+  const shown = await page.evaluate(() => {
+    const frames = [...document.querySelectorAll('.stage-frame [data-caption]')];
+    return { index: frames.findIndex(frame => frame.getAttribute('aria-hidden') === 'false'),
+      caption: document.querySelector('.hero-specimen figcaption').textContent === frames[2].dataset.caption };
+  });
+  expect(shown.index === 2 && shown.caption, 'the third button does not show the third picture');
+
+  /* Tabs: the left arrow goes on, the line sits under the chosen tab. */
+  const tabs = page.locator('.outputs [role="tab"]');
+  await tabs.first().focus();
+  for (const [key, index] of [['ArrowLeft', 1], ['ArrowLeft', 2], ['ArrowRight', 1], ['End', 3], ['ArrowLeft', 0]]) {
+    await page.keyboard.press(key);
+    expect(await tabs.nth(index).getAttribute('aria-selected') === 'true', `${key} does not lead to tab ${index + 1}`);
+    const line = await page.evaluate(() => {
+      const list = document.querySelector('[role="tablist"]');
+      const tab = list.querySelector('[aria-selected="true"]').getBoundingClientRect();
+      const matrix = new DOMMatrix(getComputedStyle(list, '::after').transform);
+      return Math.abs(list.getBoundingClientRect().left + matrix.m41 - tab.left) + Math.abs(matrix.a - tab.width);
+    });
+    expect(line < 3, `the line is ${line}px away from tab ${index + 1}`);
+  }
+
+  /* Reading bar: grows from the right. */
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight / 2, behavior: 'instant' }));
+  await page.waitForTimeout(100);
+  const origin = await page.evaluate(() => {
+    const style = getComputedStyle(document.querySelector('.site-nav'), '::after');
+    return parseFloat(style.transformOrigin) / parseFloat(style.width);
+  });
+  expect(origin > 0.99, 'the reading bar does not grow from the right');
+
+  await page.locator('.sha-details summary').first().click();
+  const digest = await page.locator('.ledger-sha code').first().evaluate(code => getComputedStyle(code).direction);
+  expect(digest === 'ltr', 'the SHA-256 value does not read from left to right');
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('Clipboard denied')) } });
+  });
+  const copy = page.locator('.sha-copy').first();
+  const before = await copy.textContent();
+  await copy.click();
+  await page.waitForFunction(text => document.querySelector('.sha-copy').textContent !== text, before);
+  expect(/^[^A-Za-z]+$/.test(await copy.textContent()), 'the copy button answers in English');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'copying makes the page wider');
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(`${baseUrl}/fa/models.html`, { waitUntil: 'networkidle' });
+  await page.locator('.menu-toggle').click();
+  await page.waitForTimeout(350);
+  const menu = await page.evaluate(() => [...document.querySelectorAll('#mobile-menu a')].map(link => {
+    const range = document.createRange();
+    range.selectNodeContents(link);
+    return Math.round(link.getBoundingClientRect().right - range.getBoundingClientRect().right);
+  }));
+  expect(menu.every(gap => gap <= 1), `phone menu does not start on the right: ${menu}`);
+  await page.locator('#mobile-menu a[hreflang="en"]').click();
+  await page.waitForURL(`${baseUrl}/models.html`);
+  await page.locator('.menu-toggle').click();
+  await page.locator('#mobile-menu a[hreflang="fa"]').click();
+  await page.waitForURL(`${baseUrl}/fa/models.html`);
+
+  if (errors.length || failedRequests.length || thirdPartyRequests.length) failures.push(`${label}: ${[...errors, ...failedRequests, ...thirdPartyRequests].join('; ')}`);
+  await context.close();
+}
+
 async function checkSectionMotion(browser, baseUrl) {
   const slots = ['flow', 'record', 'transcribe', 'speakers', 'summaries', 'find'];
   const content = {
@@ -547,13 +676,16 @@ const browser = await chromium.launch({
 });
 
 console.log(`Serving ${ROOT} at ${baseUrl}`);
-for (const width of WIDTHS) {
-  await checkWidth(browser, baseUrl, width);
-}
-
-await checkDownloadCases(browser, baseUrl);
-await checkSectionMotion(browser, baseUrl);
-await checkCopyMotion(browser, baseUrl);
+/* Independent parts side by side, three at a time so that timers stay reliable. */
+await Promise.all([
+  (async () => { for (const width of WIDTHS) await checkWidth(browser, baseUrl, width); })(),
+  (async () => {
+    await checkDownloadCases(browser, baseUrl);
+    await checkSectionMotion(browser, baseUrl);
+    await checkCopyMotion(browser, baseUrl);
+  })(),
+  checkPersian(browser, baseUrl)
+]);
 
 await browser.close();
 server.close();
