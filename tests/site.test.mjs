@@ -723,13 +723,22 @@ test('llms.txt and llms-full.txt are curated and clean', async () => {
   }
 });
 
-test('repo audit: no private info and no assistant or company references', async () => {
+test('repo audit: no private info and no assistant or company references', async (t) => {
   const forbidden = [
     /\bMuse\b/,
     /\bMeta\b/,
     /hotmail|gmail|yahoo\.com/,
     /facebook\.com|instagram\.com|whatsapp/
   ];
+  /* More words that must not appear, one pattern a line. The list is private, so git
+     ignores it and only a computer that has the file checks them. */
+  if (await exists('tests/private-words.txt')) {
+    const words = (await read('tests/private-words.txt')).split('\n').map(line => line.trim()).filter(Boolean);
+    assert.ok(words.length > 0, 'tests/private-words.txt is empty');
+    forbidden.push(...words.map(word => new RegExp(word)));
+  } else {
+    t.diagnostic('tests/private-words.txt is missing: private words were not checked');
+  }
   const skipDirs = new Set(['.git', 'node_modules', 'tests', '.browser']);
   const skipExts = new Set(['.png', '.ico', '.woff2']);
   async function walk(dir) {
