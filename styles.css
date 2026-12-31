@@ -1890,7 +1890,9 @@ body:has(.not-found-main) {
 .compare-table th,
 .compare-table td {
   vertical-align: top;
-  padding: var(--space-4) var(--space-6) var(--space-4) 0;
+  padding-block: var(--space-4);
+  padding-inline: 0 var(--space-6);
+  text-align: start;
 }
 
 .compare-table th:first-child {
