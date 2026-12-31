@@ -255,9 +255,9 @@ test('release facts are filled in (if this fails, run npm run release:fill after
   assert.deepEqual(left, [], 'DO NOT DEPLOY: unfilled release placeholders');
 });
 
-test('download links and SHA-256 values match the v0.5.5 release facts', async () => {
+test('download links and SHA-256 values match the v0.5.6 release facts', async () => {
   const html = await read('index.html');
-  const base = 'https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.5/';
+  const base = 'https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/';
   const index = await read('llms.txt');
   const full = await read('llms-full.txt');
   const { installers } = RELEASE;
@@ -265,7 +265,7 @@ test('download links and SHA-256 values match the v0.5.5 release facts', async (
   const entries = html.split('<div class="ledger-asset">').slice(1);
   assert.equal(entries.length, Object.keys(installers).length);
   for (const [key, [bytes, sha]] of Object.entries(installers)) {
-    const file = `AvaNevis-Setup-0.5.5.${INSTALLERS[key]}`;
+    const file = `AvaNevis-Setup-0.5.6.${INSTALLERS[key]}`;
     assert.match(bytes, /^[1-9]\d*$/, `byte count for ${file}`);
     assert.match(sha, /^[0-9a-f]{64}$/, `SHA-256 for ${file}`);
     const size = Math.ceil(bytes / 1048576) + ' MiB';
@@ -450,8 +450,8 @@ test('privacy and setup pages have shared nav wrapper and link back to the home 
 test('SEO: titles, descriptions, canonicals and social cards', async () => {
   const pages = {
     'index.html': { url: 'https://avanevis.com/', title: 'Offline audio, video and meeting transcription | AvaNevis' },
-    'models.html': { url: 'https://avanevis.com/models.html', title: 'AvaNevis local models, languages and benchmarks' },
-    'languages.html': { url: 'https://avanevis.com/languages.html', title: 'Transcription and summary languages | AvaNevis' },
+    'models.html': { url: 'https://avanevis.com/models.html', title: 'TinyASR, Parakeet v3 and other local models | AvaNevis' },
+    'languages.html': { url: 'https://avanevis.com/languages.html', title: 'Offline transcription in 70 languages | AvaNevis' },
     'setup.html': { url: 'https://avanevis.com/setup.html', title: 'AvaNevis setup and hardware requirements' },
     'privacy.html': { url: 'https://avanevis.com/privacy.html', title: 'Privacy Policy | AvaNevis' }
   };
@@ -541,8 +541,8 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.ok(app.screenshot.startsWith('https://avanevis.com/'), 'absolute screenshot URL');
   assert.equal(app.datePublished, '2026-12-02', 'datePublished present');
   assert.equal(app.dateModified, RELEASE.date, 'dateModified present');
-  assert.equal(app.softwareVersion, '0.5.5');
-  assert.equal(app.releaseNotes, 'https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.5', 'releaseNotes present');
+  assert.equal(app.softwareVersion, '0.5.6');
+  assert.equal(app.releaseNotes, 'https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.6', 'releaseNotes present');
   assert.equal(app.codeRepository, 'https://github.com/AmirArshad/ava-nevis', 'codeRepository present');
   const org = byType('Organization');
   assert.deepEqual(org.sameAs, ['https://github.com/AmirArshad/ava-nevis'], 'organisation sameAs GitHub');
@@ -581,8 +581,8 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.equal(languagesBlocks[0].dateModified, RELEASE.date, 'languages dateModified matches release date');
   /* The language counts are the same wherever the site states them. */
   for (const [file, text] of [['index.html', htmlDecoded], ['languages.html', languages], ['llms-full.txt', llmsFull]]) {
-    assert.ok(text.includes('39 languages') && /40 (summary )?languages/.test(text), `${file}: 39 transcription and 40 summary languages`);
-    assert.ok(!/11 (summary )?languages/.test(text), `${file}: no stale count of summary languages`);
+    assert.ok(text.includes('70 languages') && /40 (summary )?languages/.test(text), `${file}: 70 transcription and 40 summary languages`);
+    assert.ok(!/\b(39|52) languages|Parakeet v3 only/.test(text), `${file}: no stale language facts`);
   }
 
   const privacy = await read('privacy.html');
@@ -592,7 +592,37 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.equal(privacyBlocks[0]['@type'], 'WebPage', 'privacy page type');
   assert.equal(privacyBlocks[0].url, 'https://avanevis.com/privacy.html', 'privacy canonical URL');
   assert.equal(privacyBlocks[0].dateModified, RELEASE.date, 'privacy dateModified matches the visible last-updated date');
-  assert.ok(privacy.includes(`Last updated: ${RELEASE.longDate}. Applies to AvaNevis v0.5.5.`), 'visible last-updated date');
+  assert.ok(privacy.includes(`Last updated: ${RELEASE.longDate}. Applies to AvaNevis v0.5.6.`), 'visible last-updated date');
+});
+
+test('the language table, its structured data and the crawler file list the same 70 languages', async () => {
+  const html = await read('languages.html');
+  const full = (await read('llms-full.txt')).split('\n## Languages\n')[1].split('\n## ')[0];
+  const rows = [...html.matchAll(/<tr id="([^"]+)"><th scope="row">(.+?)<\/th><td>(.+?)<\/td><td>(.+?)<\/td><\/tr>/g)].map(([, id, cell, model, speakers]) => ({
+    id, model, speakers,
+    name: cell.split(/ ?<(?:span|small)/)[0],
+    own: [...cell.matchAll(/<span lang="[^"]+"(?: dir="rtl")?>([^<]+)<\/span>/g)].map(m => m[1]),
+    weak: cell.includes('Expect more mistakes')
+  }));
+  assert.equal(rows.length, 70);
+  assert.equal(new Set(rows.map(row => row.id)).size, 70);
+  const count = model => rows.filter(row => row.model === model).length;
+  assert.deepEqual([count('Parakeet v3'), count('TinyASR'), count('Qwen3-ASR')], [16, 51, 3]);
+  assert.equal(rows.filter(row => row.weak).length, 8);
+  for (const id of ['arabic', 'central-kurdish', 'hebrew', 'persian', 'urdu']) {
+    assert.match(html, new RegExp(`<tr id="${id}">.*dir="rtl"`), `${id} reads right to left`);
+  }
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]).mainEntity;
+  assert.equal(data.numberOfItems, rows.length);
+  assert.deepEqual(
+    data.itemListElement.map(({ position, item }) => [position, item.name, item.url, item.alternateName.slice(0, -1)]),
+    rows.map((row, i) => [i + 1, row.name, `https://avanevis.com/languages.html#${row.id}`, row.own])
+  );
+  for (const row of rows) {
+    const line = full.split('\n').find(line => line.startsWith(`- ${row.name}`) && line.includes(`: ${row.model}`));
+    assert.ok(line && row.own.every(own => line.includes(own)), `llms-full.txt: ${row.name}`);
+    assert.equal(line.includes('expect more mistakes'), row.weak, `llms-full.txt: ${row.name} warning`);
+  }
 });
 
 test('robots.txt allows search and AI crawlers and declares the sitemap', async () => {
@@ -695,7 +725,7 @@ test('Project planning outputs have visible fallback headings and transcript lin
   assert.match(panels[0][2], /id="turn-feedback".*00:32.*Robin/);
 });
 
-test('0.5.5 describes local processing and the active model tiers', async () => {
+test('0.5.6 describes local processing and the active model tiers', async () => {
   const html = await read('index.html');
   const setup = await read('setup.html');
   const models = await read('models.html');
@@ -721,7 +751,7 @@ test('0.5.5 describes local processing and the active model tiers', async () => 
   assert.match(setup, /Developer ID signed and Apple notarized/);
 });
 
-test('v0.5.5 setup and upgrade steps are on setup.html and in llms-full.txt', async () => {
+test('v0.5.6 setup and upgrade steps are on setup.html and in llms-full.txt', async () => {
   const html = await read('index.html');
   const setup = await read('setup.html');
   const full = await read('llms-full.txt');
@@ -733,10 +763,10 @@ test('v0.5.5 setup and upgrade steps are on setup.html and in llms-full.txt', as
   }
   for (const text of ['Record audio only', 'llama.cpp b13368', 'CUDA 13', '666.7 MB',
     '527.41', '525.60.13', '580.00', '580.65.06',
-    'v0.5.1 upgrade notes', '656 MB', 'need no Repair. Until you repair']) {
+    'v0.5.1 upgrade notes', 'From v0.5.5, you need no Repair', 'Update your models', 'Retranscribe']) {
     assert.ok(plain(setup).includes(text) && full.includes(text), text);
   }
-  for (const stale of ['670.6 MB', '1.4 GB', '1.6 GB']) {
+  for (const stale of ['656 MB', 'transcribed a second time', 'Retry transcription']) {
     assert.ok(!plain(setup).includes(stale) && !full.includes(stale), `no stale ${stale}`);
   }
   assert.ok((await read('llms.txt')).includes('https://avanevis.com/setup.html#upgrade'));

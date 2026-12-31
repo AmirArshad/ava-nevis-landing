@@ -175,17 +175,15 @@ async function checkWidth(browser, baseUrl, width) {
     if (languagesMetrics.navHeight > 66) failures.push(`360px: languages.html .site-nav height is ${languagesMetrics.navHeight}px (> 66px)`);
     await page.screenshot({ path: join(SCREENSHOT_DIR, 'languages-360.png'), fullPage: true });
 
-    /* Setup page renders cleanly with a single-row header and zero .model-table overflow at 360px. */
+    /* Setup page renders cleanly with a single-row header and zero overflow at 360px. */
     await page.goto(`${baseUrl}/setup.html`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const setupMetrics = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - window.innerWidth,
-      navHeight: document.querySelector('.site-nav').getBoundingClientRect().height,
-      modelTableRight: document.querySelector('.model-table').getBoundingClientRect().right
+      navHeight: document.querySelector('.site-nav').getBoundingClientRect().height
     }));
     if (setupMetrics.overflow > 0) failures.push(`360px: setup.html overflows by ${setupMetrics.overflow}px`);
     if (setupMetrics.navHeight > 66) failures.push(`360px: setup.html .site-nav height is ${setupMetrics.navHeight}px (> 66px)`);
-    if (setupMetrics.modelTableRight > 361) failures.push(`360px: setup.html .model-table overflows (${Math.round(setupMetrics.modelTableRight)} > 360)`);
     await page.screenshot({ path: join(SCREENSHOT_DIR, 'setup-360.png'), fullPage: true });
 
     /* Privacy page renders cleanly as a single-row 64px header at mobile width. */
@@ -339,7 +337,7 @@ async function checkDownloadCases(browser, baseUrl) {
       if (item.target === 'macos' && !text.includes('Apple notarized')) failures.push('macOS signing details missing');
       if (item.target === 'windows' && !text.includes('SmartScreen')) failures.push(`${item.name}: installer warning missing from group`);
       const releaseFile = await group.getByRole('link', { name: /^Download / }).first().getAttribute('href');
-      if (!releaseFile.startsWith('https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.5/')) {
+      if (!releaseFile.startsWith('https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/')) {
         failures.push(`${item.name}: platform download does not lead to a release file`);
       }
     }
