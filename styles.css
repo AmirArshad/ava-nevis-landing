@@ -1226,11 +1226,6 @@ html.js .mobile-menu.is-open {
   overflow-wrap: anywhere;
 }
 
-#setup .model-table td code {
-  display: inline;
-  white-space: nowrap;
-}
-
 .model-table td:last-child {
   color: var(--ink-2);
 }
@@ -1245,16 +1240,16 @@ html.js .mobile-menu.is-open {
 }
 
 @media (min-width: 768px) {
+  .compact-table th span {
+    margin-left: var(--space-2);
+  }
+
   .table-scroll tbody th {
     width: 31%;
   }
 
   .table-scroll tbody th code {
     white-space: nowrap;
-  }
-
-  #benchmarks ~ .table-scroll tbody th {
-    width: 52%;
   }
 }
 
@@ -1313,14 +1308,65 @@ html.js .mobile-menu.is-open {
     font-size: 13px;
     font-weight: 600;
   }
+}
 
-  #benchmarks ~ .table-scroll tbody tr {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+/* Short facts per row: these tables keep their columns on a phone. */
+.compact-table {
+  max-width: 696px;
+}
 
-  #benchmarks ~ .table-scroll td:last-child {
-    grid-column: auto;
-  }
+.compact-table th,
+.compact-table td {
+  padding-block: var(--space-2);
+}
+
+.compact-table tbody th {
+  width: 34%;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.language-table tbody th {
+  width: 46%;
+}
+
+.language-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.compact-table tbody tr {
+  scroll-margin-top: var(--space-4);
+}
+
+.compact-table tbody tr:target > * {
+  background: var(--surface-2);
+}
+
+.compact-table :is(th, td) :is(span, small) {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.compact-table th span {
+  white-space: nowrap;
+}
+
+.compact-table small {
+  display: block;
+  font-size: 13px;
+}
+
+.letter-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: var(--space-4) 0 0 calc(-1 * var(--space-2));
+}
+
+.letter-links a {
+  min-width: 36px;
+  padding: var(--space-2);
+  color: var(--accent);
+  text-align: center;
 }
 
 /* Download ledger: one ruled list, not three cards. */
