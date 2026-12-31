@@ -317,7 +317,7 @@
   if (persian) {
     DOWNLOADS.windows = {
       label: 'ویندوز',
-      note: 'v0.5.6 ·\u200f فایل نصب \u2066197 MiB\u2069 ·\u200f ویندوز 10 و 11 (x64)'
+      note: 'v0.5.6 ·\u200f فایل نصب \u2066197 MiB\u2069 ·\u200f ویندوز ۱۰ و ۱۱ (x64)'
     };
     DOWNLOADS.macos = {
       label: 'مک',
