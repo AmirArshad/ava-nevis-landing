@@ -115,7 +115,7 @@ export function buildPage(html, language, page, { version, sponsors }) {
   <div class="wrap">
     <nav class="footer-links" aria-label="${words.footer}">
       ${[outside(REPO, 'GitHub'), outside(`${REPO}/releases`, words.releases), sponsor('footer', outside(SPONSORS, words.support)),
-    ...['models', 'languages', 'setup', 'privacy'].map(name => link(pathOf(language, `${name}.html`), words[name])),
+    ...[['models'], ['languages'], ['setup'], ['privacy'], ['support', 'help']].map(([name, word = name]) => link(pathOf(language, `${name}.html`), words[word])),
     link(pathOf(language, 'compare/index.html'), words.compare),
     outside(`${REPO}/tree/v${version}/docs`, words.docs), outside(`${REPO}/releases/tag/v${version}`, words.changelog),
     ...others.map(code => link(pathOf(code, page), LANGUAGES[code].name, ` hreflang="${code}" lang="${code}"`)),
@@ -172,11 +172,11 @@ export function buildLanguageTable(html, english, language) {
 /* A new translation starts as the English page with the links, addresses and pictures of its language. */
 export function startPage(html, language) {
   return html
-    .replace(/href="(\/(?:#[^"]*|(?:models|languages|setup|privacy)\.html[^"]*|compare\/[^"]*)?)"/g, `href="/${language}$1"`)
+    .replace(/href="(\/(?:#[^"]*|(?:models|languages|setup|privacy|support)\.html[^"]*|compare\/[^"]*)?)"/g, `href="/${language}$1"`)
     .replace(/((?:src|srcset)=")(?:\.\.\/)?assets\/(?=[^"]*-(?:desktop|mobile)\.png)/g, `$1/assets/${language}/`)
     .replace(/((?:src|srcset|href)=")(?:\.\.\/)?assets\//g, '$1/assets/')
     .replace(/"inLanguage": "en-GB"/g, `"inLanguage": "${language}"`)
-    .replace(/"(@id|url|item)": ?"https:\/\/avanevis\.com\/((?:models|languages|setup|privacy)\.html|compare\/[^"#]*)?(#(?:page|breadcrumb|faq)|)"/g,
+    .replace(/"(@id|url|item)": ?"https:\/\/avanevis\.com\/((?:models|languages|setup|privacy|support)\.html|compare\/[^"#]*)?(#(?:page|breadcrumb|faq)|)"/g,
       (match, key, path = '', id) => `"${key}": "${ORIGIN}${language}/${path}${id}"`)
     /* The site and its maker are the same in every language. */
     .replace(/("@id": "https:\/\/avanevis\.com\/#(?:website|org)",\s*"name": "[^"]*",\s*"url": ")[^"]*/g, `$1${ORIGIN}`)

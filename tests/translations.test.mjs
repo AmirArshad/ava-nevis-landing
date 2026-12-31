@@ -41,7 +41,7 @@ const numbers = (html, digits = text => text) => {
 };
 const meta = (html, name) => decode(html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1] || '');
 /* Where an English link should go on a translated page. */
-const localised = language => href => (/^\/(?:$|#|models\.html|languages\.html|setup\.html|privacy\.html|compare\/)/.test(href) ? `/${language}${href}` : href);
+const localised = language => href => (/^\/(?:$|#|models\.html|languages\.html|setup\.html|privacy\.html|support\.html|compare\/)/.test(href) ? `/${language}${href}` : href);
 /* What belongs together in each installer row: file, link, size and both copies of the digest. */
 const installersOf = html => html.split('<div class="ledger-asset">').slice(1).map(row =>
   [/<code>([^<]+)/, /href="([^"]+)"/, /(\d+ MiB)/, /<code title="SHA-256">([^<]+)/, /data-sha="([^"]+)"/].map(pattern => row.match(pattern)?.[1]));

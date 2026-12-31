@@ -7,7 +7,7 @@
  */
 
 export const ORIGIN = 'https://avanevis.com/';
-export const PAGES = ['index.html', 'models.html', 'languages.html', 'setup.html', 'privacy.html',
+export const PAGES = ['index.html', 'models.html', 'languages.html', 'setup.html', 'privacy.html', 'support.html',
   'compare/index.html', 'compare/otter.html', 'compare/granola.html', 'compare/fireflies.html',
   'compare/macwhisper.html', 'compare/fathom.html'];
 
@@ -17,7 +17,7 @@ export const LANGUAGES = {
     dir: 'ltr', locale: 'en_GB', name: 'English',
     skip: 'Skip to content', language: 'Site language', separator: ', ',
     primary: 'Primary', mobile: 'Mobile', menu: 'Menu', footer: 'Footer',
-    privacy: 'Privacy', how: 'How it works', faq: 'FAQ', models: 'Models', languages: 'Languages', setup: 'Setup',
+    privacy: 'Privacy', how: 'How it works', faq: 'FAQ', models: 'Models', languages: 'Languages', setup: 'Setup', help: 'Support',
     compare: 'Compare', download: 'Download', releases: 'Releases', docs: 'Docs', changelog: 'Changelog',
     sponsor: 'Sponsor', support: 'Support AvaNevis',
     licence: 'AvaNevis is free and open source under the MIT licence.', cookies: 'This site sets no cookies.',
@@ -29,7 +29,7 @@ export const LANGUAGES = {
     offer: 'این صفحه را به فارسی بخوانید', dismiss: 'بستن پیشنهاد زبان',
     skip: 'رفتن به محتوای اصلی', language: 'زبان سایت', separator: '، ',
     primary: 'منوی اصلی', mobile: 'منوی موبایل', menu: 'منو', footer: 'پیوندهای پایین صفحه',
-    privacy: 'حریم خصوصی', how: 'روش کار', faq: 'پرسش‌ها', models: 'مدل‌ها', languages: 'زبان‌ها', setup: 'راه‌اندازی',
+    privacy: 'حریم خصوصی', how: 'روش کار', faq: 'پرسش‌ها', models: 'مدل‌ها', languages: 'زبان‌ها', setup: 'راه‌اندازی', help: 'پشتیبانی',
     compare: 'مقایسه', download: 'دانلود', releases: 'نسخه‌ها', docs: 'مستندات', changelog: 'تغییرات',
     sponsor: 'حمایت', support: 'حمایت از AvaNevis',
     licence: 'AvaNevis رایگان و متن‌باز است و با مجوز MIT منتشر می‌شود.', cookies: 'این سایت هیچ کوکی‌ای ذخیره نمی‌کند.',

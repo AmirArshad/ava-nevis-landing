@@ -2153,6 +2153,7 @@ body:has(.not-found-main) {
   list-style: disc;
 }
 
+.policy ol,
 .doc-article ol {
   margin: 0 0 var(--space-4);
   padding-inline-start: var(--space-5);
@@ -2160,6 +2161,7 @@ body:has(.not-found-main) {
 }
 
 .policy ul li,
+.policy ol li,
 .doc-article ul li,
 .doc-article ol li {
   margin-bottom: var(--space-2);
@@ -2182,6 +2184,10 @@ html[lang="fa"] :is(h1, h2) {
 
 html[lang="fa"] h3 {
   line-height: 1.5;
+}
+
+html[lang="fa"] .policy ol {
+  list-style-type: persian;
 }
 
 [dir="rtl"] .sha-details summary::before {

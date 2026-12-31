@@ -197,6 +197,17 @@ async function checkWidth(browser, baseUrl, width) {
     if (privacyMetrics.overflow > 0) failures.push(`360px: privacy.html overflows by ${privacyMetrics.overflow}px`);
     if (privacyMetrics.navHeight > 66) failures.push(`360px: privacy.html .site-nav height is ${privacyMetrics.navHeight}px (> 66px)`);
     await page.screenshot({ path: join(SCREENSHOT_DIR, 'privacy-360.png'), fullPage: true });
+
+    /* Support page renders cleanly as a single-row 64px header at mobile width. */
+    await page.goto(`${baseUrl}/support.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const supportMetrics = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      navHeight: document.querySelector('.site-nav').getBoundingClientRect().height
+    }));
+    if (supportMetrics.overflow > 0) failures.push(`360px: support.html overflows by ${supportMetrics.overflow}px`);
+    if (supportMetrics.navHeight > 66) failures.push(`360px: support.html .site-nav height is ${supportMetrics.navHeight}px (> 66px)`);
+    await page.screenshot({ path: join(SCREENSHOT_DIR, 'support-360.png'), fullPage: true });
   }
 
   if (width === 1440) {
@@ -242,6 +253,16 @@ async function checkWidth(browser, baseUrl, width) {
     }));
     if (privacyDesktop.overflow > 0) failures.push(`1440px: privacy.html overflows by ${privacyDesktop.overflow}px`);
     if (privacyDesktop.navHeight > 66) failures.push(`1440px: privacy.html .site-nav height is ${privacyDesktop.navHeight}px (> 66px)`);
+
+    /* Support page renders cleanly as a single-row 64px header at desktop width. */
+    await page.goto(`${baseUrl}/support.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const supportDesktop = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      navHeight: document.querySelector('.site-nav').getBoundingClientRect().height
+    }));
+    if (supportDesktop.overflow > 0) failures.push(`1440px: support.html overflows by ${supportDesktop.overflow}px`);
+    if (supportDesktop.navHeight > 66) failures.push(`1440px: support.html .site-nav height is ${supportDesktop.navHeight}px (> 66px)`);
 
     /* 404 page loads cleanly without errors or third-party requests. */
     await page.goto(`${baseUrl}/404.html`, { waitUntil: 'networkidle' });

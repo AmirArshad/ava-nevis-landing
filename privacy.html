@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | AvaNevis</title>
-<meta name="description" content="Privacy policy for AvaNevis, a local audio recorder and transcriber. Your audio and transcripts stay on your device. No telemetry, no audio uploads.">
+<meta name="description" content="Privacy policy for AvaNevis on Windows, macOS, Linux and iPhone. Your audio and transcripts stay on your device. No telemetry, no audio uploads.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://avanevis.com/privacy.html">
 <link rel="alternate" hreflang="en" href="https://avanevis.com/privacy.html">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="fa_IR">
 <meta property="og:title" content="Privacy Policy | AvaNevis">
-<meta property="og:description" content="Privacy policy for AvaNevis, a local audio recorder and transcriber. Your audio and transcripts stay on your device.">
+<meta property="og:description" content="Privacy policy for AvaNevis on Windows, macOS, Linux and iPhone. Your audio and transcripts stay on your device.">
 <meta property="og:image" content="https://avanevis.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <meta property="og:url" content="https://avanevis.com/privacy.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy Policy | AvaNevis">
-<meta name="twitter:description" content="Privacy policy for AvaNevis, a local audio recorder and transcriber. Your audio and transcripts stay on your device.">
+<meta name="twitter:description" content="Privacy policy for AvaNevis on Windows, macOS, Linux and iPhone. Your audio and transcripts stay on your device.">
 <meta name="twitter:image" content="https://avanevis.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="AvaNevis Library view showing the Project planning transcript. Transcribe audio and video on your own computer.">
 <script type="application/ld+json">
@@ -35,7 +35,7 @@
   "@id": "https://avanevis.com/privacy.html#page",
   "name": "Privacy Policy | AvaNevis",
   "url": "https://avanevis.com/privacy.html",
-  "description": "Privacy policy for AvaNevis, a local audio recorder and transcriber. Your audio and transcripts stay on your device.",
+  "description": "Privacy policy for AvaNevis on Windows, macOS, Linux and iPhone. Your audio and transcripts stay on your device.",
   "inLanguage": "en-GB",
   "datePublished": "2026-12-02",
   "dateModified": "2026-12-31",
@@ -101,11 +101,19 @@
 <main class="privacy-main">
   <article class="policy" id="policy">
     <h1>Privacy policy</h1>
-    <p class="meta">Last updated: 31 December 2026. Applies to AvaNevis v0.5.6.</p>
+    <p class="meta">Last updated: 31 December 2026. Applies to AvaNevis v0.5.6 for Windows, macOS and Linux, and to the AvaNevis app for iPhone, version 1.0.</p>
 
-    <p>AvaNevis is a free, open-source audio recorder and transcription app for Windows, macOS and Linux. Recording, transcription, speaker identification, and Summaries &amp; Chat run locally on your device. AvaNevis has no account system, no telemetry, and no background audio uploads.</p>
+    <p>AvaNevis records audio, transcribes it, identifies speakers and writes summaries on your own device. AvaNevis has no account system, no telemetry, and no background audio uploads. This is true of the desktop app and the iPhone app. They store and delete recordings in different ways, so each has its own part here:</p>
+    <ul>
+      <li><a class="text-link" href="#desktop">AvaNevis for Windows, macOS and Linux</a></li>
+      <li><a class="text-link" href="#iphone">AvaNevis for iPhone</a></li>
+      <li><a class="text-link" href="#website">This website</a>, <a class="text-link" href="#email">email to support</a> and <a class="text-link" href="#contact">contact</a></li>
+    </ul>
 
-    <h2 id="recording-storage">Where recordings are stored and how to delete them</h2>
+    <h2 id="desktop">AvaNevis for Windows, macOS and Linux</h2>
+    <p>AvaNevis for desktop is a free, open-source audio recorder and transcription app. Recording, transcription, speaker identification, and Summaries &amp; Chat run locally on your computer.</p>
+
+    <h3 id="recording-storage">Where recordings are stored and how to delete them</h3>
     <ul>
       <li><strong>Audio recordings.</strong> Captured from your microphone and desktop audio, or imported from audio and video files you choose. From a video, AvaNevis stores only the first audio track.</li>
       <li><strong>Transcripts, search indexes and related files.</strong> Speaker names, summaries and Chat threads stay in the app's user-data directory.</li>
@@ -126,8 +134,8 @@
     <p>If a library file is damaged, AvaNevis saves a local backup copy in the recordings folder before repairing it. If AvaNevis finds audio it cannot match to a recording, such as part of a recording you discarded, it keeps the audio on your computer and lists it under <strong>Needs attention</strong> in the Library.</p>
     <p>If you uninstall a version that you downloaded directly, the user-data directory stays on disk. Delete that folder to remove the app data that remains there. If you uninstall the Microsoft Store version, Windows deletes your recordings with the app, so export them first. Delete any original imports or exports separately if you no longer want them.</p>
 
-    <h2>When AvaNevis uses the network</h2>
-    <p>AvaNevis works offline for recording and for transcription with downloaded models. It uses the internet only for these tasks:</p>
+    <h3>When the desktop app uses the network</h3>
+    <p>The desktop app works offline for recording and for transcription with downloaded models. It uses the internet only for these tasks:</p>
     <ul>
       <li><strong>Transcription setup.</strong> With your approval, downloads the models for your languages (Parakeet v3, TinyASR, or Qwen3-ASR with its runtime) and a small file that detects a wrong language. All of them run on your device. The app shows the exact size and source before the download. If you choose an NVIDIA GPU on Windows or Linux, it also downloads the CUDA 13 runtime.</li>
       <li><strong>Optional add-ons.</strong> Speaker identification and Summaries &amp; Chat install only when you start their setup. They never fall back to cloud processing.</li>
@@ -136,22 +144,78 @@
     </ul>
     <p>Download hosts such as Hugging Face, GitHub and the Python Package Index see standard request metadata like your IP address. That is the same metadata they see when you download a file in a browser. AvaNevis never sends your recordings, transcripts, or personal content to any service.</p>
 
-    <h2>Speaker identification</h2>
+    <h3>Speaker identification</h3>
     <p>Speakrs 0.8.1 runs locally with CoreML on Apple Silicon and driver-only CUDA on Turing or newer NVIDIA GPUs on Windows and Linux.</p>
 
-    <h2>Permissions</h2>
-    <p>AvaNevis requests microphone and desktop-audio permission only to record. It never accesses your camera or music library. You can revoke permissions in your operating system's settings at any time. Recording stops working until you grant permission again.</p>
+    <h3>Permissions</h3>
+    <p>The desktop app requests microphone and desktop-audio permission only to record. It never accesses your camera or music library. You can revoke permissions in your operating system's settings at any time. Recording stops working until you grant permission again.</p>
 
-    <h2>This website</h2>
+    <h2 id="iphone">AvaNevis for iPhone</h2>
+    <p>This part covers the AvaNevis app for iPhone, version 1.0. Recordings, transcripts and summaries are made and kept on your iPhone. The app does not send them to us or to any other service. It has no sync, no ads, no tracking, no analytics and no crash reporting code.</p>
+
+    <h3 id="iphone-data">What the app keeps on your iPhone</h3>
+    <p>The app uses this data only to record, play, transcribe, search, summarise and share your recordings on your iPhone:</p>
+    <ul>
+      <li><strong>Recordings.</strong> The audio, its title, date, length and tag, and the name of the microphone, which can be the name of your headset. The app uses the microphone only for recordings you start. A recording goes on when you lock your iPhone or use another app, until you stop it.</li>
+      <li><strong>Imported files.</strong> You choose each audio file or video in Files or Photos. The app saves the audio only, and from a video only the first audio track. It does not change the original, and it removes its working copy after the import. The app cannot see the rest of your photo library. If the original is in iCloud, iOS downloads it first.</li>
+      <li><strong>Files you share to AvaNevis.</strong> When you share a file from another app, a copy waits in a private folder of AvaNevis until you import or remove it.</li>
+      <li><strong>Transcripts, speakers and summaries.</strong> The text, the parts that belong to each speaker, the names you give them, and your summaries. To tell speakers apart, the app compares the voices within a recording. It saves no voice profile of them. With each result it notes which model made it, and your iPhone model and iOS version.</li>
+      <li><strong>Settings and search.</strong> Your choices in the app, and an index of the words in your transcripts so that you can search them.</li>
+    </ul>
+    <p>Other apps cannot open these files. If your iPhone has a passcode, iOS keeps them encrypted after a restart until you enter it for the first time. You can also turn on a lock with Face ID or your passcode in <strong>Settings</strong>, under <strong>Privacy</strong>. iOS does the check and tells the app only whether it succeeded. AvaNevis never receives your face data or passcode.</p>
+
+    <h3 id="iphone-exports">Exports and sharing</h3>
+    <p>When you share a transcript or summary, the app also saves the file in its <strong>Exports</strong> folder. You find it in the Files app, under <strong>On My iPhone</strong>, <strong>AvaNevis</strong>. Anyone who can use your iPhone can open these files. The app lock does not cover them. For shared audio, the app makes a temporary copy and removes it afterwards. The app or person you share with has its own copy, and AvaNevis cannot delete that one.</p>
+
+    <h3 id="iphone-deletion">How long data is kept and how to delete it</h3>
+    <p>Your data stays on your iPhone until you delete it.</p>
+    <ul>
+      <li><strong>Recently Deleted:</strong> a recording you delete moves there with its transcript and summaries. You can restore it for 30 days.</li>
+      <li><strong>Permanent deletion:</strong> after 30 days the app deletes the recording. It checks when you open the app or the Library, and needs a second check at least a day later. A recording can therefore stay longer than 30 days, above all if you do not open the app.</li>
+      <li><strong>Delete sooner:</strong> open <strong>Recently Deleted</strong> from the Library or from <strong>Settings</strong>, then choose <strong>Delete now</strong> or <strong>Delete all</strong>. You cannot undo this.</li>
+      <li><strong>Discard:</strong> a recording you discard while recording is deleted at once and does not go to Recently Deleted.</li>
+      <li><strong>Exports:</strong> these stay when you delete a recording. Remove them in Files, or in <strong>Settings</strong> with <strong>Delete exported files</strong>.</li>
+      <li><strong>Delete the app:</strong> iOS then deletes everything AvaNevis stored on your iPhone, including recordings, exports and downloaded models. Copies in device backups, and files you saved or shared elsewhere, are not deleted.</li>
+    </ul>
+    <p>We hold no copy of your recordings, transcripts or summaries, so we cannot see, restore or delete them for you.</p>
+
+    <h3 id="iphone-backup">Device backups</h3>
+    <p>Backups of your iPhone include your recordings, transcripts and summaries, also those in Recently Deleted, until you choose otherwise. To leave them out, open <strong>Settings</strong> in AvaNevis and turn off <strong>Include recordings</strong> under <strong>Device backup</strong>. The app then asks iOS to leave them out of later backups. Exports and app settings are part of the backup in both cases.</p>
+    <p>If you use iCloud Backup, the backup is stored with Apple. Backups made before you changed the choice can still contain your recordings. Apple explains <a class="text-link" href="https://support.apple.com/108922">how to view and delete iCloud backups</a>.</p>
+
+    <h3 id="iphone-network">When the iPhone app uses the network</h3>
+    <p>The app itself connects to the internet only to download models. A download starts after you agree to it. It can continue after you leave the app, and an unfinished one continues when you open the app again. By default, the app downloads over Wi-Fi only. It uses mobile data only if you allow it.</p>
+    <ul>
+      <li><strong>Host:</strong> all models come from Hugging Face (<code>huggingface.co</code> and its file server <code>us.aws.cdn.hf.co</code>). The app uses the AvaNevis copy there first. If that fails, it uses the original publisher’s copy, also on Hugging Face.</li>
+      <li><strong>What the host sees:</strong> your IP address, the file requested, and that the request comes from AvaNevis. The app sends no account, no device identifier and nothing from your recordings. The <a class="text-link" href="https://huggingface.co/privacy">Hugging Face privacy policy</a> applies to these requests.</li>
+    </ul>
+
+    <h3 id="iphone-apple">Features that come from Apple</h3>
+    <ul>
+      <li><strong>Apple Speech:</strong> for some languages, the app uses the speech recognition built into iOS, which runs on your iPhone. When you agree to a language, iOS downloads its language pack from Apple and keeps it up to date.</li>
+      <li><strong>Apple Intelligence:</strong> if you choose it for summaries, the app uses Apple’s model on your iPhone. It does not use a server model.</li>
+      <li><strong>Notifications and the Lock Screen:</strong> notifications are made on your iPhone, not sent from a server. They say what happened, for example that a transcript is ready. Notifications and the recording display on the Lock Screen never show a recording’s title or words.</li>
+      <li><strong>Crash and usage data:</strong> iOS has a setting called <strong>Share With App Developers</strong>. If it is on, Apple can give us crash and usage data about AvaNevis. Apple says this data does not personally identify you. We use it only to find and fix problems. You can turn it off in the Settings app of your iPhone, under <strong>Privacy &amp; Security</strong>, <strong>Analytics &amp; Improvements</strong>. See <a class="text-link" href="https://www.apple.com/legal/privacy/data/en/app-analytics/">Apple’s explanation</a>.</li>
+      <li><strong>Test versions:</strong> if you test a version through TestFlight, Apple also sends us crash logs, usage data and the feedback you write. This can include your name and email address. See <a class="text-link" href="https://www.apple.com/legal/privacy/data/en/test-flight/">Apple’s explanation of TestFlight</a>.</li>
+    </ul>
+
+    <h3 id="iphone-permissions">Permissions and how to withdraw them</h3>
+    <p>The app asks for the microphone when you first record, and for notifications when you turn one on. Face ID is used only for the app lock. You can withdraw each permission in the Settings app of your iPhone, under <strong>Apps</strong>, <strong>AvaNevis</strong>. Without the microphone you can still import files and use your library.</p>
+
+    <h2 id="website">This website</h2>
     <p>This website sets no cookies and runs no analytics. Every font, image and script is self-hosted, so loading this site makes zero third-party requests. If you choose a language or dismiss a language suggestion, this site saves that choice in your browser until you clear the site’s data.</p>
+    <p>GitHub Pages hosts this website. GitHub stores the IP address of each visitor for security purposes, as <a class="text-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">its documentation</a> says. The privacy and support links in the iPhone app open this website in your browser.</p>
+
+    <h2 id="email">Email to support</h2>
+    <p>If you write to us, we receive your email address and what you put in the message. We use them only to answer you and to fix the problem you describe. Our email provider handles the message for us. To have your emails deleted, ask at the same address. Please do not send recordings or transcripts. The <a class="text-link" href="/support.html#contact">support page</a> says what helps us.</p>
 
     <h2>Children</h2>
-    <p>AvaNevis is not directed at children under 13. It does not collect personal information from anyone, since all processing stays on your device.</p>
+    <p>AvaNevis is not directed at children under 13. The apps do not collect personal information from anyone, since all processing stays on your device.</p>
 
     <h2>Changes to this policy</h2>
     <p>If AvaNevis adds a cloud-connected feature, we will update this policy before that feature ships. The release notes will also state the change.</p>
 
-    <h2>Contact</h2>
+    <h2 id="contact">Contact</h2>
     <p>Email <a class="text-link" href="mailto:support@avanevis.com">support@avanevis.com</a> or ask about this policy on GitHub at <a class="text-link" href="https://github.com/AmirArshad/ava-nevis">https://github.com/AmirArshad/ava-nevis</a>. Amir Arshad maintains the project under the MIT licence.</p>
 
     <p><a class="text-link" href="/">Back to the AvaNevis home page</a></p>
@@ -168,6 +232,7 @@
       <a class="text-link" href="/languages.html">Languages</a>
       <a class="text-link" href="/setup.html">Setup</a>
       <a class="text-link" href="/privacy.html">Privacy</a>
+      <a class="text-link" href="/support.html">Support</a>
       <a class="text-link" href="/compare/">Compare</a>
       <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/tree/v0.5.6/docs" target="_blank" rel="noopener">Docs</a>
       <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.6" target="_blank" rel="noopener">Changelog</a>

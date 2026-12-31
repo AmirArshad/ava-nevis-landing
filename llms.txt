@@ -55,7 +55,8 @@ Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is 
 ## Privacy
 
 - [Privacy](https://avanevis.com/#privacy): record without an account or audio uploads.
-- [Privacy policy](https://avanevis.com/privacy.html#recording-storage): local storage, Recently Deleted, permanent deletion, download hosts and update checks.
+- [Privacy policy](https://avanevis.com/privacy.html#recording-storage): local storage, Recently Deleted, permanent deletion, download hosts and update checks. It covers AvaNevis for Windows, macOS and Linux, and [the AvaNevis app for iPhone, version 1.0](https://avanevis.com/privacy.html#iphone).
+- [Support](https://avanevis.com/support.html): the support email address, what to include in a message, and help for the iPhone and desktop apps.
 
 ## FAQ
 

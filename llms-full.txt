@@ -33,6 +33,10 @@ A deleted recording moves to Recently Deleted. You can restore it for 30 days, a
 
 [Recording storage and deletion](https://avanevis.com/privacy.html#recording-storage)
 
+### Privacy policy and support
+
+This page describes the desktop app. The [privacy policy](https://avanevis.com/privacy.html) covers AvaNevis for Windows, macOS and Linux, and [the AvaNevis app for iPhone, version 1.0](https://avanevis.com/privacy.html#iphone), in separate parts. The [support page](https://avanevis.com/support.html) has the contact address, support@avanevis.com, and help for both apps.
+
 ## From a recording to a cited answer
 
 In “Project planning”, Robin promises to collect feedback. Select the citation in the Chat answer to check their words.

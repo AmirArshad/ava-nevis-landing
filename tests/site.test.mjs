@@ -62,7 +62,7 @@ const COMPARISONS = {
   'compare/fathom.html': 'AvaNevis vs Fathom'
 };
 const COMPARE_FILES = Object.keys(COMPARISONS);
-const HTML_FILES = ['index.html', 'models.html', 'languages.html', 'setup.html', 'privacy.html', '404.html', ...COMPARE_FILES];
+const HTML_FILES = ['index.html', 'models.html', 'languages.html', 'setup.html', 'privacy.html', 'support.html', '404.html', ...COMPARE_FILES];
 const SITE_FILES = [...HTML_FILES, 'styles.css', 'main.js', 'lang.js'];
 /* Published date and installer facts, written by scripts/fill-release.mjs. */
 const RELEASE = JSON.parse(await read('tests/release.json'));
@@ -434,6 +434,23 @@ test('content is visible without reveal scripts and motion can be reduced', asyn
   assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'), 'CSS respects reduced motion');
 });
 
+test('the privacy policy and support page, which the iPhone app links to, cover that app', async () => {
+  const privacy = await read('privacy.html');
+  for (const id of ['desktop', 'iphone', 'iphone-data', 'iphone-deletion', 'iphone-network', 'iphone-permissions', 'website', 'email', 'contact']) {
+    assert.ok(privacy.includes(` id="${id}"`), `privacy.html has #${id}`);
+  }
+  const support = await read('support.html');
+  assert.match(support.match(/<h2 id="contact">[\s\S]*?<h2/)[0], /href="mailto:support@avanevis\.com"/);
+  for (const [, page, id] of (privacy + support).matchAll(/href="\/(privacy|support)\.html#([^"]+)"/g)) {
+    assert.ok((page === 'privacy' ? privacy : support).includes(` id="${id}"`), `${page}.html has #${id}`);
+  }
+  for (const file of HTML_FILES) {
+    assert.match(await read(file), /<footer[\s\S]*href="\/support\.html"/, `${file}: support link in the footer`);
+  }
+  /* Not released yet: no store link. */
+  assert.doesNotMatch(privacy + support, /apps\.apple\.com/);
+});
+
 test('privacy and setup pages have shared nav wrapper and link back to the home page', async () => {
   const privacy = await read('privacy.html');
   assert.ok(privacy.includes('class="site-nav-inner"'), 'privacy.html uses site-nav-inner');
@@ -472,7 +489,8 @@ test('SEO: titles, descriptions, canonicals and social cards', async () => {
     'models.html': { url: 'https://avanevis.com/models.html', title: 'TinyASR, Parakeet v3 and other local models | AvaNevis' },
     'languages.html': { url: 'https://avanevis.com/languages.html', title: 'Offline transcription in 70 languages | AvaNevis' },
     'setup.html': { url: 'https://avanevis.com/setup.html', title: 'AvaNevis setup and hardware requirements' },
-    'privacy.html': { url: 'https://avanevis.com/privacy.html', title: 'Privacy Policy | AvaNevis' }
+    'privacy.html': { url: 'https://avanevis.com/privacy.html', title: 'Privacy Policy | AvaNevis' },
+    'support.html': { url: 'https://avanevis.com/support.html', title: 'Support and contact | AvaNevis' }
   };
   for (const [page, title] of Object.entries(COMPARISONS)) {
     const url = page === 'compare/index.html' ? 'https://avanevis.com/compare/' : `https://avanevis.com/${page}`;
@@ -611,7 +629,11 @@ test('SEO: structured data parses and matches the visible page', async () => {
   assert.equal(privacyBlocks[0]['@type'], 'WebPage', 'privacy page type');
   assert.equal(privacyBlocks[0].url, 'https://avanevis.com/privacy.html', 'privacy canonical URL');
   assert.equal(privacyBlocks[0].dateModified, RELEASE.date, 'privacy dateModified matches the visible last-updated date');
-  assert.ok(privacy.includes(`Last updated: ${RELEASE.longDate}. Applies to AvaNevis v0.5.6.`), 'visible last-updated date');
+  assert.ok(privacy.includes(`Last updated: ${RELEASE.longDate}. Applies to AvaNevis v0.5.6 for Windows, macOS and Linux, and to the AvaNevis app for iPhone, version 1.0.`), 'visible last-updated date and both apps');
+
+  const support = JSON.parse((await read('support.html')).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(support['@type'], 'WebPage', 'support page type');
+  assert.equal(support.url, 'https://avanevis.com/support.html', 'support canonical URL');
 });
 
 test('the language table, its structured data and the crawler file list the same 70 languages', async () => {
@@ -664,6 +686,7 @@ test('sitemap.xml lists the canonical pages', async () => {
   assert.ok(sitemap.includes('<loc>https://avanevis.com/languages.html</loc>'), 'languages URL listed');
   assert.ok(sitemap.includes('<loc>https://avanevis.com/setup.html</loc>'), 'setup URL listed');
   assert.ok(sitemap.includes('<loc>https://avanevis.com/privacy.html</loc>'), 'privacy URL listed');
+  assert.ok(sitemap.includes('<loc>https://avanevis.com/support.html</loc>'), 'support URL listed');
   for (const page of COMPARE_FILES) {
     const url = page === 'compare/index.html' ? 'https://avanevis.com/compare/' : `https://avanevis.com/${page}`;
     assert.ok(sitemap.includes(`<loc>${url}</loc>\n    <lastmod>${RELEASE.date}</lastmod>`), page);
