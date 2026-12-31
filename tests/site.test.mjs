@@ -21,6 +21,7 @@ import { readFile, stat, readdir } from 'node:fs/promises';
 import { join, dirname, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { LANGUAGES, PAGES, TRANSLATIONS, fileOf, pathOf } from '../scripts/site.mjs';
 import { FILES, INSTALLERS, PLACEHOLDER, fill, releaseFacts } from '../scripts/fill-release.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -86,9 +87,9 @@ test('required assets exist and are valid images', async () => {
     'assets/chat-hero-desktop.png': { width: 1328, height: 1096 },
     'assets/chat-hero-mobile.png': { width: 1168, height: 1030 }
   };
-  /* Persian pages show the same views with a Persian recording. */
+  /* Translated pages show the same views with a recording in their language. */
   for (const [rel, size] of Object.entries(pngs)) {
-    if (!rel.includes('logo')) pngs[rel.replace('assets/', 'assets/fa/')] = size;
+    if (!rel.includes('logo')) for (const language of TRANSLATIONS) pngs[rel.replace('assets/', `assets/${language}/`)] = size;
   }
   for (const [rel, expected] of Object.entries(pngs)) {
     const buffer = await readFile(join(ROOT, rel));
@@ -212,8 +213,9 @@ test('header navigation is in top-to-bottom page order without duplicate downloa
 
     /* The language menu names every language, marks this one and stays on the same page. */
     if (page === '404.html') continue;
-    const path = page.replace(/index\.html$/, '');
-    for (const [file, current, others] of [[page, 'en', [['fa', `/fa/${path}`]]], [`fa/${page}`, 'fa', [['en', `/${path}`]]]]) {
+    for (const current of Object.keys(LANGUAGES)) {
+      const file = fileOf(current, page);
+      const others = Object.keys(LANGUAGES).filter((code) => code !== current).map((code) => [code, pathOf(code, page)]);
       const source = await read(file);
       const list = source.match(/<details class="nav-lang" id="site-language">[\s\S]*?<\/details>/)?.[0] || '';
       assert.deepEqual([...list.matchAll(/<a href="([^"]+)" hreflang="(\w+)" lang="\2"/g)].map((m) => [m[2], m[1]]), others, `${file}: language menu`);
@@ -664,8 +666,9 @@ test('sitemap.xml lists the canonical pages', async () => {
     const url = page === 'compare/index.html' ? 'https://avanevis.com/compare/' : `https://avanevis.com/${page}`;
     assert.ok(sitemap.includes(`<loc>${url}</loc>\n    <lastmod>${RELEASE.date}</lastmod>`), page);
   }
-  /* Every page has a Persian version, checked in persian.test.mjs. */
-  assert.equal(sitemap.split('<loc>').length - 1, 2 * (5 + COMPARE_FILES.length));
+  /* The translated pages are checked in translations.test.mjs. */
+  assert.deepEqual([...PAGES].sort(), HTML_FILES.filter((page) => page !== '404.html').sort(), 'page list in site.mjs');
+  assert.equal(sitemap.split('<loc>').length - 1, Object.keys(LANGUAGES).length * PAGES.length);
   assert.ok(!/<loc>\//.test(sitemap), 'no relative URLs in the sitemap');
 });
 
@@ -794,6 +797,11 @@ test('GitHub Sponsors placements are either cleanly inactive or cleanly active',
   const allPages = HTML_FILES;
   const indexHtml = await read('index.html');
   const active = indexHtml.includes(sponsorsUrl);
+  for (const language of TRANSLATIONS) {
+    const html = await read(fileOf(language, 'index.html'));
+    assert.equal(html.split(sponsorsUrl).length, indexHtml.split(sponsorsUrl).length, `${language}: as many sponsor links as in English`);
+    assert.equal(html.split('<!-- sponsors:').length, indexHtml.split('<!-- sponsors:').length, `${language}: as many empty slots as in English`);
+  }
 
   for (const page of allPages) {
     const html = await read(page);

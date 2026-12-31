@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "check:responsive": "node scripts/check-responsive.mjs",
+    "pages": "node scripts/build-pages.mjs",
     "release:fill": "node scripts/fill-release.mjs",
     "serve": "node scripts/serve.mjs",
     "sponsors:disable": "node scripts/toggle-sponsors.mjs disable",

@@ -10,45 +10,22 @@
  */
 
 import { readFile, writeFile, mkdir, unlink } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LANGUAGES, fileOf } from './site.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SPONSORS_URL = 'https://github.com/sponsors/AmirArshad';
-const SPONSORS_LABEL = 'Support AvaNevis';
-const NAV_LABEL = 'Sponsor';
+const linkOf = (style, words) => `<a${style} href="${SPONSORS_URL}" target="_blank" rel="noopener">${words}</a>`;
 
-const ALL_PAGES = [
-  'index.html',
-  'setup.html',
-  'privacy.html',
-  '404.html',
-  'compare/index.html',
-  'compare/otter.html',
-  'compare/granola.html',
-  'compare/fireflies.html',
-  'compare/macwhisper.html',
-  'compare/fathom.html'
+/* The links outside the parts that build-pages.mjs writes. It takes its own from .github/FUNDING.yml. */
+const LINKS = [
+  ...Object.keys(LANGUAGES).map(language => [fileOf(language, 'index.html'), 'open-source', ' class="text-link os-sponsor-link"', LANGUAGES[language].support]),
+  ['404.html', 'nav', ' class="nav-sponsor"', LANGUAGES.en.sponsor],
+  ['404.html', 'mobile-nav', '', LANGUAGES.en.support],
+  ['404.html', 'footer', ' class="text-link"', LANGUAGES.en.support]
 ];
-
-const SLOTS = {
-  nav: {
-    marker: '<!-- sponsors:nav -->',
-    active: `<a class="nav-sponsor" href="${SPONSORS_URL}" target="_blank" rel="noopener">${NAV_LABEL}</a>`
-  },
-  mobileNav: {
-    marker: '<!-- sponsors:mobile-nav -->',
-    active: `<a href="${SPONSORS_URL}" target="_blank" rel="noopener">${SPONSORS_LABEL}</a>`
-  },
-  openSource: {
-    marker: '<!-- sponsors:open-source -->',
-    active: `<a class="text-link os-sponsor-link" href="${SPONSORS_URL}" target="_blank" rel="noopener">${SPONSORS_LABEL}</a>`
-  },
-  footer: {
-    marker: '<!-- sponsors:footer -->',
-    active: `<a class="text-link" href="${SPONSORS_URL}" target="_blank" rel="noopener">${SPONSORS_LABEL}</a>`
-  }
-};
 
 const mode = process.argv[2];
 if (mode !== 'enable' && mode !== 'disable') {
@@ -58,24 +35,14 @@ if (mode !== 'enable' && mode !== 'disable') {
 
 const enable = mode === 'enable';
 
-for (const rel of ALL_PAGES) {
-  const fullPath = join(ROOT, rel);
-  let html = await readFile(fullPath, 'utf8');
-  const expectedSlots = rel === 'index.html'
-    ? ['nav', 'mobileNav', 'openSource', 'footer']
-    : ['nav', 'mobileNav', 'footer'];
-
-  for (const key of expectedSlots) {
-    const { marker, active } = SLOTS[key];
-    const from = enable ? marker : active;
-    const to = enable ? active : marker;
-    if (html.includes(from)) {
-      html = html.replace(from, to);
-    } else if (!html.includes(to)) {
-      throw new Error(`${rel}: missing expected ${key} slot (${from})`);
-    }
-  }
-  await writeFile(fullPath, html, 'utf8');
+for (const [rel, slot, style, words] of LINKS) {
+  const path = join(ROOT, rel);
+  const html = await readFile(path, 'utf8');
+  const marker = `<!-- sponsors:${slot} -->`;
+  const link = linkOf(style, words);
+  const [from, to] = enable ? [marker, link] : [link, marker];
+  if (html.includes(from)) await writeFile(path, html.replace(from, to), 'utf8');
+  else if (!html.includes(to)) throw new Error(`${rel}: missing expected ${slot} slot (${from})`);
 }
 
 const fundingPath = join(ROOT, '.github/FUNDING.yml');
@@ -90,4 +57,5 @@ if (enable) {
   }
 }
 
-console.log(`GitHub Sponsors ${enable ? 'enabled' : 'disabled'} across ${ALL_PAGES.length} pages.`);
+execFileSync(process.execPath, [join(ROOT, 'scripts/build-pages.mjs')], { stdio: 'inherit' });
+console.log(`GitHub Sponsors ${enable ? 'enabled' : 'disabled'} on every page.`);

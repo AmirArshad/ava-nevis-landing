@@ -9,7 +9,29 @@
   'use strict';
 
   var rtl = document.documentElement.dir === 'rtl';
-  var persian = document.documentElement.lang === 'fa';
+
+  /* What this file writes on the page, for each language of the site. */
+  var TEXT = {
+    en: {
+      downloads: {
+        windows: { button: 'Choose a Windows download', note: 'v0.5.6 · 197 MiB installer · Windows 10 and 11, x64' },
+        macos: { button: 'Choose a macOS download', note: 'v0.5.6 · 285 MiB disk image · macOS 15+, Apple Silicon' },
+        linux: { button: 'Choose a Linux download', note: 'v0.5.6 · 259 MiB AppImage · Linux x86_64 (Core Beta)' }
+      },
+      copied: ['Copied', 'SHA-256 copied to clipboard.'],
+      notCopied: ['Copy failed', 'Copy failed. Select the hash next to the button.']
+    },
+    fa: {
+      downloads: {
+        windows: { button: 'دانلود برای ویندوز', note: 'v0.5.6 ·\u200f فایل نصب \u2066197 MiB\u2069 ·\u200f ویندوز ۱۰ و ۱۱ (x64)' },
+        macos: { button: 'دانلود برای مک', note: 'v0.5.6 ·\u200f فایل نصب \u2066285 MiB\u2069 ·\u200f macOS 15 به بعد،\u200f Apple Silicon' },
+        linux: { button: 'دانلود برای لینوکس', note: 'v0.5.6 ·\u200f فایل AppImage \u2066259 MiB\u2069 ·\u200f لینوکس x86_64 (Core Beta)' }
+      },
+      copied: ['کپی شد', 'کد SHA-256 کپی شد.'],
+      notCopied: ['کپی نشد', 'کپی نشد. کد کنار دکمه را خودتان انتخاب کنید.']
+    }
+  };
+  var text = TEXT[document.documentElement.lang] || TEXT.en;
   var nav = document.querySelector('.site-nav');
   var menuToggle = document.querySelector('.menu-toggle');
   var mobileMenu = document.getElementById('mobile-menu');
@@ -299,35 +321,7 @@
   });
 
   /* Tailor the destination to the OS family. The ledger lists hardware requirements. */
-  var DOWNLOADS = {
-    windows: {
-      label: 'Windows',
-      note: 'v0.5.6 · 197 MiB installer · Windows 10 and 11, x64'
-    },
-    macos: {
-      label: 'macOS',
-      note: 'v0.5.6 · 285 MiB disk image · macOS 15+, Apple Silicon'
-    },
-    linux: {
-      label: 'Linux',
-      note: 'v0.5.6 · 259 MiB AppImage · Linux x86_64 (Core Beta)'
-    }
-  };
-
-  if (persian) {
-    DOWNLOADS.windows = {
-      label: 'ویندوز',
-      note: 'v0.5.6 ·\u200f فایل نصب \u2066197 MiB\u2069 ·\u200f ویندوز ۱۰ و ۱۱ (x64)'
-    };
-    DOWNLOADS.macos = {
-      label: 'مک',
-      note: 'v0.5.6 ·\u200f فایل نصب \u2066285 MiB\u2069 ·\u200f macOS 15 به بعد،\u200f Apple Silicon'
-    };
-    DOWNLOADS.linux = {
-      label: 'لینوکس',
-      note: 'v0.5.6 ·\u200f فایل AppImage \u2066259 MiB\u2069 ·\u200f لینوکس x86_64 (Core Beta)'
-    };
-  }
+  var DOWNLOADS = text.downloads;
 
   function detectOS() {
     var ua = navigator.userAgent || '';
@@ -350,7 +344,7 @@
   if (os) {
     var download = DOWNLOADS[os];
     document.querySelectorAll('[data-download-cta]').forEach(function (button) {
-      button.textContent = persian ? 'دانلود برای ' + download.label : 'Choose a ' + download.label + ' download';
+      button.textContent = download.button;
       button.href = '#download-' + os;
     });
     document.querySelectorAll('[data-download-note]').forEach(function (note) {
@@ -377,12 +371,10 @@
         }, delay);
       };
       var onSuccess = function () {
-        if (persian) showResult('کپی شد', 'کد SHA-256 کپی شد.', 1600);
-        else showResult('Copied', 'SHA-256 copied to clipboard.', 1600);
+        showResult(text.copied[0], text.copied[1], 1600);
       };
       var onFail = function () {
-        if (persian) showResult('کپی نشد', 'کپی نشد. کد کنار دکمه را خودتان انتخاب کنید.', 2200);
-        else showResult('Copy failed', 'Copy failed. Select the hash next to the button.', 2200);
+        showResult(text.notCopied[0], text.notCopied[1], 2200);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(hash).then(onSuccess).catch(function () {

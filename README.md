@@ -8,6 +8,10 @@ Run `npm install`, then `npm run serve` to preview the site at http://localhost:
 
 Run `npm test` for site checks. Run `npx playwright install chromium` once, then `npm run check:responsive` to check the page at multiple screen sizes.
 
+## Shared parts and languages
+
+`scripts/site.mjs` lists the pages and languages with the words of the header and footer. `npm run pages` writes them into every page, with the head links, the sitemap, the language suggestion and the order of the translated language table. Edit those parts there, not in the pages. The rest of each page is written by hand in each language, and `npm test` fails when a shared part is out of date.
+
 ## Publish a release
 
 GitHub Pages serves `main`, so merging to `main` publishes the site. Prepare each app release on its own branch.

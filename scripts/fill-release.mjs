@@ -12,16 +12,13 @@ import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { LANGUAGES, PAGES, fileOf } from './site.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'AmirArshad/ava-nevis';
 
-export const FILES = ['index.html', 'models.html', 'languages.html', 'setup.html', 'privacy.html', 'main.js', 'llms.txt', 'llms-full.txt', 'sitemap.xml',
-  'compare/index.html', 'compare/otter.html', 'compare/granola.html', 'compare/fireflies.html',
-  'compare/macwhisper.html', 'compare/fathom.html',
-  'fa/index.html', 'fa/models.html', 'fa/languages.html', 'fa/setup.html', 'fa/privacy.html', 'fa/llms.txt',
-  'fa/compare/index.html', 'fa/compare/otter.html', 'fa/compare/granola.html', 'fa/compare/fireflies.html',
-  'fa/compare/macwhisper.html', 'fa/compare/fathom.html', 'tests/release.json'];
+export const FILES = [...Object.keys(LANGUAGES).flatMap(language => [...PAGES, 'llms.txt'].map(page => fileOf(language, page))),
+  'main.js', 'llms-full.txt', 'sitemap.xml', 'tests/release.json'];
 export const PLACEHOLDER = /\{\{([^{}]*)\}\}/g;
 export const INSTALLERS = { exe: 'exe', dmg: 'dmg', appimage: 'AppImage', deb: 'deb', pkg: 'pkg.tar.zst' };
 

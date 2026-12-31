@@ -2,7 +2,7 @@
  * Language choice. Loaded before <main>, so that the suggestion is there before
  * the page is drawn. Never redirects: the address decides the language.
  *
- * To add a language: its pages, its row in every .lang-list, and a line here.
+ * SUGGESTION comes from scripts/site.mjs, written by `npm run pages`.
  */
 
 (function () {

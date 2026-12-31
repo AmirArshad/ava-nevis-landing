@@ -22,6 +22,7 @@ import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { join, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LANGUAGES, PAGES, TRANSLATIONS, pathOf } from './site.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const WIDTHS = [360, 768, 1024, 1440, 1920];
@@ -381,8 +382,8 @@ async function checkDownloadCases(browser, baseUrl) {
   await page.close();
 }
 
-/* The Persian pages read from right to left: nothing may stick out on either
-   side, and everything that moves has to follow the reading direction. */
+/* Every translated page at every width. Then Persian, which reads from right to
+   left: everything that moves has to follow the reading direction. */
 async function checkPersian(browser, baseUrl) {
   const label = 'Persian';
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -393,9 +394,8 @@ async function checkPersian(browser, baseUrl) {
   attachListeners(page, baseUrl, label, errors, failedRequests, thirdPartyRequests);
   const expect = (ok, message) => { if (!ok) failures.push(`${label}: ${message}`); };
 
-  for (const path of ['', 'models.html', 'languages.html', 'setup.html', 'privacy.html', 'compare/', 'compare/otter.html',
-    'compare/granola.html', 'compare/fireflies.html', 'compare/macwhisper.html', 'compare/fathom.html']) {
-    await page.goto(`${baseUrl}/fa/${path}`, { waitUntil: 'networkidle' });
+  for (const path of TRANSLATIONS.flatMap(language => PAGES.map(name => pathOf(language, name).slice(1)))) {
+    await page.goto(`${baseUrl}/${path}`, { waitUntil: 'networkidle' });
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       const found = await page.evaluate(async () => {
@@ -409,10 +409,10 @@ async function checkPersian(browser, baseUrl) {
           wrapped: [...document.querySelectorAll('.nav-links a, .nav-actions a')].some(link => link.getClientRects().length && link.getBoundingClientRect().height > 46)
         };
       });
-      expect(found.excess <= 0 && found.cells <= 0, `fa/${path} overflows at ${width}px (page ${found.excess}, cells ${found.cells})`);
-      expect(found.nav <= 66 && !found.wrapped, `fa/${path}: the menu wraps at ${width}px`);
+      expect(found.excess <= 0 && found.cells <= 0, `${path} overflows at ${width}px (page ${found.excess}, cells ${found.cells})`);
+      expect(found.nav <= 66 && !found.wrapped, `${path}: the menu wraps at ${width}px`);
       if (width === 360 || width === 1440) {
-        await page.screenshot({ path: join(SCREENSHOT_DIR, `fa-${path.replace(/\W/g, '-') || 'home'}-${width}.png`), fullPage: true });
+        await page.screenshot({ path: join(SCREENSHOT_DIR, `${path.replace(/\/$/, '-home').replace(/\W/g, '-')}-${width}.png`), fullPage: true });
       }
     }
   }
@@ -515,7 +515,7 @@ async function checkLanguages(browser, baseUrl) {
   const summary = page.locator('#site-language summary');
   const isOpen = () => page.locator('#site-language').evaluate(menu => menu.open);
 
-  for (const path of ['', 'fa/']) {
+  for (const path of Object.keys(LANGUAGES).map(language => pathOf(language, 'index.html').slice(1))) {
     await page.goto(`${baseUrl}/${path}`, { waitUntil: 'networkidle' });
     for (const width of [320, ...WIDTHS]) {
       await page.setViewportSize({ width, height: 800 });
@@ -534,7 +534,7 @@ async function checkLanguages(browser, baseUrl) {
         };
       });
       expect(found.inside && !found.small && !found.wrapped && !found.overlap && found.excess <= 0, `/${path} header at ${width}px: ${JSON.stringify(found)}`);
-      if (width === 360 || width === 1440) await page.screenshot({ path: join(SCREENSHOT_DIR, `language-menu-${path ? 'fa' : 'en'}-${width}.png`) });
+      if (width === 360 || width === 1440) await page.screenshot({ path: join(SCREENSHOT_DIR, `language-menu-${path.slice(0, -1) || 'en'}-${width}.png`) });
       await page.keyboard.press('Escape');
       expect(!await isOpen() && await summary.evaluate(item => item === document.activeElement), `/${path} Escape at ${width}px does not close the menu and return the focus`);
     }
