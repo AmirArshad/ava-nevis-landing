@@ -122,7 +122,7 @@
         <tbody>
           <tr>
             <th scope="row"><bdi lang="en">Parakeet v3</bdi><br><code>parakeet-tdt-0.6b-v3</code></th>
-            <td data-label="قالب"><bdi lang="en"><bdi lang="en"><bdi lang="en">ONNX <code>int8</code> / <code>fp32</code></bdi></bdi></bdi>،&rlm; <bdi lang="en"><bdi lang="en"><bdi lang="en">MLX <code>bfloat16</code></bdi></bdi></bdi></td>
+            <td data-label="قالب"><bdi lang="en">ONNX <code>int8</code> / <code>fp32</code></bdi>،&rlm; <bdi lang="en">MLX <code>bfloat16</code></bdi></td>
             <td data-label="حجم دانلود"><bdi lang="en">666.7 MB</bdi> نسخه‌ی CPU (به‌اضافه‌ی <bdi lang="en">2.3 MB</bdi> برای تشخیص وجود گفتار)</td>
             <td data-label="موتور اجرا و سخت‌افزار">موتور CPU در ویندوز و لینوکس همراه برنامه است و اجرا روی <bdi lang="en">NVIDIA CUDA 13</bdi> اختیاری است. در Apple Silicon موتور Metal (<code>parakeet-mlx 0.8.2</code>) همراه برنامه است.</td>
           </tr>
@@ -134,15 +134,15 @@
           </tr>
           <tr>
             <th scope="row"><bdi lang="en">Qwen3-ASR 0.6B</bdi><br><code>qwen3-asr-0.6b</code></th>
-            <td data-label="قالب"><bdi lang="en"><bdi lang="en"><bdi lang="en">GGUF <code>Q8_0</code></bdi></bdi></bdi></td>
+            <td data-label="قالب"><bdi lang="en">GGUF <code>Q8_0</code></bdi></td>
             <td data-label="حجم دانلود"><bdi lang="en">1.01 GB</bdi></td>
-            <td data-label="موتور اجرا و سخت‌افزار">از <bdi lang="en"><bdi lang="en"><bdi lang="en">CrispASR <code>v0.8.61</code></bdi></bdi></bdi> استفاده می‌کند. ساخته‌شده برای CPU و کامپیوترهای دارای <bdi lang="en">8 GB RAM</bdi> (انتخاب خودکار فایل اجرایی AVX2 یا نسخه‌ی قدیمی‌تر بدون AVX2)، همچنین <bdi lang="en">NVIDIA CUDA 13</bdi> یا <bdi lang="en">Apple Silicon Metal</bdi>.</td>
+            <td data-label="موتور اجرا و سخت‌افزار">از <bdi lang="en">CrispASR <code>v0.8.61</code></bdi> استفاده می‌کند. ساخته‌شده برای CPU و کامپیوترهای دارای <bdi lang="en">8 GB RAM</bdi> (انتخاب خودکار فایل اجرایی AVX2 یا نسخه‌ی قدیمی‌تر بدون AVX2)، همچنین <bdi lang="en">NVIDIA CUDA 13</bdi> یا <bdi lang="en">Apple Silicon Metal</bdi>.</td>
           </tr>
           <tr>
             <th scope="row"><bdi lang="en">Qwen3-ASR 1.7B</bdi><br><code>qwen3-asr-1.7b</code></th>
-            <td data-label="قالب"><bdi lang="en"><bdi lang="en"><bdi lang="en">GGUF <code>Q4_K</code></bdi></bdi></bdi></td>
+            <td data-label="قالب"><bdi lang="en">GGUF <code>Q4_K</code></bdi></td>
             <td data-label="حجم دانلود"><bdi lang="en">1.61 GB</bdi></td>
-            <td data-label="موتور اجرا و سخت‌افزار">از <bdi lang="en"><bdi lang="en"><bdi lang="en">CrispASR <code>v0.8.61</code></bdi></bdi></bdi> استفاده می‌کند. برای کارت‌های گرافیک NVIDIA سازگار با <bdi lang="en">CUDA 13</bdi>، مک‌های Apple Silicon یا کامپیوترهای رومیزی با <bdi lang="en">16 GB+ RAM</bdi> پیشنهاد می‌شود. برنامه آن را روی سیستم‌های دارای <bdi lang="en">8 GB RAM</bdi> اجرا نمی‌کند.</td>
+            <td data-label="موتور اجرا و سخت‌افزار">از <bdi lang="en">CrispASR <code>v0.8.61</code></bdi> استفاده می‌کند. برای کارت‌های گرافیک NVIDIA سازگار با <bdi lang="en">CUDA 13</bdi>، مک‌های Apple Silicon یا کامپیوترهای رومیزی با <bdi lang="en">16 GB+ RAM</bdi> پیشنهاد می‌شود. برنامه آن را روی سیستم‌های دارای <bdi lang="en">8 GB RAM</bdi> اجرا نمی‌کند.</td>
           </tr>
         </tbody>
       </table>
@@ -251,7 +251,7 @@
     <h3>تبدیل صدا به متن با Parakeet v3 و عملکرد برنامه</h3>
     <ul>
       <li><strong>دقت تبدیل گفتار به متن روی CPU در ویندوز و لینوکس:</strong> در ۶۳ دقیقه صدای عمومی به ۶ زبان اروپایی، مدل <code>int8</code> روی CPU در Parakeet v3 به نرخ خطای کلمه‌ی ۱۱٫۶٪ رسید و بیشترین مصرف حافظه حدود <bdi lang="en">1.5 GB</bdi> بود.</li>
-      <li><strong>سرعت و حافظه در Apple Silicon (تراشه‌ی <bdi lang="en">Apple M4 Pro</bdi>،&rlm; <bdi lang="en"><bdi lang="en"><bdi lang="en">Metal <code>bfloat16</code></bdi></bdi></bdi>):</strong> یک ضبط ۵ دقیقه‌ای در ۴٫۵ ثانیه به متن تبدیل شد و بیشترین مصرف حافظه <bdi lang="en">1,318 MiB</bdi> بود.</li>
+      <li><strong>سرعت و حافظه در Apple Silicon (تراشه‌ی <bdi lang="en">Apple M4 Pro</bdi>،&rlm; <bdi lang="en">Metal <code>bfloat16</code></bdi>):</strong> یک ضبط ۵ دقیقه‌ای در ۴٫۵ ثانیه به متن تبدیل شد و بیشترین مصرف حافظه <bdi lang="en">1,318 MiB</bdi> بود.</li>
       <li><strong>پاسخ‌گویی برنامه (<bdi lang="en">Apple M4 Pro</bdi>):</strong> باز شدن برنامه از حالت بسته در <bdi lang="en">357 ms</bdi>، مصرف حافظه‌ی <bdi lang="en">155 MiB</bdi> هنگام بیکاری برنامه و بررسی تغییرات در نمایه‌ی جست‌وجوی ۱٬۰۰۰ ضبط در <bdi lang="en">5 ms</bdi>.</li>
     </ul>
 

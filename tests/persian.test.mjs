@@ -34,7 +34,7 @@ const numbers = html => {
 const meta = (html, name) => decode(html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1] || '');
 /* Where an English link should go on a Persian page. */
 const localised = href => (/^\/(?:$|#|models\.html|languages\.html|setup\.html|privacy\.html|compare\/)/.test(href) ? `/fa${href}` : href);
-const linksOf = html => all(body(html).replace(/<a [^>]*hreflang=[^>]*>/g, ''), /<a [^>]*href="([^"]+)"/g);
+const linksOf = html => all(body(html).replace(/<a [^>]*hreflang=[^>]*>|<nav class="letter-links"[\s\S]*?<\/nav>/g, ''), /<a [^>]*href="([^"]+)"/g);
 
 for (const page of PAGES) {
   test(`fa/${page}: has the facts and structure of the English page`, async () => {
@@ -42,7 +42,9 @@ for (const page of PAGES) {
     const fa = await read(`fa/${page}`);
     assert.match(fa, /<html lang="fa" dir="rtl">/, 'language and direction');
     assert.ok(plain(body(en)).length > 1000 && plain(body(fa)).length > 1000, 'the whole page is compared');
-    assert.deepEqual(all(body(fa), / id="([^"]+)"/g), all(body(en), / id="([^"]+)"/g), 'same ids in the same order');
+    /* The table of languages follows the alphabet of the page, see the last test. */
+    const ids = html => { const found = all(body(html), / id="([^"]+)"/g); return page === 'languages.html' ? found.sort() : found; };
+    assert.deepEqual(ids(fa), ids(en), 'same ids in the same order');
     const blocks = html => all(body(html), /<(h[1-6]|p|li|tr|th|td|details|summary|section|article|picture|img|button)\b/g).join(' ');
     assert.equal(blocks(fa), blocks(en), 'same headings, paragraphs, lists and tables');
     assert.deepEqual(linksOf(fa).sort(), linksOf(en).map(localised).sort(), 'same links, to the Persian pages');
@@ -118,4 +120,16 @@ test('the sitemap and the crawler files list every Persian page', async () => {
   }
   assert.ok(english.includes(`](${ORIGIN}fa/)`), 'llms.txt links to the Persian home page');
   assert.ok(english.includes(`](${ORIGIN}fa/llms.txt)`), 'llms.txt links to its Persian version');
+});
+
+test('the languages stand in the order of the Persian alphabet', async () => {
+  const fa = await read('fa/languages.html');
+  const rows = [...fa.matchAll(/<tr id="([^"]+)"><th scope="row">([^<(]+)/g)].map(match => ({ id: match[1], name: match[2].trim() }));
+  assert.equal(rows.length, 70);
+  assert.deepEqual(rows.map(row => row.name), rows.map(row => row.name).sort(new Intl.Collator('fa').compare), 'rows');
+  const first = rows.filter((row, i) => row.name[0] !== rows[i - 1]?.name[0]).map(row => [row.id, row.name[0]]);
+  const links = fa.match(/<nav class="letter-links"[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual([...links.matchAll(/href="#([^"]+)">([^<]+)/g)].map(match => [match[1], match[2]]), first, 'one link for each first letter');
+  const data = [...fa.matchAll(/"position":(\d+),"item":\{"@type":"Language","name":"[^"]+".*?#([^"]+)"/g)].map(match => [Number(match[1]), match[2]]);
+  assert.deepEqual(data, rows.map((row, i) => [i + 1, row.id]), 'structured data');
 });
