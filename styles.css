@@ -38,6 +38,25 @@
   font-display: swap;
 }
 
+/* Persian pages. The ranges leave Latin text to the faces above. */
+@font-face {
+  font-family: "Markazi Text";
+  src: url("assets/fonts/markazi-text-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F, U+00AB, U+00BB;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("assets/fonts/vazirmatn-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F, U+00AB, U+00BB;
+}
+
 :root {
   --bg: #101214;
   --surface: #171a1d;
@@ -71,9 +90,23 @@
   --page-width: 1160px;
   --page-gutter: var(--space-5);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Reading direction for transforms, which have no logical form. */
+  --start: left;
+  --forward: 1;
   --font-display: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
   --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[dir="rtl"] {
+  --start: right;
+  --forward: -1;
+}
+
+html[lang="fa"] {
+  --font-display: "Markazi Text", "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Vazirmatn", "Instrument Sans", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", "Vazirmatn", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 *,
@@ -177,7 +210,7 @@ code {
 
 .skip-link {
   position: fixed;
-  left: var(--space-4);
+  inset-inline-start: var(--space-4);
   top: var(--space-3);
   z-index: 100;
   background: var(--surface-2);
@@ -292,7 +325,7 @@ code {
   height: 2px;
   background: var(--accent);
   transform: scaleX(var(--read, 0));
-  transform-origin: left;
+  transform-origin: var(--start) center;
 }
 
 .site-nav.is-scrolled::before {
@@ -379,7 +412,7 @@ code {
   display: none;
   align-items: center;
   gap: var(--space-1);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .nav-links a {
@@ -407,7 +440,7 @@ code {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 @media (min-width: 1024px) {
@@ -416,7 +449,7 @@ code {
   }
 
   .nav-actions {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 }
 
@@ -436,6 +469,29 @@ code {
   color: var(--ink);
   text-decoration: none;
   background: var(--surface);
+}
+
+.nav-lang {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-lang:hover {
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+@media (min-width: 1100px) {
+  .nav-lang {
+    display: inline-flex;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -666,7 +722,7 @@ html.js .mobile-menu.is-open {
   position: relative;
   min-height: 48px;
   padding: 0 0 var(--space-2);
-  text-align: left;
+  text-align: start;
   font: 600 0.875rem/1.4 var(--font-body);
   color: var(--ink-2);
   background: transparent;
@@ -691,7 +747,7 @@ html.js .mobile-menu.is-open {
   inset: auto 0 -2px;
   height: 2px;
   background: var(--accent);
-  transform-origin: left;
+  transform-origin: var(--start) center;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -736,7 +792,7 @@ html.js .mobile-menu.is-open {
 
   .stage-controls span {
     display: inline;
-    margin-right: var(--space-1);
+    margin-inline-end: var(--space-1);
   }
 
   .stage-controls button {
@@ -978,8 +1034,9 @@ html.js .mobile-menu.is-open {
   border: 0;
   border-bottom: 2px solid var(--line);
   min-height: 44px;
-  padding: var(--space-3) var(--space-2) var(--space-3) 0;
-  text-align: left;
+  padding-block: var(--space-3);
+  padding-inline: 0 var(--space-2);
+  text-align: start;
   color: var(--ink-2);
   font: 600 0.9375rem/1.4 var(--font-body);
   cursor: pointer;
@@ -1031,13 +1088,13 @@ html.js .mobile-menu.is-open {
 }
 
 .output-panel strong {
-  margin-right: var(--space-2);
+  margin-inline-end: var(--space-2);
   color: var(--ink);
 }
 
 .output-panel time,
 .output-panel a {
-  margin-right: var(--space-3);
+  margin-inline-end: var(--space-3);
   font: 0.875rem/1.5 var(--font-mono);
 }
 
@@ -1049,8 +1106,9 @@ html.js .mobile-menu.is-open {
 .output-panel p:target::before {
   content: "";
   position: absolute;
-  inset: 0 0 0 calc(-1 * var(--space-2));
-  border-left: 2px solid var(--accent);
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--space-2)) 0;
+  border-inline-start: 2px solid var(--accent);
   pointer-events: none;
 }
 
@@ -1122,7 +1180,7 @@ html.js .mobile-menu.is-open {
 
 .flow-number {
   display: inline-block;
-  margin-right: var(--space-2);
+  margin-inline-end: var(--space-2);
   color: var(--accent);
   font: 0.75rem/1.5 var(--font-mono);
 }
@@ -1191,7 +1249,7 @@ html.js .mobile-menu.is-open {
 }
 
 .model-table caption {
-  text-align: left;
+  text-align: start;
   margin: 0 0 var(--space-2);
   color: var(--ink-3);
   font-size: 12px;
@@ -1199,9 +1257,10 @@ html.js .mobile-menu.is-open {
 
 .model-table th,
 .model-table td {
-  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  padding-block: var(--space-3);
+  padding-inline: 0 var(--space-3);
   border-top: 1px solid var(--line-soft);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
@@ -1241,7 +1300,7 @@ html.js .mobile-menu.is-open {
 
 @media (min-width: 768px) {
   .compact-table th span {
-    margin-left: var(--space-2);
+    margin-inline-start: var(--space-2);
   }
 
   .table-scroll tbody th {
@@ -1815,12 +1874,12 @@ body:has(.not-found-main) {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  text-align: left;
+  text-align: start;
   line-height: 1.5;
 }
 
 .compare-table caption {
-  text-align: left;
+  text-align: start;
   padding-bottom: var(--space-3);
 }
 
@@ -1950,13 +2009,13 @@ body:has(.not-found-main) {
 .policy ul,
 .doc-article ul {
   margin: 0 0 var(--space-4);
-  padding-left: var(--space-5);
+  padding-inline-start: var(--space-5);
   list-style: disc;
 }
 
 .doc-article ol {
   margin: 0 0 var(--space-4);
-  padding-left: var(--space-5);
+  padding-inline-start: var(--space-5);
   list-style: decimal;
 }
 
@@ -1964,7 +2023,38 @@ body:has(.not-found-main) {
 .doc-article ul li,
 .doc-article ol li {
   margin-bottom: var(--space-2);
-  padding-left: var(--space-1);
+  padding-inline-start: var(--space-1);
+}
+
+/* Persian. Joined letters must not be spaced apart, and the script needs
+   more height than Latin. Code, file names and hashes stay left to right. */
+html[lang="fa"] :not(.brand) {
+  letter-spacing: 0;
+}
+
+html[lang="fa"] body {
+  line-height: 1.9;
+}
+
+html[lang="fa"] :is(h1, h2) {
+  line-height: 1.2;
+}
+
+html[lang="fa"] h3 {
+  line-height: 1.5;
+}
+
+[dir="rtl"] .sha-details summary::before {
+  content: '◂';
+}
+
+[dir="rtl"] .sha-details[open] summary::before {
+  transform: rotate(-90deg);
+}
+
+html[lang="fa"] :is(code, time, bdi[lang="en"]) {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -1982,7 +2072,7 @@ body:has(.not-found-main) {
   }
 
   .stage-frame [aria-hidden="true"] {
-    transform: translateX(12px);
+    transform: translateX(calc(12px * var(--forward)));
   }
 
   .outputs[data-switching] [role="tablist"]::after {
@@ -1996,7 +2086,7 @@ body:has(.not-found-main) {
   @keyframes panel-enter {
     from {
       opacity: 0;
-      transform: translateX(14px);
+      transform: translateX(calc(14px * var(--forward)));
     }
   }
 
@@ -2058,7 +2148,7 @@ body:has(.not-found-main) {
   @keyframes copy-arrive {
     from {
       opacity: 0;
-      transform: translate(-6px, 20px);
+      transform: translate(calc(-6px * var(--forward)), 20px);
     }
     to {
       opacity: 1;

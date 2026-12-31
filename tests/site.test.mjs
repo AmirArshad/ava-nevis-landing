@@ -200,6 +200,7 @@ test('header navigation is in top-to-bottom page order without duplicate downloa
     if (mobileHrefs.includes('https://github.com/sponsors/AmirArshad')) {
       expectedMobile.push('https://github.com/sponsors/AmirArshad');
     }
+    if (page !== '404.html') expectedMobile.push(`/fa/${page.replace(/index\.html$/, '')}`);
     assert.deepEqual(
       mobileHrefs,
       expectedMobile,
@@ -649,7 +650,8 @@ test('sitemap.xml lists the canonical pages', async () => {
     const url = page === 'compare/index.html' ? 'https://avanevis.com/compare/' : `https://avanevis.com/${page}`;
     assert.ok(sitemap.includes(`<loc>${url}</loc>\n    <lastmod>${RELEASE.date}</lastmod>`), page);
   }
-  assert.equal(sitemap.split(`<lastmod>${RELEASE.date}</lastmod>`).length - 1, 5 + COMPARE_FILES.length);
+  /* Every page has a Persian version, checked in persian.test.mjs. */
+  assert.equal(sitemap.split('<loc>').length - 1, 2 * (5 + COMPARE_FILES.length));
   assert.ok(!/<loc>\//.test(sitemap), 'no relative URLs in the sitemap');
 });
 

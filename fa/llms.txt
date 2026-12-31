@@ -1,0 +1,66 @@
+# AvaNevis
+
+> AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux. Transcribe and summarise meetings, audio files and videos on your own computer. AvaNevis keeps audio and transcripts on your device and collects no telemetry.
+
+AvaNevis v0.5.6 records your microphone and desktop on separate tracks without a meeting bot. It transcribes 70 languages offline. You choose your languages, and AvaNevis picks the model: Parakeet v3 for English and 15 other European languages, TinyASR for 51 languages including Persian (Farsi), Arabic, Hindi, Japanese, Korean and Turkish, and Qwen3-ASR for Chinese, Cantonese and Filipino. Optional Speakrs 0.8.1 groups the speech in Parakeet v3 and TinyASR transcripts by voice on your computer.
+
+With Summaries & Chat, choose from 7 local language models for structured summaries and questions across recordings. AvaNevis writes summaries in 40 languages, and Chat answers in the language of your question. Check answers against verified transcript citations. Both add-ons require compatible hardware and separate downloads.
+
+Transcribe audio files (WAV, MP3, Opus, M4A) and the first audio track of videos (MP4, MOV, M4V, MKV, WebM, AVI) on your computer. A deleted recording can be restored for 30 days.
+
+Save transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Export saves your library.
+
+- [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, language lists, benchmarks, privacy details, SHA-256 hashes and FAQ.
+
+## Download v0.5.6
+
+Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is Developer ID signed and Apple notarized, and updates happen in the app.
+
+- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.exe): Windows 10 and 11, x64. Installer, 197 MiB.
+- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.dmg): macOS 15 and later, Apple Silicon. Disk image, 285 MiB.
+- [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.AppImage): x86_64, 259 MiB. Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
+- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.deb): x86_64, 195 MiB, experimental.
+- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.pkg.tar.zst): Arch, CachyOS and Omarchy, 239 MiB.
+- [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
+- [Local models, languages and benchmarks](https://avanevis.com/models.html): Parakeet v3, TinyASR, Qwen3-ASR 0.6B Q8_0 and 1.7B Q4_K, Speakrs 0.8.1, 7 Summaries & Chat models and measured local benchmarks.
+- [TinyASR in AvaNevis](https://avanevis.com/models.html#tinyasr): what it is, who makes it, how AvaNevis runs it on Windows, macOS and Linux, and [how it compares](https://avanevis.com/models.html#tinyasr-benchmark) with Parakeet v3 and Qwen3-ASR.
+- [Usage rules for Inkling 2 Mini](https://avanevis.com/models.html#inkling-2-mini-rules): the main points of the maker’s Model Acceptable Use Policy, with links to the original.
+- [Languages](https://avanevis.com/languages.html): the 70 languages AvaNevis transcribes from audio and video, each with its own name, model and speaker names, the 40 summary languages, Chat in your own language and what to expect.
+- [Setup and hardware requirements](https://avanevis.com/setup.html): operating systems, GPU drivers, transcription models, 7 local models for summaries, upgrades to v0.5.6 and exports.
+- [First launch](https://avanevis.com/setup.html#first-launch): guided setup for your languages, downloads, your microphone and optional add-ons.
+- [Library](https://avanevis.com/setup.html#history): playback, Retranscribe, Recently Deleted and Needs attention.
+- [Upgrading](https://avanevis.com/setup.html#upgrade): in-app or package upgrades keep your library, and links to the notes for older versions.
+- [All v0.5.6 downloads](https://avanevis.com/#download): every installer. Setup asks before it downloads a transcription model.
+
+## Features
+
+- [How it works](https://avanevis.com/#how-it-works): follow a cited answer back to the sample transcript.
+- [Record](https://avanevis.com/#record): record microphone and desktop audio on separate tracks, mix them on stop, and mute either track live. Record audio only if transcription isn’t set up yet.
+- [Transcribe](https://avanevis.com/#transcribe): audio and video files or your own recordings, with Parakeet v3, TinyASR or Qwen3-ASR.
+- [Speakers](https://avanevis.com/#speakers): speaker identification for Parakeet v3 and TinyASR transcripts, with names you can change.
+- [Summaries](https://avanevis.com/#summaries): summary formats, 40 summary languages and hardware requirements by model.
+- [Search and export](https://avanevis.com/#find): full-text search across transcripts, export in five formats.
+- [Chat](https://avanevis.com/#chat): ask across all recordings or a single recording in your own language, with saved local threads, on-demand model loading and verified citations.
+
+## Comparisons
+
+- [Compare AvaNevis with other transcription tools](https://avanevis.com/compare/)
+- [AvaNevis vs Otter.ai](https://avanevis.com/compare/otter.html)
+- [AvaNevis vs Granola](https://avanevis.com/compare/granola.html)
+- [AvaNevis vs Fireflies.ai](https://avanevis.com/compare/fireflies.html)
+- [AvaNevis vs MacWhisper](https://avanevis.com/compare/macwhisper.html)
+- [AvaNevis vs Fathom](https://avanevis.com/compare/fathom.html)
+
+## Privacy
+
+- [Privacy](https://avanevis.com/#privacy): record without an account or audio uploads.
+- [Privacy policy](https://avanevis.com/privacy.html#recording-storage): local storage, Recently Deleted, permanent deletion, download hosts and update checks.
+
+## FAQ
+
+- [Frequently asked questions](https://avanevis.com/#faq): audio and video files, local processing, offline use, supported operating systems, Summaries & Chat, GPU requirements, transcription languages, summary and Chat languages, chat citations and deletion.
+
+## Optional
+
+- [Source code on GitHub](https://github.com/AmirArshad/ava-nevis): the app is free and open source under the MIT licence.
+- [Release notes for v0.5.6](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.6): what changed in the current release.

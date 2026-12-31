@@ -18,7 +18,10 @@ const REPO = 'AmirArshad/ava-nevis';
 
 export const FILES = ['index.html', 'models.html', 'languages.html', 'setup.html', 'privacy.html', 'main.js', 'llms.txt', 'llms-full.txt', 'sitemap.xml',
   'compare/index.html', 'compare/otter.html', 'compare/granola.html', 'compare/fireflies.html',
-  'compare/macwhisper.html', 'compare/fathom.html', 'tests/release.json'];
+  'compare/macwhisper.html', 'compare/fathom.html',
+  'fa/index.html', 'fa/models.html', 'fa/languages.html', 'fa/setup.html', 'fa/privacy.html', 'fa/llms.txt',
+  'fa/compare/index.html', 'fa/compare/otter.html', 'fa/compare/granola.html', 'fa/compare/fireflies.html',
+  'fa/compare/macwhisper.html', 'fa/compare/fathom.html', 'tests/release.json'];
 export const PLACEHOLDER = /\{\{([^{}]*)\}\}/g;
 export const INSTALLERS = { exe: 'exe', dmg: 'dmg', appimage: 'AppImage', deb: 'deb', pkg: 'pkg.tar.zst' };
 

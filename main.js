@@ -8,6 +8,8 @@
 (function () {
   'use strict';
 
+  var rtl = document.documentElement.dir === 'rtl';
+  var persian = document.documentElement.lang === 'fa';
   var nav = document.querySelector('.site-nav');
   var menuToggle = document.querySelector('.menu-toggle');
   var mobileMenu = document.getElementById('mobile-menu');
@@ -243,8 +245,8 @@
         var count = panels.length;
         var next;
         switch (event.key) {
-          case 'ArrowLeft': next = (index + count - 1) % count; break;
-          case 'ArrowRight': next = (index + 1) % count; break;
+          case rtl ? 'ArrowRight' : 'ArrowLeft': next = (index + count - 1) % count; break;
+          case rtl ? 'ArrowLeft' : 'ArrowRight': next = (index + 1) % count; break;
           case 'Home': next = 0; break;
           case 'End': next = count - 1; break;
           default: return;
@@ -291,6 +293,21 @@
     }
   };
 
+  if (persian) {
+    DOWNLOADS.windows = {
+      label: 'ویندوز',
+      note: 'v0.5.6 · فایل نصب 197 MiB · ویندوز 10 و 11 (x64)'
+    };
+    DOWNLOADS.macos = {
+      label: 'مک',
+      note: 'v0.5.6 · فایل نصب 285 MiB · macOS 15 به بعد، Apple Silicon'
+    };
+    DOWNLOADS.linux = {
+      label: 'لینوکس',
+      note: 'v0.5.6 · فایل AppImage 259 MiB · لینوکس x86_64 (Core Beta)'
+    };
+  }
+
   function detectOS() {
     var ua = navigator.userAgent || '';
     var hints = navigator.userAgentData;
@@ -312,7 +329,7 @@
   if (os) {
     var download = DOWNLOADS[os];
     document.querySelectorAll('[data-download-cta]').forEach(function (button) {
-      button.textContent = 'Choose a ' + download.label + ' download';
+      button.textContent = persian ? 'دانلود برای ' + download.label : 'Choose a ' + download.label + ' download';
       button.href = '#download-' + os;
     });
     document.querySelectorAll('[data-download-note]').forEach(function (note) {
@@ -339,10 +356,12 @@
         }, delay);
       };
       var onSuccess = function () {
-        showResult('Copied', 'SHA-256 copied to clipboard.', 1600);
+        if (persian) showResult('کپی شد', 'کد SHA-256 کپی شد.', 1600);
+        else showResult('Copied', 'SHA-256 copied to clipboard.', 1600);
       };
       var onFail = function () {
-        showResult('Copy failed', 'Copy failed. Select the hash next to the button.', 2200);
+        if (persian) showResult('کپی نشد', 'کپی نشد. کد کنار دکمه را خودتان انتخاب کنید.', 2200);
+        else showResult('Copy failed', 'Copy failed. Select the hash next to the button.', 2200);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(hash).then(onSuccess).catch(function () {
@@ -382,7 +401,7 @@
     area.value = text;
     area.setAttribute('readonly', '');
     area.style.position = 'absolute';
-    area.style.left = '-9999px';
+    area.style.insetInlineStart = '-9999px';
     document.body.appendChild(area);
     area.select();
     var ok = false;
