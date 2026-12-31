@@ -52,6 +52,10 @@ export function buildPage(html, language, page, { version, sponsors }) {
   part(/<meta property="og:url" content="[^"]*">/, () => `<meta property="og:url" content="${url(here)}">`, 'og:url');
   part(/<meta property="og:image" content="[^"]*">/, () => `<meta property="og:image" content="${picture}">`, 'og:image');
   part(/<meta name="twitter:image" content="[^"]*">/, () => `<meta name="twitter:image" content="${picture}">`, 'twitter:image');
+  if (page === 'index.html') {
+    part(/("@type": "WebSite",[^}]*?"inLanguage": )(?:"[^"]*"|\[[^\]]*\])/, ([, before]) =>
+      `${before}[${['en-GB', ...TRANSLATIONS].map(code => `"${code}"`).join(', ')}]`, 'languages of the site');
+  }
   part(/<link rel="icon" [\s\S]*?<link rel="stylesheet" href="[^"]*">/, () => `<link rel="icon" href="${base}assets/favicon.ico" sizes="any">
 <link rel="icon" href="${base}assets/logo-hasht-compact.svg" type="image/svg+xml">
 <link rel="icon" href="${base}assets/icon-32.png" type="image/png" sizes="32x32">
@@ -99,13 +103,13 @@ export function buildPage(html, language, page, { version, sponsors }) {
   <a href="${REPO}" ${NEW_TAB}>GitHub</a>
   ${sponsor('mobile-nav', `<a href="${SPONSORS}" ${NEW_TAB}>${words.support}</a>`)}
 </nav>
-<script src="/lang.js"></script>
+<script src="/lang.js"${language === 'en' ? '' : ' defer'}></script>
 
 `, 'header');
 
   const link = (href, text, more = '') => `<a class="text-link" href="${href}"${more}>${text}</a>`;
   const outside = (href, text) => link(href, text, ` ${NEW_TAB}`);
-  part(/<\/main>[\s\S]*$/, () => `</main>
+  part(/<\/main>\s*<footer class="site-footer"[\s\S]*$/, () => `</main>
 
 <footer class="site-footer" id="footer">
   <div class="wrap">
@@ -128,7 +132,7 @@ export function buildPage(html, language, page, { version, sponsors }) {
   return html;
 }
 
-const ROW = /<tr id="([^"]+)"><th scope="row">(.*?)(?: <small>[^<]*<\/small>)?<\/th><td>([^<]*)<\/td><td>([^<]*)<\/td><\/tr>/g;
+const ROW = /<tr id="([^"]+)"><th scope="row">(.*?)(?: <small>([^<]*)<\/small>)?<\/th><td>([^<]*)<\/td><td>([^<]*)<\/td><\/tr>/g;
 const ITEM = /\{"@type":"ListItem","position":\d+,"item":\{"@type":"Language","name":"[^"]*",("alternateName":\[[^\]]*\]),"url":"[^"#]*#([^"]+)"\}\}/g;
 
 /* Names come from the translated page; model, speaker labels and warnings from the English one; the order from the alphabet. */
@@ -137,8 +141,12 @@ export function buildLanguageTable(html, english, language) {
   const file = fileOf(language, 'languages.html');
   const names = new Map([...html.matchAll(ROW)].map(([, id, name]) => [id, name]));
   const other = new Map([...html.matchAll(ITEM)].map(([, alternate, id]) => [id, alternate]));
+  /* A new page still has the English warning. */
+  for (const [, id, , note] of html.matchAll(ROW)) {
+    if (note && ![words.mistakes, LANGUAGES.en.mistakes].includes(note)) throw new Error(`${file}: unknown note for ${id}: ${note}`);
+  }
   const plain = name => name.replace(/ ?<[\s\S]*$/, '');
-  const rows = [...english.matchAll(ROW)].map(([source, id, , model, speakers]) => {
+  const rows = [...english.matchAll(ROW)].map(([source, id, , , model, speakers]) => {
     const kind = Object.entries(LANGUAGES.en.speakers).find(([, text]) => text === speakers)?.[0];
     if (!names.has(id) || !other.has(id)) throw new Error(`${file}: add a row and a list item for ${id}`);
     if (!kind) throw new Error(`languages.html: unknown value for speaker names: ${speakers}`);
@@ -169,7 +177,11 @@ export function startPage(html, language) {
     .replace(/((?:src|srcset|href)=")(?:\.\.\/)?assets\//g, '$1/assets/')
     .replace(/"inLanguage": "en-GB"/g, `"inLanguage": "${language}"`)
     .replace(/"(@id|url|item)": ?"https:\/\/avanevis\.com\/((?:models|languages|setup|privacy)\.html|compare\/[^"#]*)?(#(?:page|breadcrumb|faq)|)"/g,
-      (match, key, path = '', id) => `"${key}": "${ORIGIN}${language}/${path}${id}"`);
+      (match, key, path = '', id) => `"${key}": "${ORIGIN}${language}/${path}${id}"`)
+    /* The site and its maker are the same in every language. */
+    .replace(/("@id": "https:\/\/avanevis\.com\/#(?:website|org)",\s*"name": "[^"]*",\s*"url": ")[^"]*/g, `$1${ORIGIN}`)
+    .replace(/("downloadUrl": "https:\/\/avanevis\.com\/)(?=#)/, `$1${language}/`)
+    .replace(/("screenshot": "https:\/\/avanevis\.com\/assets\/)/, `$1${language}/`);
 }
 
 export function buildSitemap(sitemap) {
@@ -186,15 +198,15 @@ export function buildSitemap(sitemap) {
 export function buildSuggestions(script) {
   return swap(script, /  var SUGGESTION = \{\n[\s\S]*?\n  \};/, () => `  var SUGGESTION = {\n${TRANSLATIONS.map(code => {
     const { offer, dismiss, dir } = LANGUAGES[code];
-    return `    ${code}: { text: '${offer}', close: '${dismiss}', dir: '${dir}' }`;
+    return `    ${JSON.stringify(code)}: ${JSON.stringify({ text: offer, close: dismiss, dir })}`;
   }).join(',\n')}\n  };`, 'lang.js: suggestions');
 }
 
-/* Every generated file with its present and its right content. */
-export async function buildAll(root = ROOT) {
-  const read = rel => readFile(join(root, rel), 'utf8');
+/* Every generated file with its present and its right content. edits: files changed but not yet written. */
+export async function buildAll(root = ROOT, { edits = new Map(), sponsors = existsSync(join(root, '.github/FUNDING.yml')) } = {}) {
+  const read = async rel => edits.get(rel) ?? readFile(join(root, rel), 'utf8');
   const { version } = JSON.parse(await read('package.json'));
-  const facts = { version, sponsors: existsSync(join(root, '.github/FUNDING.yml')) };
+  const facts = { version, sponsors };
   const files = [];
   for (const language of Object.keys(LANGUAGES)) {
     for (const page of PAGES) {

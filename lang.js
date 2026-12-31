@@ -1,6 +1,7 @@
 /**
- * Language choice. Loaded before <main>, so that the suggestion is there before
- * the page is drawn. Never redirects: the address decides the language.
+ * Language choice. English pages load it before <main>, so that the suggestion
+ * is there before the page is drawn; the others, which suggest nothing, defer it.
+ * Never redirects: the address decides the language.
  *
  * SUGGESTION comes from scripts/site.mjs, written by `npm run pages`.
  */
@@ -9,7 +10,7 @@
   'use strict';
 
   var SUGGESTION = {
-    fa: { text: 'این صفحه را به فارسی بخوانید', close: 'بستن پیشنهاد زبان', dir: 'rtl' }
+    "fa": {"text":"این صفحه را به فارسی بخوانید","close":"بستن پیشنهاد زبان","dir":"rtl"}
   };
   var KEY = 'avanevis.language';
   var menu = document.getElementById('site-language');
@@ -42,13 +43,21 @@
     return;
   }
 
-  /* The first language of the browser that this site has decides. */
+  /* The first language of the browser that this site has decides. A region counts
+     when the site has that one; otherwise any region of the language will do. */
+  var codes = Object.keys(SUGGESTION);
+  function codeFor(tag, exact) {
+    return codes.find(function (code) {
+      return exact ? code.toLowerCase() === tag : code.toLowerCase().split('-')[0] === tag.split('-')[0];
+    });
+  }
   var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
   var link = null;
   for (var i = 0; i < wanted.length && !link; i++) {
-    var language = wanted[i].toLowerCase().split('-')[0];
-    if (language === current) return;
-    if (Object.hasOwn(SUGGESTION, language)) link = menu.querySelector('a[hreflang="' + language + '"]');
+    var tag = wanted[i].toLowerCase();
+    if (tag.split('-')[0] === current) return;
+    var code = codeFor(tag, true) || codeFor(tag, false);
+    if (code) link = menu.querySelector('a[hreflang="' + code + '"]');
   }
   if (!link) return;
 
@@ -75,4 +84,13 @@
   row.append(offer, close);
   hint.append(row);
   document.currentScript.after(hint);
+
+  /* Back can show this page as it was left, with an offer that was taken since. */
+  window.addEventListener('pageshow', function (event) {
+    try {
+      if (event.persisted && localStorage.getItem(KEY)) hint.remove();
+    } catch (err) {
+      /* Storage is blocked. */
+    }
+  });
 })();

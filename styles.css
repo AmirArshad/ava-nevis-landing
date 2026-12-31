@@ -577,10 +577,6 @@ code {
   color: var(--accent);
 }
 
-:is(a, p, span, div)[lang="fa"] {
-  font-family: "Vazirmatn", var(--font-body);
-}
-
 @media (max-width: 399px) {
   .site-nav-inner,
   .nav-actions {
@@ -593,6 +589,14 @@ code {
 
   .brand {
     font-size: 18px;
+  }
+}
+
+/* Room for the logo alone. The name stays for screen readers. */
+@media (max-width: 350px) {
+  .brand {
+    gap: 0;
+    font-size: 0;
   }
 }
 
@@ -1182,6 +1186,14 @@ html.js .mobile-menu.is-open {
   transform: translateX(var(--tab-x)) translateY(var(--tab-y)) scaleX(var(--tab-width));
   transform-origin: left;
   pointer-events: none;
+}
+
+/* Forced colours drop the background that draws the line above. */
+@media (forced-colors: active) {
+  .outputs [aria-selected="true"] {
+    padding-bottom: calc(var(--space-3) - 2px);
+    border-bottom: 4px solid Highlight;
+  }
 }
 
 .output-panel {
@@ -2180,7 +2192,7 @@ html[lang="fa"] h3 {
   transform: rotate(-90deg);
 }
 
-html[lang="fa"] :is(code, time, bdi[lang="en"]) {
+[dir="rtl"] :is(code, time, bdi[lang="en"]) {
   direction: ltr;
   unicode-bidi: isolate;
 }

@@ -12,8 +12,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runInNewContext } from 'node:vm';
-import { buildAll, buildPage, startPage } from '../scripts/build-pages.mjs';
+import { Script, runInNewContext } from 'node:vm';
+import { buildAll, buildPage, buildSuggestions, startPage } from '../scripts/build-pages.mjs';
 import { LANGUAGES, ORIGIN, PAGES, TRANSLATIONS, fileOf, pathOf } from '../scripts/site.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -42,6 +42,10 @@ const numbers = (html, digits = text => text) => {
 const meta = (html, name) => decode(html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1] || '');
 /* Where an English link should go on a translated page. */
 const localised = language => href => (/^\/(?:$|#|models\.html|languages\.html|setup\.html|privacy\.html|compare\/)/.test(href) ? `/${language}${href}` : href);
+/* What belongs together in each installer row: file, link, size and both copies of the digest. */
+const installersOf = html => html.split('<div class="ledger-asset">').slice(1).map(row =>
+  [/<code>([^<]+)/, /href="([^"]+)"/, /(\d+ MiB)/, /<code title="SHA-256">([^<]+)/, /data-sha="([^"]+)"/].map(pattern => row.match(pattern)?.[1]));
+const nodesOf = html => all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).flatMap(text => { const item = JSON.parse(text); return item['@graph'] || [item]; });
 const linksOf = html => all(body(html).replace(/<a [^>]*hreflang=[^>]*>|<nav class="letter-links"[\s\S]*?<\/nav>/g, ''), /<a [^>]*href="([^"]+)"/g);
 
 for (const language of TRANSLATIONS) for (const page of PAGES) {
@@ -60,6 +64,8 @@ for (const language of TRANSLATIONS) for (const page of PAGES) {
     const blocks = source => all(body(source), /<(h[1-6]|p|li|tr|th|td|details|summary|section|article|picture|img|button)\b/g).join(' ');
     assert.equal(blocks(html), blocks(en), 'same headings, paragraphs, lists and tables');
     assert.deepEqual(linksOf(html).sort(), linksOf(en).map(localised(language)).sort(), 'same links, to the pages of this language');
+    assert.deepEqual(installersOf(html), installersOf(en), 'each installer keeps its own link, size and digest');
+    if (page === 'index.html') assert.equal(installersOf(en).flat().filter(Boolean).length, 25, 'five complete installer rows');
     const code = source => all(body(source), /<code[^>]*>([\s\S]*?)<\/code>/g).sort();
     assert.deepEqual(code(html), code(en), 'same file names, model names and hashes');
     const found = numbers(body(html), rules.digits);
@@ -105,8 +111,10 @@ for (const language of TRANSLATIONS) for (const page of PAGES) {
     const description = meta(html, 'description');
     assert.ok(description.length >= 100 && description.length <= 160 && inLanguage(description, meta(en, 'description')), `description: ${description.length}`);
     for (const name of ['og:title', 'og:description', 'twitter:title', 'twitter:description']) assert.ok(inLanguage(meta(html, name), meta(en, name)), name);
-    const data = all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).map(text => JSON.parse(text));
-    const nodes = data.flatMap(item => item['@graph'] || [item]);
+    const nodes = nodesOf(html);
+    const facts = (list, code) => list.map(node => [node['@type'], node['@id'], node.url, node.datePublished, node.dateModified, node.softwareVersion, node.downloadUrl, node.screenshot,
+      node['@type'] === 'WebPage' ? node.inLanguage.replace('en-GB', 'en') === code : node.inLanguage]);
+    assert.deepEqual(facts(nodes, language), facts(nodesOf(startPage(en, language)).map(node => (node['@type'] === 'WebSite' ? { ...node, inLanguage: ['en-GB', ...TRANSLATIONS] } : node)), language), 'structured data has the parts, dates and addresses of the English page');
     const main = nodes.find(node => ['WebPage', 'SoftwareApplication'].includes(node['@type']));
     assert.equal(main.url, here);
     assert.ok(inLanguage(main.description, meta(en, 'description')), 'structured description');
@@ -175,22 +183,44 @@ test('every language has all shared words and the text that main.js writes', asy
   }
 });
 
+test('the suggestions in lang.js survive quotes and region codes', async () => {
+  const words = { offer: "l'offre \"x\"", dismiss: 'x', dir: 'ltr' };
+  LANGUAGES['pt-BR'] = words;
+  TRANSLATIONS.push('pt-BR');
+  try {
+    const script = buildSuggestions(await read('lang.js'));
+    new Script(script);
+    const made = runInNewContext(`(${script.match(/var SUGGESTION = (\{[\s\S]*?\n  \});/)[1]})`);
+    assert.equal(made['pt-BR'].text, words.offer);
+  } finally {
+    TRANSLATIONS.pop();
+    delete LANGUAGES['pt-BR'];
+  }
+});
+
 test('a new language starts with its own addresses, links and pictures', async () => {
+  const sponsors = (await read('index.html')).includes('github.com/sponsors/');
   LANGUAGES.xx = { ...LANGUAGES.en, locale: 'xx_XX', name: 'Trial' };
   try {
     for (const page of PAGES) {
       const en = await read(page);
-      const html = buildPage(startPage(en, 'xx'), 'xx', page, { version: '1.0.0', sponsors: true });
+      const html = buildPage(startPage(en, 'xx'), 'xx', page, { version: '1.0.0', sponsors });
       const home = page === 'index.html' ? '' : '/xx/';
       const wanted = linksOf(en).map(localised('xx')).map(href => href.replace(/\/v[\d.]+(?=\/docs|$)/, '/v1.0.0'));
       assert.deepEqual(linksOf(html).map(href => href.replace(/\/v[\d.]+(?=\/docs|$)/, '/v1.0.0')).sort(), wanted.sort(), `${page}: links`);
       assert.ok(html.includes(`href="${home}#download"`), `${page}: download link`);
       assert.deepEqual(all(html, /(?:src|srcset)="([^"]+)"/g).filter(path => !path.startsWith('/')), [], `${page}: paths from the root`);
       assert.deepEqual(all(html, /(?:src|srcset)="([^"]+-(?:desktop|mobile)\.png)"/g).filter(path => !path.startsWith('/assets/xx/')), [], `${page}: pictures`);
-      const main = all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).flatMap(text => { const item = JSON.parse(text); return item['@graph'] || [item]; })
-        .find(node => ['WebPage', 'SoftwareApplication'].includes(node['@type']));
+      const nodes = nodesOf(html);
+      for (const node of nodes.filter(item => ['WebSite', 'Organization'].includes(item['@type']))) assert.equal(node.url, ORIGIN, `${page}: ${node['@type']}`);
+      const main = nodes.find(node => ['WebPage', 'SoftwareApplication'].includes(node['@type']));
       assert.equal(main.url, urlOf('xx', page), `${page}: structured data`);
       assert.ok(html.includes(`<link rel="canonical" href="${main.url}">`), `${page}: canonical`);
+      if (page === 'index.html') assert.deepEqual([main.downloadUrl, main.screenshot], [`${ORIGIN}xx/#download`, `${ORIGIN}assets/xx/hero-history-desktop.png`]);
+      /* Text between the shared parts is never touched, whatever it holds. */
+      const own = source => source.slice(source.search(/<main[ >]/), source.lastIndexOf('</main>'));
+      const odd = en.replace(/<main[^>]*>/, '$&<!-- </main> --><p>KEEP</p>');
+      assert.equal(own(buildPage(odd, 'en', page, { version: '1.0.0', sponsors })), own(odd), `${page}: own text`);
     }
   } finally {
     delete LANGUAGES.xx;

@@ -9,10 +9,10 @@
  * while signed out.
  */
 
-import { readFile, writeFile, mkdir, unlink } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildAll } from './build-pages.mjs';
 import { LANGUAGES, fileOf } from './site.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,27 +35,24 @@ if (mode !== 'enable' && mode !== 'disable') {
 
 const enable = mode === 'enable';
 
+/* Work everything out first: nothing is written when a slot is missing. */
+const edits = new Map();
 for (const [rel, slot, style, words] of LINKS) {
-  const path = join(ROOT, rel);
-  const html = await readFile(path, 'utf8');
+  const html = edits.get(rel) ?? await readFile(join(ROOT, rel), 'utf8');
   const marker = `<!-- sponsors:${slot} -->`;
   const link = linkOf(style, words);
   const [from, to] = enable ? [marker, link] : [link, marker];
-  if (html.includes(from)) await writeFile(path, html.replace(from, to), 'utf8');
-  else if (!html.includes(to)) throw new Error(`${rel}: missing expected ${slot} slot (${from})`);
+  if (!html.includes(from) && !html.includes(to)) throw new Error(`${rel}: missing expected ${slot} slot (${from}). Nothing was changed`);
+  edits.set(rel, html.replace(from, to));
 }
+for (const { file, after } of await buildAll(ROOT, { edits, sponsors: enable })) edits.set(file, after);
 
+for (const [rel, text] of edits) await writeFile(join(ROOT, rel), text, 'utf8');
 const fundingPath = join(ROOT, '.github/FUNDING.yml');
 if (enable) {
   await mkdir(dirname(fundingPath), { recursive: true });
   await writeFile(fundingPath, 'github: [AmirArshad]\n', 'utf8');
 } else {
-  try {
-    await unlink(fundingPath);
-  } catch (err) {
-    if (err.code !== 'ENOENT') throw err;
-  }
+  await rm(fundingPath, { force: true });
 }
-
-execFileSync(process.execPath, [join(ROOT, 'scripts/build-pages.mjs')], { stdio: 'inherit' });
 console.log(`GitHub Sponsors ${enable ? 'enabled' : 'disabled'} on every page.`);

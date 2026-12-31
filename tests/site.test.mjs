@@ -218,9 +218,10 @@ test('header navigation is in top-to-bottom page order without duplicate downloa
       const others = Object.keys(LANGUAGES).filter((code) => code !== current).map((code) => [code, pathOf(code, page)]);
       const source = await read(file);
       const list = source.match(/<details class="nav-lang" id="site-language">[\s\S]*?<\/details>/)?.[0] || '';
-      assert.deepEqual([...list.matchAll(/<a href="([^"]+)" hreflang="(\w+)" lang="\2"/g)].map((m) => [m[2], m[1]]), others, `${file}: language menu`);
+      assert.deepEqual([...list.matchAll(/<a href="([^"]+)" hreflang="([\w-]+)" lang="\2"/g)].map((m) => [m[2], m[1]]), others, `${file}: language menu`);
       assert.ok(list.includes(`<span aria-current="page" lang="${current}">`), `${file}: current language`);
-      assert.ok(source.indexOf('<script src="/lang.js"></script>') < source.indexOf('<main') && source.includes('<script src="/lang.js"></script>'), `${file}: lang.js before the page`);
+      const script = current === 'en' ? '<script src="/lang.js"></script>' : '<script src="/lang.js" defer></script>';
+      assert.ok(source.includes(script) && source.indexOf(script) < source.indexOf('<main'), `${file}: lang.js before the page, not holding up a translated one`);
     }
   }
 });
@@ -267,7 +268,8 @@ test('internal links and asset references resolve', async () => {
 test('release facts are filled in (if this fails, run npm run release:fill after publication)', async () => {
   const left = [];
   for (const file of new Set([...SITE_FILES, ...FILES])) {
-    for (const [match] of (await read(file)).matchAll(PLACEHOLDER)) left.push(`${file}: ${match}`);
+    const text = await read(file);
+    for (const [match] of [...text.matchAll(PLACEHOLDER), ...text.matchAll(/\{\{|\b(?:release|exe|dmg|appimage|deb|pkg)\.\w+\}/g)]) left.push(`${file}: ${match}`);
   }
   assert.deepEqual(left, [], 'DO NOT DEPLOY: unfilled release placeholders');
 });

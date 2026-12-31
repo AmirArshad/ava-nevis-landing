@@ -526,7 +526,7 @@ async function checkLanguages(browser, baseUrl) {
         const list = box(document.querySelector('.lang-list'));
         const header = [...document.querySelectorAll('.brand, .nav-links a, .nav-actions > *')].filter(item => item.getClientRects().length);
         return {
-          inside: list.left >= 0 && list.right <= window.innerWidth && list.top >= box(document.querySelector('#site-language summary')).bottom - 1,
+          inside: header.every(item => box(item).left >= 0 && box(item).right <= window.innerWidth) && list.left >= 0 && list.right <= window.innerWidth && list.top >= box(document.querySelector('#site-language summary')).bottom - 1,
           small: [...document.querySelectorAll('#site-language summary, .lang-list > *')].some(item => box(item).height < 44 || box(item).width < 44),
           wrapped: header.some(item => box(item).height > 48),
           overlap: header.some((item, index) => header.some((other, second) => second > index && box(item).left < box(other).right - 1 && box(other).left < box(item).right - 1)),
@@ -589,6 +589,14 @@ async function checkLanguages(browser, baseUrl) {
       });
       expect(layout.clear && layout.excess <= 0, `the suggestion is hidden or too wide: ${JSON.stringify(layout)}`);
       await visit.screenshot({ path: join(SCREENSHOT_DIR, 'language-suggestion-360.png') });
+      /* Playwright cannot follow a page out of the back/forward cache, so send its event. */
+      await visit.evaluate(() => {
+        localStorage.setItem('avanevis.language', 'fa');
+        window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+      });
+      expect(await hint.count() === 0, 'an accepted suggestion is still there after Back');
+      await visit.evaluate(() => localStorage.clear());
+      await visit.reload({ waitUntil: 'networkidle' });
       await hint.locator('button').click();
       expect(await hint.count() === 0, 'the suggestion does not close');
       await visit.goto(`${baseUrl}/setup.html`, { waitUntil: 'networkidle' });

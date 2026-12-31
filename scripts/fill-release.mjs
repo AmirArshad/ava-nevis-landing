@@ -71,13 +71,15 @@ async function main() {
     if (after !== before) changed.push([file, after]);
   }
   if (!changed.length) throw new Error('no release placeholders found');
-  for (const [file, text] of changed) await writeFile(join(ROOT, file), text);
+  for (const [file, text] of changed) {
+    await writeFile(join(ROOT, file), text).catch(error => { throw new Error(`could not write ${file}, files before it are filled: ${error.message}`); });
+  }
   console.log(`Filled v${version} release facts in ${changed.map(([file]) => file).join(', ')}. Run npm test next.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch(error => {
-    console.error(`Nothing was filled: ${error.message}`);
+    console.error(`Release facts not filled: ${error.message}`);
     process.exit(1);
   });
 }
