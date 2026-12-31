@@ -1,66 +1,67 @@
 # AvaNevis
 
-> AvaNevis is a free, open-source audio recorder and transcriber for Windows, macOS and Linux. Transcribe and summarise meetings, audio files and videos on your own computer. AvaNevis keeps audio and transcripts on your device and collects no telemetry.
+> AvaNevis (آوانویس) یک ابزار رایگان و متن‌باز برای ضبط صدا و تبدیل گفتار به متن روی ویندوز، مک و لینوکس است. جلسه‌ها، فایل‌های صوتی و ویدئوها را روی کامپیوتر خودتان به متن تبدیل و خلاصه کنید. AvaNevis فایل‌های صوتی و متن‌ها را روی کامپیوتر خودتان نگه می‌دارد و هیچ داده‌ی مصرفی (telemetry) جمع‌آوری نمی‌کند.
 
-AvaNevis v0.5.6 records your microphone and desktop on separate tracks without a meeting bot. It transcribes 70 languages offline. You choose your languages, and AvaNevis picks the model: Parakeet v3 for English and 15 other European languages, TinyASR for 51 languages including Persian (Farsi), Arabic, Hindi, Japanese, Korean and Turkish, and Qwen3-ASR for Chinese, Cantonese and Filipino. Optional Speakrs 0.8.1 groups the speech in Parakeet v3 and TinyASR transcripts by voice on your computer.
+نسخه‌ی v0.5.6 برنامه، صدای میکروفون و صدای کامپیوتر را بدون نیاز به ربات جلسه در دو کانال جداگانه ضبط می‌کند. ۷۰ زبان را آفلاین به متن تبدیل می‌کند. شما زبان‌ها را انتخاب می‌کنید و AvaNevis مدل مناسب را انتخاب می‌کند: Parakeet v3 برای انگلیسی و ۱۵ زبان اروپایی دیگر، TinyASR برای ۵۱ زبان از جمله فارسی، عربی، هندی، ژاپنی، کره‌ای و ترکی، و Qwen3-ASR برای چینی، کانتونی و فیلیپینی. افزونه‌ی اختیاری Speakrs 0.8.1 گوینده‌ها را در متن‌های Parakeet v3 و TinyASR روی کامپیوتر خودتان بر اساس صدا از هم جدا می‌کند.
 
-With Summaries & Chat, choose from 7 local language models for structured summaries and questions across recordings. AvaNevis writes summaries in 40 languages, and Chat answers in the language of your question. Check answers against verified transcript citations. Both add-ons require compatible hardware and separate downloads.
+در بخش Summaries & Chat (خلاصه و گفت‌وگو) می‌توانید از میان ۷ مدل زبانی محلی یکی را برای ساخت خلاصه‌های ساختاریافته و پرسش از میان فایل‌های ضبط‌شده انتخاب کنید. AvaNevis خلاصه‌ها را در ۴۰ زبان می‌نویسد و گفت‌وگو به زبان پرسش شما پاسخ می‌دهد. می‌توانید پاسخ‌ها را با ارجاع‌های تأییدشده به زمان دقیق در متن بررسی کنید. هر دو افزونه به سخت‌افزار سازگار و دانلود جداگانه نیاز دارند.
 
-Transcribe audio files (WAV, MP3, Opus, M4A) and the first audio track of videos (MP4, MOV, M4V, MKV, WebM, AVI) on your computer. A deleted recording can be restored for 30 days.
+فایل‌های صوتی (WAV، MP3، Opus، M4A) و نخستین کانال صوتی ویدئوها (MP4، MOV، M4V، MKV، WebM، AVI) را روی کامپیوتر خودتان به متن تبدیل کنید. فایل‌های ضبط‌شده‌ی حذف‌شده تا ۳۰ روز قابل بازیابی هستند.
 
-Save transcripts as Markdown, plain text, JSON, SRT or VTT. Portable ZIP64 Export saves your library.
+متن‌ها را در قالب‌های Markdown، متن ساده، JSON، SRT یا VTT ذخیره کنید. خروجی قابل‌حمل ZIP64 از کل کتابخانه‌ی شما نسخه‌ی پشتیبان می‌سازد.
 
-- [Full documentation and download details](https://avanevis.com/llms-full.txt): complete product overview, model list, language lists, benchmarks, privacy details, SHA-256 hashes and FAQ.
+- [صفحه‌ی اصلی AvaNevis](https://avanevis.com/fa/): معرفی کامل محصول، نحوه‌ی کار، دانلودها و پرسش‌های پرتکرار.
+- [مستندات کامل و جزئیات دانلود (انگلیسی)](https://avanevis.com/llms-full.txt): معرفی کامل محصول، فهرست مدل‌ها، فهرست زبان‌ها، آزمون‌های عملکرد، جزئیات حریم خصوصی، مقدارهای SHA-256 و پرسش‌های پرتکرار.
 
-## Download v0.5.6
+## دانلود v0.5.6
 
-Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is Developer ID signed and Apple notarized, and updates happen in the app.
+چون فایل نصب ویندوز امضای دیجیتال ندارد، ممکن است SmartScreen هشدار دهد. فایل DMG مک با Developer ID امضا شده و به تأیید Apple رسیده است و به‌روزرسانی‌ها از درون برنامه انجام می‌شوند.
 
-- [Windows (.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.exe): Windows 10 and 11, x64. Installer, 197 MiB.
-- [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.dmg): macOS 15 and later, Apple Silicon. Disk image, 285 MiB.
-- [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.AppImage): x86_64, 259 MiB. Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
-- [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.deb): x86_64, 195 MiB, experimental.
-- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.pkg.tar.zst): Arch, CachyOS and Omarchy, 239 MiB.
-- [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
-- [Local models, languages and benchmarks](https://avanevis.com/models.html): Parakeet v3, TinyASR, Qwen3-ASR 0.6B Q8_0 and 1.7B Q4_K, Speakrs 0.8.1, 7 Summaries & Chat models and measured local benchmarks.
-- [TinyASR in AvaNevis](https://avanevis.com/models.html#tinyasr): what it is, who makes it, how AvaNevis runs it on Windows, macOS and Linux, and [how it compares](https://avanevis.com/models.html#tinyasr-benchmark) with Parakeet v3 and Qwen3-ASR.
-- [Usage rules for Inkling 2 Mini](https://avanevis.com/models.html#inkling-2-mini-rules): the main points of the maker’s Model Acceptable Use Policy, with links to the original.
-- [Languages](https://avanevis.com/languages.html): the 70 languages AvaNevis transcribes from audio and video, each with its own name, model and speaker names, the 40 summary languages, Chat in your own language and what to expect.
-- [Setup and hardware requirements](https://avanevis.com/setup.html): operating systems, GPU drivers, transcription models, 7 local models for summaries, upgrades to v0.5.6 and exports.
-- [First launch](https://avanevis.com/setup.html#first-launch): guided setup for your languages, downloads, your microphone and optional add-ons.
-- [Library](https://avanevis.com/setup.html#history): playback, Retranscribe, Recently Deleted and Needs attention.
-- [Upgrading](https://avanevis.com/setup.html#upgrade): in-app or package upgrades keep your library, and links to the notes for older versions.
-- [All v0.5.6 downloads](https://avanevis.com/#download): every installer. Setup asks before it downloads a transcription model.
+- [ویندوز (‎.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.exe): ویندوز ۱۰ و ۱۱، معماری x64. فایل نصب، 197 MiB.
+- [مک (‎.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.dmg): macOS 15 و جدیدتر، Apple Silicon. ایمیج دیسک، 285 MiB.
+- [لینوکس (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.AppImage): معماری x86_64، حجم 259 MiB. نسخه‌ی بتای اصلی لینوکس (Linux Core Beta) از CachyOS و Omarchy 4 با Hyprland، Wayland و PipeWire پشتیبانی می‌کند. سایر توزیع‌ها و محیط‌های دسکتاپ آزمایشی هستند.
+- [لینوکس (‎.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.deb): معماری x86_64، حجم 195 MiB، آزمایشی.
+- [لینوکس (‎.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.pkg.tar.zst): برای Arch، CachyOS و Omarchy، حجم 239 MiB.
+- [دانلود ویندوز](https://avanevis.com/fa/#download-windows)، [دانلود مک](https://avanevis.com/fa/#download-macos) و [دانلود لینوکس](https://avanevis.com/fa/#download-linux): پیش‌نیازها، هشدارهای فایل نصب و مقدارهای SHA-256.
+- [مدل‌های محلی، زبان‌ها و آزمون‌ها](https://avanevis.com/fa/models.html): Parakeet v3، TinyASR، Qwen3-ASR 0.6B Q8_0 و 1.7B Q4_K، افزونه‌ی Speakrs 0.8.1، ۷ مدل Summaries & Chat (خلاصه و گفت‌وگو) و نتایج آزمون‌های محلی.
+- [TinyASR در AvaNevis](https://avanevis.com/fa/models.html#tinyasr): چیستی مدل، سازنده‌ی آن، شیوه‌ی اجرا روی ویندوز، مک و لینوکس و [مقایسه‌ی آن](https://avanevis.com/fa/models.html#tinyasr-benchmark) با Parakeet v3 و Qwen3-ASR.
+- [قوانین استفاده‌ی Inkling 2 Mini](https://avanevis.com/fa/models.html#inkling-2-mini-rules): نکات اصلی سیاست استفاده‌ی مجاز سازنده‌ی مدل همراه با پیوند به متن اصلی.
+- [زبان‌ها](https://avanevis.com/fa/languages.html): ۷۰ زبانی که AvaNevis از صدا و ویدئو به متن تبدیل می‌کند همراه با نام هر زبان، مدل مناسب آن و پشتیبانی از نام گوینده‌ها؛ ۴۰ زبان خلاصه‌سازی، گفت‌وگو به زبان خودتان و نکاتی که باید بدانید.
+- [نصب و سخت‌افزار مورد نیاز](https://avanevis.com/fa/setup.html): سیستم‌عامل‌ها، درایورهای کارت گرافیک، مدل‌های تبدیل صدا به متن، ۷ مدل محلی برای خلاصه‌سازی، به‌روزرسانی به v0.5.6 و خروجی گرفتن.
+- [نخستین اجرا](https://avanevis.com/fa/setup.html#first-launch): راهنمای گام‌به‌گام برای انتخاب زبان‌ها، دانلودها، تنظیم میکروفون و افزونه‌های اختیاری.
+- [کتابخانه](https://avanevis.com/fa/setup.html#history): پخش، تبدیل دوباره به متن (Retranscribe)، بخش حذف‌شده‌های اخیر (Recently Deleted) و موارد نیازمند بررسی (Needs attention).
+- [به‌روزرسانی](https://avanevis.com/fa/setup.html#upgrade): به‌روزرسانی از درون برنامه یا مدیر بسته که کتابخانه‌ی شما را حفظ می‌کند، همراه با پیوند به یادداشت نسخه‌های قدیمی‌تر.
+- [همه‌ی دانلودهای v0.5.6](https://avanevis.com/fa/#download): تمام فایل‌های نصب. برنامه پیش از دانلود مدل تبدیل صدا به متن از شما اجازه می‌گیرد.
 
-## Features
+## قابلیت‌ها
 
-- [How it works](https://avanevis.com/#how-it-works): follow a cited answer back to the sample transcript.
-- [Record](https://avanevis.com/#record): record microphone and desktop audio on separate tracks, mix them on stop, and mute either track live. Record audio only if transcription isn’t set up yet.
-- [Transcribe](https://avanevis.com/#transcribe): audio and video files or your own recordings, with Parakeet v3, TinyASR or Qwen3-ASR.
-- [Speakers](https://avanevis.com/#speakers): speaker identification for Parakeet v3 and TinyASR transcripts, with names you can change.
-- [Summaries](https://avanevis.com/#summaries): summary formats, 40 summary languages and hardware requirements by model.
-- [Search and export](https://avanevis.com/#find): full-text search across transcripts, export in five formats.
-- [Chat](https://avanevis.com/#chat): ask across all recordings or a single recording in your own language, with saved local threads, on-demand model loading and verified citations.
+- [نحوه‌ی کار](https://avanevis.com/fa/#how-it-works): دنبال کردن یک پاسخ ارجاع‌دار تا جمله‌ی دقیق آن در متن نمونه.
+- [ضبط](https://avanevis.com/fa/#record): ضبط میکروفون و صدای کامپیوتر در دو کانال جداگانه، ترکیب آن‌ها پس از توقف و امکان قطع کردن صدای هر کانال هنگام ضبط. اگر تبدیل صدا به متن هنوز تنظیم نشده باشد می‌توانید فقط صدا ضبط کنید.
+- [تبدیل به متن](https://avanevis.com/fa/#transcribe): تبدیل فایل‌های صوتی و ویدئویی یا ضبط‌های خودتان به متن با Parakeet v3، TinyASR یا Qwen3-ASR.
+- [گوینده‌ها](https://avanevis.com/fa/#speakers): تشخیص گوینده برای متن‌های Parakeet v3 و TinyASR با امکان تغییر نام گوینده‌ها.
+- [خلاصه‌ها](https://avanevis.com/fa/#summaries): قالب‌های خلاصه‌سازی، ۴۰ زبان خلاصه‌سازی و سخت‌افزار مورد نیاز هر مدل.
+- [جست‌وجو و خروجی گرفتن](https://avanevis.com/fa/#find): جست‌وجوی تمام‌متن در میان متن‌ها و خروجی گرفتن در پنج قالب.
+- [گفت‌وگو](https://avanevis.com/fa/#chat): پرسش درباره‌ی همه‌ی ضبط‌ها یا یک ضبط خاص به زبان خودتان، همراه با نگهداری محلی تاریخچه‌ی گفت‌وگوها، بارگذاری مدل هنگام نیاز و ارجاع‌های تأییدشده.
 
-## Comparisons
+## مقایسه‌ها
 
-- [Compare AvaNevis with other transcription tools](https://avanevis.com/compare/)
-- [AvaNevis vs Otter.ai](https://avanevis.com/compare/otter.html)
-- [AvaNevis vs Granola](https://avanevis.com/compare/granola.html)
-- [AvaNevis vs Fireflies.ai](https://avanevis.com/compare/fireflies.html)
-- [AvaNevis vs MacWhisper](https://avanevis.com/compare/macwhisper.html)
-- [AvaNevis vs Fathom](https://avanevis.com/compare/fathom.html)
+- [مقایسه AvaNevis با دیگر ابزارهای تبدیل صدا به متن](https://avanevis.com/fa/compare/)
+- [مقایسه AvaNevis و Otter.ai](https://avanevis.com/fa/compare/otter.html)
+- [مقایسه AvaNevis و Granola](https://avanevis.com/fa/compare/granola.html)
+- [مقایسه AvaNevis و Fireflies.ai](https://avanevis.com/fa/compare/fireflies.html)
+- [مقایسه AvaNevis و MacWhisper](https://avanevis.com/fa/compare/macwhisper.html)
+- [مقایسه AvaNevis و Fathom](https://avanevis.com/fa/compare/fathom.html)
 
-## Privacy
+## حریم خصوصی
 
-- [Privacy](https://avanevis.com/#privacy): record without an account or audio uploads.
-- [Privacy policy](https://avanevis.com/privacy.html#recording-storage): local storage, Recently Deleted, permanent deletion, download hosts and update checks.
+- [حریم خصوصی](https://avanevis.com/fa/#privacy): ضبط بدون حساب کاربری و بدون ارسال فایل صوتی.
+- [سیاست حریم خصوصی](https://avanevis.com/fa/privacy.html): ذخیره‌سازی محلی، بخش حذف‌شده‌های اخیر، حذف دائمی، میزبان‌های دانلود و بررسی به‌روزرسانی‌ها.
 
-## FAQ
+## پرسش‌های پرتکرار
 
-- [Frequently asked questions](https://avanevis.com/#faq): audio and video files, local processing, offline use, supported operating systems, Summaries & Chat, GPU requirements, transcription languages, summary and Chat languages, chat citations and deletion.
+- [پرسش‌های پرتکرار](https://avanevis.com/fa/#faq): فایل‌های صوتی و ویدئویی، پردازش محلی، استفاده‌ی آفلاین، سیستم‌عامل‌های پشتیبانی‌شده، Summaries & Chat (خلاصه و گفت‌وگو)، نیاز به کارت گرافیک، زبان‌های تبدیل صدا به متن، زبان‌های خلاصه‌سازی و گفت‌وگو، ارجاع‌های گفت‌وگو و حذف فایل‌ها.
 
-## Optional
+## پیوندهای بیشتر
 
-- [Source code on GitHub](https://github.com/AmirArshad/ava-nevis): the app is free and open source under the MIT licence.
-- [Release notes for v0.5.6](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.6): what changed in the current release.
+- [کد منبع در GitHub](https://github.com/AmirArshad/ava-nevis): این برنامه رایگان و متن‌باز است و با مجوز MIT منتشر می‌شود.
+- [یادداشت‌های انتشار v0.5.6](https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.6): تغییرات نسخه‌ی فعلی.
