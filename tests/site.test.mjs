@@ -62,7 +62,7 @@ const COMPARISONS = {
 };
 const COMPARE_FILES = Object.keys(COMPARISONS);
 const HTML_FILES = ['index.html', 'models.html', 'languages.html', 'setup.html', 'privacy.html', '404.html', ...COMPARE_FILES];
-const SITE_FILES = [...HTML_FILES, 'styles.css', 'main.js'];
+const SITE_FILES = [...HTML_FILES, 'styles.css', 'main.js', 'lang.js'];
 /* Published date and installer facts, written by scripts/fill-release.mjs. */
 const RELEASE = JSON.parse(await read('tests/release.json'));
 
@@ -86,6 +86,10 @@ test('required assets exist and are valid images', async () => {
     'assets/chat-hero-desktop.png': { width: 1328, height: 1096 },
     'assets/chat-hero-mobile.png': { width: 1168, height: 1030 }
   };
+  /* Persian pages show the same views with a Persian recording. */
+  for (const [rel, size] of Object.entries(pngs)) {
+    if (!rel.includes('logo')) pngs[rel.replace('assets/', 'assets/fa/')] = size;
+  }
   for (const [rel, expected] of Object.entries(pngs)) {
     const buffer = await readFile(join(ROOT, rel));
     const size = pngSize(buffer);
@@ -200,12 +204,22 @@ test('header navigation is in top-to-bottom page order without duplicate downloa
     if (mobileHrefs.includes('https://github.com/sponsors/AmirArshad')) {
       expectedMobile.push('https://github.com/sponsors/AmirArshad');
     }
-    if (page !== '404.html') expectedMobile.push(`/fa/${page.replace(/index\.html$/, '')}`);
     assert.deepEqual(
       mobileHrefs,
       expectedMobile,
       `${page}: #mobile-menu order`
     );
+
+    /* The language menu names every language, marks this one and stays on the same page. */
+    if (page === '404.html') continue;
+    const path = page.replace(/index\.html$/, '');
+    for (const [file, current, others] of [[page, 'en', [['fa', `/fa/${path}`]]], [`fa/${page}`, 'fa', [['en', `/${path}`]]]]) {
+      const source = await read(file);
+      const list = source.match(/<details class="nav-lang" id="site-language">[\s\S]*?<\/details>/)?.[0] || '';
+      assert.deepEqual([...list.matchAll(/<a href="([^"]+)" hreflang="(\w+)" lang="\2"/g)].map((m) => [m[2], m[1]]), others, `${file}: language menu`);
+      assert.ok(list.includes(`<span aria-current="page" lang="${current}">`), `${file}: current language`);
+      assert.ok(source.indexOf('<script src="/lang.js"></script>') < source.indexOf('<main') && source.includes('<script src="/lang.js"></script>'), `${file}: lang.js before the page`);
+    }
   }
 });
 

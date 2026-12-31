@@ -18,7 +18,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="تبدیل گفتار به متن آفلاین در ۷۰ زبان | AvaNevis">
 <meta property="og:description" content="تبدیل صدا و فیلم به متن در ۷۰ زبان روی کامپیوتر خودتان، از جمله فارسی، عربی، هندی، ژاپنی، ترکی و چینی؛ همراه با مدل مناسب هر زبان.">
-<meta property="og:image" content="https://avanevis.com/assets/og-image.png">
+<meta property="og:image" content="https://avanevis.com/assets/fa/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="نمای بخش Library در AvaNevis که متن ضبط برنامه‌ریزی پروژه را نشان می‌دهد. تبدیل صدا و ویدئو به متن روی کامپیوتر خودتان.">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="تبدیل گفتار به متن آفلاین در ۷۰ زبان | AvaNevis">
 <meta name="twitter:description" content="تبدیل صدا و فیلم به متن در ۷۰ زبان روی کامپیوتر خودتان، از جمله فارسی، عربی، هندی، ژاپنی، ترکی و چینی؛ همراه با مدل مناسب هر زبان.">
-<meta name="twitter:image" content="https://avanevis.com/assets/og-image.png">
+<meta name="twitter:image" content="https://avanevis.com/assets/fa/og-image.png">
 <meta name="twitter:image:alt" content="نمای بخش Library در AvaNevis که متن ضبط برنامه‌ریزی پروژه را نشان می‌دهد. تبدیل صدا و ویدئو به متن روی کامپیوتر خودتان.">
 <script type="application/ld+json">
 {
@@ -147,7 +147,13 @@
       <a href="/fa/setup.html">راه‌اندازی</a>
     </nav>
     <div class="nav-actions">
-      <a class="nav-lang" href="/languages.html" hreflang="en" lang="en">English</a>
+      <details class="nav-lang" id="site-language">
+        <summary aria-label="زبان سایت، فارسی"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>فارسی</span></summary>
+        <nav class="lang-list" aria-label="زبان سایت">
+          <a href="/languages.html" hreflang="en" lang="en">English</a>
+          <span aria-current="page" lang="fa">فارسی</span>
+        </nav>
+      </details>
       <a class="nav-sponsor" href="https://github.com/sponsors/AmirArshad" target="_blank" rel="noopener">حمایت</a>
       <a class="nav-github" href="https://github.com/AmirArshad/ava-nevis" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-ghost btn-small nav-download" href="/fa/#download">دانلود</a>
@@ -166,23 +172,23 @@
   <a href="/fa/setup.html">راه‌اندازی</a>
   <a href="https://github.com/AmirArshad/ava-nevis" target="_blank" rel="noopener">GitHub</a>
   <a href="https://github.com/sponsors/AmirArshad" target="_blank" rel="noopener">حمایت از AvaNevis</a>
-  <a href="/languages.html" hreflang="en" lang="en">English</a>
 </nav>
+<script src="/lang.js"></script>
 
 <main class="privacy-main">
   <article class="policy" id="languages">
     <h1>تبدیل گفتار به متن آفلاین در ۷۰ زبان</h1>
-    <p class="meta">مربوط به AvaNevis <bdi lang="en">v0.5.6</bdi>.</p>
+    <p class="meta">مربوط به <bdi lang="en">AvaNevis v0.5.6</bdi>.</p>
 
     <p>AvaNevis صدا و ویدئو را در ۷۰ زبان به متن تبدیل می‌کند و در ۴۰ زبان خلاصه می‌نویسد؛ همه‌ی این‌ها روی کامپیوتر خودتان انجام می‌شود.</p>
 
     <h2 id="transcription">زبان‌هایی که می‌توانید به متن تبدیل کنید</h2>
-    <p>هر زبان یک <a class="text-link" href="/fa/models.html#transcription-models">مدل تبدیل به متن</a> پیش‌فرض دارد. Qwen3-ASR نام گوینده‌ها را تشخیص نمی‌دهد، پس اگر برای چینی یا کانتونی نام گوینده می‌خواهید، مدل را به TinyASR تغییر دهید. تشخیص نام گوینده به مک یا یک <a class="text-link" href="/fa/setup.html#requirements">کارت گرافیک پشتیبانی‌شده‌ی NVIDIA</a> هم نیاز دارد.</p>
+    <p>هر زبان یک <a class="text-link" href="/fa/models.html#transcription-models">مدل تبدیل به متن</a> پیش‌فرض دارد. Qwen3-ASR گوینده‌ها را تشخیص نمی‌دهد، پس اگر برای چینی یا کانتونی تشخیص گوینده می‌خواهید، مدل را به TinyASR تغییر دهید. تشخیص گوینده به مک یا یک <a class="text-link" href="/fa/setup.html#requirements">کارت گرافیک پشتیبانی‌شده‌ی NVIDIA</a> هم نیاز دارد.</p>
     <nav class="letter-links" aria-label="زبان‌ها بر اساس حرف اول الفبای انگلیسی"><a href="#afrikaans">A</a> <a href="#belarusian">B</a> <a href="#cantonese">C</a> <a href="#danish">D</a> <a href="#english">E</a> <a href="#filipino">F</a> <a href="#georgian">G</a> <a href="#hebrew">H</a> <a href="#icelandic">I</a> <a href="#japanese">J</a> <a href="#kannada">K</a> <a href="#lao">L</a> <a href="#macedonian">M</a> <a href="#norwegian-bokmal">N</a> <a href="#odia">O</a> <a href="#persian">P</a> <a href="#romanian">R</a> <a href="#serbian">S</a> <a href="#tajik">T</a> <a href="#ukrainian">U</a> <a href="#vietnamese">V</a></nav>
     <table class="model-table compact-table language-table">
       <caption>۷۰ زبان پشتیبانی‌شده و مدل پیش‌فرض هر کدام</caption>
       <thead>
-        <tr><th scope="col">زبان</th><th scope="col">مدل پیش‌فرض</th><th scope="col">نام گوینده‌ها</th></tr>
+        <tr><th scope="col">زبان</th><th scope="col">مدل پیش‌فرض</th><th scope="col">تشخیص گوینده</th></tr>
       </thead>
       <tbody>
         <tr id="afrikaans"><th scope="row">آفریکانس <span lang="af">Afrikaans</span></th><td>TinyASR</td><td>بله</td></tr>
@@ -260,17 +266,17 @@
     <p class="model-note">برچسب <strong>خطای بیشتر</strong> آن هشت زبانی را نشان می‌دهد که در آزمون ما روی گفتار خوانده‌شده، ۱۵٪ یا بیشتر از کلمه‌ها در آن‌ها اشتباه بود. عبارت <strong>دقت کمتر</strong> یعنی ممکن است کلمه‌های بیشتری به گوینده‌ی اشتباه نسبت داده شوند؛ این نکته در پیاده‌سازی صوت زبان‌های چینی و کانتونی با TinyASR هم صادق است. نسخه‌ی Microsoft Store مدل Qwen3-ASR را ندارد، بنابراین برای این دو زبان از TinyASR استفاده می‌کند و زبان فیلیپینی در آن موجود نیست.</p>
     <p class="model-note">متن‌های فارسی، عربی و سایر زبان‌های راست‌به‌چپ در متن ضبط، خلاصه و پاسخ‌های گفت‌وگو به‌درستی نمایش داده می‌شوند؛ حتی در خط‌هایی که فارسی و انگلیسی با هم ترکیب شده‌اند.</p>
 
-    <h2 id="your-languages">زبان را انتخاب کنید؛ AvaNevis مدل را تعیین می‌کند</h2>
+    <h2 id="your-languages">زبان را انتخاب کنید؛&rlm; AvaNevis مدل را تعیین می‌کند</h2>
     <p>در راه‌اندازی گام‌به‌گام از شما پرسیده می‌شود که به چه زبان‌هایی ضبط می‌کنید. هر زمان می‌توانید این انتخاب را تغییر دهید یا برای یک زبان مدل دیگری انتخاب کنید؛ این کار در بخش <strong><bdi lang="en">Settings</bdi> (تنظیمات)</strong> و گزینه‌ی <strong><bdi lang="en">Transcription</bdi> (تبدیل به متن)</strong> انجام می‌شود.</p>
     <ul>
-      <li><strong>تشخیص خودکار زبان:</strong> وقتی همه‌ی زبان‌های انتخابی شما از Parakeet v3 استفاده کنند، AvaNevis زبان گفتار را به‌طور خودکار تشخیص می‌دهد. در غیر این صورت، ضبط با زبانی شروع می‌شود که بیشتر از آن استفاده می‌کنید و تا پیش از زدن دکمه‌ی <strong><bdi lang="en">Stop</bdi> (توقف)</strong> می‌توانید آن را تغییر دهید.</li>
+      <li><strong>تشخیص خودکار زبان:</strong> وقتی همه‌ی زبان‌های انتخابی شما از Parakeet v3 استفاده کنند،&rlm; AvaNevis زبان گفتار را به‌طور خودکار تشخیص می‌دهد. در غیر این صورت، ضبط با زبانی شروع می‌شود که بیشتر از آن استفاده می‌کنید و تا پیش از زدن دکمه‌ی <strong><bdi lang="en">Stop</bdi> (توقف)</strong> می‌توانید آن را تغییر دهید.</li>
       <li><strong>زبان اشتباه:</strong> اگر صدای ضبط‌شده شبیه زبانی نباشد که انتخاب کرده‌اید، برنامه می‌تواند این موضوع را اطلاع دهد و پیشنهاد کند ضبط دوباره به متن تبدیل شود.</li>
     </ul>
 
     <h2 id="summaries">خلاصه به زبان دلخواه شما</h2>
-    <p>با افزونه‌ی اختیاری <bdi lang="en">Summaries &amp; Chat</bdi> (خلاصه و گفت‌وگو)، اگر زبان ضبط یکی از این ۴۰ زبان باشد، AvaNevis خلاصه را به همان زبان می‌نویسد و در غیر این صورت به انگلیسی. می‌توانید زبان دیگری را در بخش <strong><bdi lang="en">Settings</bdi></strong> یا پیش از شروع خلاصه‌سازی انتخاب کنید.</p>
+    <p>با افزونه‌ی اختیاری <bdi lang="en">Summaries &amp; Chat</bdi> (خلاصه و گفت‌وگو)، اگر زبان ضبط یکی از این ۴۰ زبان باشد،&rlm; AvaNevis خلاصه را به همان زبان می‌نویسد و در غیر این صورت به انگلیسی. می‌توانید زبان دیگری را در بخش <strong><bdi lang="en">Settings</bdi></strong> یا پیش از شروع خلاصه‌سازی انتخاب کنید.</p>
     <p>فارسی، عربی، بلغاری، کانتونی، چینی، کرواتی، چکی، دانمارکی، هلندی، انگلیسی، استونیایی، فیلیپینی، فنلاندی، فرانسوی، آلمانی، یونانی، هندی، مجاری، اندونزیایی، ایتالیایی، ژاپنی، کره‌ای، لتونیایی، لیتوانیایی، مقدونی، مالایی، مالتی، لهستانی، پرتغالی، پنجابی، رومانیایی، روسی، اسلواکی، اسلوونیایی، اسپانیایی، سوئدی، تایلندی، ترکی، اوکراینی و ویتنامی.</p>
-    <p>روانی و کیفیت خلاصه به مدل و زبان بستگی دارد. ببینید سازندگان <a class="text-link" href="/fa/models.html#summary-models">۷ مدل خلاصه‌سازی</a> درباره‌ی پشتیبانی زبان‌ها چه می‌گویند. اگر احتمال دارد خلاصه کاملاً به زبان درخواستی شما نباشد، AvaNevis آن را همراه با یک یادداشت ذخیره می‌کند تا بتوانید دوباره تلاش کنید یا مدل دیگری امتحان کنید.</p>
+    <p>روانی و کیفیت خلاصه به مدل و زبان بستگی دارد. ببینید سازندگان <a class="text-link" href="/fa/models.html#summary-models">۷ مدل خلاصه‌سازی</a> درباره‌ی پشتیبانی زبان‌ها چه می‌گویند. اگر احتمال دارد خلاصه کاملاً به زبان درخواستی شما نباشد،&rlm; AvaNevis آن را همراه با یک یادداشت ذخیره می‌کند تا بتوانید دوباره تلاش کنید یا مدل دیگری امتحان کنید.</p>
 
     <h2 id="chat">گفت‌وگو به زبان خودتان</h2>
     <ul>

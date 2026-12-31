@@ -471,26 +471,152 @@ code {
   background: var(--surface);
 }
 
+/* Language menu: a native disclosure, so it works without JavaScript. */
 .nav-lang {
-  display: none;
+  flex: none;
+  font: 500 14px/1.5 var(--font-body);
+}
+
+.nav-lang summary {
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
   min-height: 44px;
   padding: 0 var(--space-2);
   border-radius: var(--radius);
   color: var(--ink-2);
-  font-size: 14px;
-  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
 }
 
-.nav-lang:hover {
+.nav-lang summary::-webkit-details-marker,
+.nav-lang summary span {
+  display: none;
+}
+
+.nav-lang summary:hover,
+.nav-lang[open] summary {
   color: var(--ink);
   background: var(--surface);
+}
+
+.lang-list {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: var(--page-gutter);
+  max-height: min(22rem, calc(100dvh - 80px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1) var(--space-3);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+.lang-list > * {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+}
+
+.lang-list > * + * {
+  border-top: 1px solid var(--line-soft);
+}
+
+.lang-list a:hover {
+  color: var(--accent);
   text-decoration: none;
 }
 
-@media (min-width: 1100px) {
+.lang-list [aria-current] {
+  color: var(--accent);
+}
+
+.lang-list [aria-current]::after {
+  content: "✓";
+  margin-inline-start: auto;
+}
+
+/* Offered once, when the browser prefers a language this site has. */
+.lang-hint {
+  position: relative;
+  top: 64px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 14px;
+}
+
+.lang-hint .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.lang-hint a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.lang-hint button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: 22px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.lang-hint button:hover {
+  color: var(--accent);
+}
+
+:is(a, p, span, div)[lang="fa"] {
+  font-family: "Vazirmatn", var(--font-body);
+}
+
+@media (max-width: 399px) {
+  .site-nav-inner,
+  .nav-actions {
+    gap: var(--space-1);
+  }
+
+  .nav-download {
+    padding-inline: var(--space-2);
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 768px) {
   .nav-lang {
-    display: inline-flex;
+    position: relative;
+  }
+
+  .lang-list {
+    inset-block-start: calc(100% + var(--space-2));
+    inset-inline: auto 0;
+    width: 13rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 1200px) {
+  .nav-lang summary span {
+    display: inline;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav-links a {
+    padding-inline: var(--space-2);
   }
 }
 
@@ -1889,10 +2015,10 @@ body:has(.not-found-main) {
 
 .compare-table th,
 .compare-table td {
+  text-align: start;
   vertical-align: top;
   padding-block: var(--space-4);
   padding-inline: 0 var(--space-6);
-  text-align: start;
 }
 
 .compare-table th:first-child {

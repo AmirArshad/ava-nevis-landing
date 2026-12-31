@@ -52,6 +52,27 @@
     });
   }
 
+  /* Language menu. The browser opens and closes it; this adds the usual ways out. */
+  var languages = document.getElementById('site-language');
+  if (languages) {
+    languages.addEventListener('toggle', function () {
+      if (languages.open) closeMenu(false);
+    });
+    if (menuToggle) menuToggle.addEventListener('click', function () { languages.open = false; });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !languages.open) return;
+      languages.open = false;
+      languages.querySelector('summary').focus();
+    });
+    document.addEventListener('click', function (event) {
+      if (!languages.contains(event.target)) languages.open = false;
+    });
+    languages.addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !languages.contains(event.relatedTarget)) languages.open = false;
+    });
+    window.addEventListener('pagehide', function () { languages.open = false; });
+  }
+
   var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   if (nav) {
@@ -296,15 +317,15 @@
   if (persian) {
     DOWNLOADS.windows = {
       label: 'ویندوز',
-      note: 'v0.5.6 · فایل نصب 197 MiB · ویندوز 10 و 11 (x64)'
+      note: 'v0.5.6 ·\u200f فایل نصب \u2066197 MiB\u2069 ·\u200f ویندوز 10 و 11 (x64)'
     };
     DOWNLOADS.macos = {
       label: 'مک',
-      note: 'v0.5.6 · فایل نصب 285 MiB · macOS 15 به بعد، Apple Silicon'
+      note: 'v0.5.6 ·\u200f فایل نصب \u2066285 MiB\u2069 ·\u200f macOS 15 به بعد،\u200f Apple Silicon'
     };
     DOWNLOADS.linux = {
       label: 'لینوکس',
-      note: 'v0.5.6 · فایل AppImage 259 MiB · لینوکس x86_64 (Core Beta)'
+      note: 'v0.5.6 ·\u200f فایل AppImage \u2066259 MiB\u2069 ·\u200f لینوکس x86_64 (Core Beta)'
     };
   }
 

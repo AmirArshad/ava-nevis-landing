@@ -70,7 +70,13 @@
       <a href="/setup.html">Setup</a>
     </nav>
     <div class="nav-actions">
-      <a class="nav-lang" href="/fa/privacy.html" hreflang="fa" lang="fa">فارسی</a>
+      <details class="nav-lang" id="site-language">
+        <summary aria-label="Site language, English"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>English</span></summary>
+        <nav class="lang-list" aria-label="Site language">
+          <span aria-current="page" lang="en">English</span>
+          <a href="/fa/privacy.html" hreflang="fa" lang="fa">فارسی</a>
+        </nav>
+      </details>
       <a class="nav-sponsor" href="https://github.com/sponsors/AmirArshad" target="_blank" rel="noopener">Sponsor</a>
       <a class="nav-github" href="https://github.com/AmirArshad/ava-nevis" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-ghost btn-small nav-download" href="/#download">Download</a>
@@ -89,8 +95,8 @@
   <a href="/setup.html">Setup</a>
   <a href="https://github.com/AmirArshad/ava-nevis" target="_blank" rel="noopener">GitHub</a>
   <a href="https://github.com/sponsors/AmirArshad" target="_blank" rel="noopener">Support AvaNevis</a>
-  <a href="/fa/privacy.html" hreflang="fa" lang="fa">فارسی</a>
 </nav>
+<script src="/lang.js"></script>
 
 <main class="privacy-main">
   <article class="policy" id="policy">
@@ -137,7 +143,7 @@
     <p>AvaNevis requests microphone and desktop-audio permission only to record. It never accesses your camera or music library. You can revoke permissions in your operating system's settings at any time. Recording stops working until you grant permission again.</p>
 
     <h2>This website</h2>
-    <p>This website sets no cookies and runs no analytics. Every font, image and script is self-hosted, so loading this site makes zero third-party requests.</p>
+    <p>This website sets no cookies and runs no analytics. Every font, image and script is self-hosted, so loading this site makes zero third-party requests. If you choose a language or dismiss a language suggestion, this site saves that choice in your browser until you clear the site’s data.</p>
 
     <h2>Children</h2>
     <p>AvaNevis is not directed at children under 13. It does not collect personal information from anyone, since all processing stays on your device.</p>

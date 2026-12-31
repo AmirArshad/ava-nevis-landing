@@ -500,14 +500,102 @@ async function checkPersian(browser, baseUrl) {
     return Math.round(link.getBoundingClientRect().right - range.getBoundingClientRect().right);
   }));
   expect(menu.every(gap => gap <= 1), `phone menu does not start on the right: ${menu}`);
-  await page.locator('#mobile-menu a[hreflang="en"]').click();
-  await page.waitForURL(`${baseUrl}/models.html`);
-  await page.locator('.menu-toggle').click();
-  await page.locator('#mobile-menu a[hreflang="fa"]').click();
-  await page.waitForURL(`${baseUrl}/fa/models.html`);
 
   if (errors.length || failedRequests.length || thirdPartyRequests.length) failures.push(`${label}: ${[...errors, ...failedRequests, ...thirdPartyRequests].join('; ')}`);
   await context.close();
+}
+
+/* The language menu, and the suggestion for visitors whose browser prefers another language. */
+async function checkLanguages(browser, baseUrl) {
+  const expect = (ok, message) => { if (!ok) failures.push(`languages: ${message}`); };
+  const context = await browser.newContext({ locale: 'en-US' });
+  const page = await context.newPage();
+  const errors = [];
+  attachListeners(page, baseUrl, 'languages', errors, errors, errors);
+  const summary = page.locator('#site-language summary');
+  const isOpen = () => page.locator('#site-language').evaluate(menu => menu.open);
+
+  for (const path of ['', 'fa/']) {
+    await page.goto(`${baseUrl}/${path}`, { waitUntil: 'networkidle' });
+    for (const width of [320, ...WIDTHS]) {
+      await page.setViewportSize({ width, height: 800 });
+      await summary.click();
+      const found = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const box = element => element.getBoundingClientRect();
+        const list = box(document.querySelector('.lang-list'));
+        const header = [...document.querySelectorAll('.brand, .nav-links a, .nav-actions > *')].filter(item => item.getClientRects().length);
+        return {
+          inside: list.left >= 0 && list.right <= window.innerWidth && list.top >= box(document.querySelector('#site-language summary')).bottom - 1,
+          small: [...document.querySelectorAll('#site-language summary, .lang-list > *')].some(item => box(item).height < 44 || box(item).width < 44),
+          wrapped: header.some(item => box(item).height > 48),
+          overlap: header.some((item, index) => header.some((other, second) => second > index && box(item).left < box(other).right - 1 && box(other).left < box(item).right - 1)),
+          excess: document.documentElement.scrollWidth - document.documentElement.clientWidth
+        };
+      });
+      expect(found.inside && !found.small && !found.wrapped && !found.overlap && found.excess <= 0, `/${path} header at ${width}px: ${JSON.stringify(found)}`);
+      if (width === 360 || width === 1440) await page.screenshot({ path: join(SCREENSHOT_DIR, `language-menu-${path ? 'fa' : 'en'}-${width}.png`) });
+      await page.keyboard.press('Escape');
+      expect(!await isOpen() && await summary.evaluate(item => item === document.activeElement), `/${path} Escape at ${width}px does not close the menu and return the focus`);
+    }
+  }
+  await summary.click();
+  await page.mouse.click(700, 600);
+  expect(!await isOpen(), 'a click beside the menu does not close it');
+  await page.setViewportSize({ width: 360, height: 800 });
+  await summary.click();
+  await page.locator('.menu-toggle').click();
+  expect(!await isOpen(), 'the phone menu opens over the language menu');
+  await summary.click();
+  expect(!await page.locator('#mobile-menu').evaluate(menu => menu.classList.contains('is-open')), 'the language menu opens over the phone menu');
+
+  await page.goto(`${baseUrl}/models.html#speakers`, { waitUntil: 'networkidle' });
+  await summary.click();
+  await page.locator('.lang-list a[hreflang="fa"]').click();
+  await page.waitForURL(`${baseUrl}/fa/models.html#speakers`);
+  await page.waitForLoadState('networkidle');
+  await summary.click();
+  await page.locator('.lang-list a[hreflang="en"]').click();
+  await page.waitForURL(`${baseUrl}/models.html#speakers`);
+  await page.waitForLoadState('networkidle');
+  expect(errors.length === 0, errors.join('; '));
+  await context.close();
+
+  const plain = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
+  const still = await plain.newPage();
+  await still.goto(`${baseUrl}/`);
+  await still.locator('#site-language summary').click();
+  await still.locator('.lang-list a[hreflang="fa"]').click();
+  await still.waitForURL(`${baseUrl}/fa/`);
+  await plain.close();
+
+  for (const [languages, path, shown] of [
+    [['fa'], '', true], [['fa-IR', 'en'], 'models.html', true], [['de', 'fa'], '', true],
+    [['en', 'fa'], '', false], [['en-GB'], '', false], [['de'], '', false],
+    [['fa'], '#faq', false], [['fa'], 'fa/', false], [['en'], 'fa/', false]
+  ]) {
+    const visitor = await browser.newContext({ viewport: { width: 360, height: 800 } });
+    await visitor.addInitScript(list => Object.defineProperty(navigator, 'languages', { get: () => list }), languages);
+    const visit = await visitor.newPage();
+    await visit.goto(`${baseUrl}/${path}`, { waitUntil: 'networkidle' });
+    const hint = visit.locator('.lang-hint');
+    expect(await hint.count() === (shown ? 1 : 0), `suggestion for ${languages} on /${path}: expected ${shown}`);
+    expect(new URL(visit.url()).pathname === `/${path.replace(/#.*/, '')}`, `${languages}: the page redirects`);
+    if (shown && path === '') {
+      const layout = await visit.evaluate(() => {
+        const box = selector => document.querySelector(selector).getBoundingClientRect();
+        return { clear: box('.lang-hint').top >= box('.site-nav').bottom - 1 && box('.lang-hint').bottom <= box('h1').top,
+          excess: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      expect(layout.clear && layout.excess <= 0, `the suggestion is hidden or too wide: ${JSON.stringify(layout)}`);
+      await visit.screenshot({ path: join(SCREENSHOT_DIR, 'language-suggestion-360.png') });
+      await hint.locator('button').click();
+      expect(await hint.count() === 0, 'the suggestion does not close');
+      await visit.goto(`${baseUrl}/setup.html`, { waitUntil: 'networkidle' });
+      expect(await hint.count() === 0, 'a closed suggestion comes back');
+    }
+    await visitor.close();
+  }
 }
 
 async function checkSectionMotion(browser, baseUrl) {
@@ -684,7 +772,7 @@ await Promise.all([
     await checkSectionMotion(browser, baseUrl);
     await checkCopyMotion(browser, baseUrl);
   })(),
-  checkPersian(browser, baseUrl)
+  (async () => { await checkPersian(browser, baseUrl); await checkLanguages(browser, baseUrl); })()
 ]);
 
 await browser.close();

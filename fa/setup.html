@@ -18,7 +18,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="نصب و سخت‌افزار مورد نیاز | AvaNevis">
 <meta property="og:description" content="راهنمای نصب AvaNevis v0.5.6 برای ضبط و تبدیل صدا و فیلم به متن؛ پشتیبانی سیستم‌عامل‌ها، درایور کارت گرافیک، مدل‌های هوش مصنوعی محلی و به‌روزرسانی.">
-<meta property="og:image" content="https://avanevis.com/assets/og-image.png">
+<meta property="og:image" content="https://avanevis.com/assets/fa/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="نمای کتابخانه‌ی AvaNevis که متن ضبط برنامه‌ریزی پروژه را نشان می‌دهد. صدا و ویدئو را روی کامپیوتر خودتان به متن تبدیل کنید.">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="نصب و سخت‌افزار مورد نیاز | AvaNevis">
 <meta name="twitter:description" content="راهنمای نصب AvaNevis v0.5.6 برای ضبط و تبدیل صدا و فیلم به متن؛ پشتیبانی سیستم‌عامل‌ها، درایور کارت گرافیک، مدل‌های هوش مصنوعی محلی و به‌روزرسانی.">
-<meta name="twitter:image" content="https://avanevis.com/assets/og-image.png">
+<meta name="twitter:image" content="https://avanevis.com/assets/fa/og-image.png">
 <meta name="twitter:image:alt" content="نمای کتابخانه‌ی AvaNevis که متن ضبط برنامه‌ریزی پروژه را نشان می‌دهد. صدا و ویدئو را روی کامپیوتر خودتان به متن تبدیل کنید.">
 <script type="application/ld+json">
 {
@@ -70,7 +70,13 @@
       <a href="/fa/setup.html" aria-current="page">راه‌اندازی</a>
     </nav>
     <div class="nav-actions">
-      <a class="nav-lang" href="/setup.html" hreflang="en" lang="en">English</a>
+      <details class="nav-lang" id="site-language">
+        <summary aria-label="زبان سایت، فارسی"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>فارسی</span></summary>
+        <nav class="lang-list" aria-label="زبان سایت">
+          <a href="/setup.html" hreflang="en" lang="en">English</a>
+          <span aria-current="page" lang="fa">فارسی</span>
+        </nav>
+      </details>
       <a class="nav-sponsor" href="https://github.com/sponsors/AmirArshad" target="_blank" rel="noopener">حمایت</a>
       <a class="nav-github" href="https://github.com/AmirArshad/ava-nevis" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-ghost btn-small nav-download" href="/fa/#download">دانلود</a>
@@ -89,8 +95,8 @@
   <a href="/fa/setup.html" aria-current="page">راه‌اندازی</a>
   <a href="https://github.com/AmirArshad/ava-nevis" target="_blank" rel="noopener">GitHub</a>
   <a href="https://github.com/sponsors/AmirArshad" target="_blank" rel="noopener">حمایت از AvaNevis</a>
-  <a href="/setup.html" hreflang="en" lang="en">English</a>
 </nav>
+<script src="/lang.js"></script>
 
 <main class="privacy-main">
   <article class="policy" id="setup">
@@ -104,7 +110,7 @@
     <ul>
       <li><strong>ویندوز:</strong> ویندوز ۱۰ و ۱۱ با معماری <bdi lang="en">x64</bdi>.</li>
       <li><strong>مک:</strong> <bdi lang="en">macOS 15</bdi> یا جدیدتر روی <bdi lang="en">Apple Silicon</bdi>.</li>
-      <li><strong>لینوکس:</strong> معماری <bdi lang="en">x86_64</bdi>. نسخه‌ی بتای اصلی لینوکس (<bdi lang="en">Linux Core Beta</bdi>) از CachyOS و <bdi lang="en">Omarchy 4</bdi> با Hyprland، Wayland و PipeWire پشتیبانی می‌کند. سایر توزیع‌ها و محیط‌های رومیزی آزمایشی هستند.</li>
+      <li><strong>لینوکس:</strong> معماری <bdi lang="en">x86_64</bdi>. نسخه‌ی بتای لینوکس (<bdi lang="en">Linux Core Beta</bdi>) از CachyOS و <bdi lang="en">Omarchy 4</bdi> با Hyprland،&rlm; Wayland و PipeWire پشتیبانی می‌کند. سایر توزیع‌ها و محیط‌های دسکتاپ آزمایشی هستند.</li>
     </ul>
     <p>تبدیل صدا به متن روی پردازنده (CPU) در ویندوز و لینوکس بدون نیاز به تنظیم اضافی کار می‌کند. روی <bdi lang="en">Apple Silicon</bdi> همه‌ی افزونه‌های اختیاری روی Metal یا CoreML اجرا می‌شوند. در ویندوز و لینوکس، قابلیت‌های اختیاری کارت گرافیک به یک کارت گرافیک NVIDIA با معماری Turing یا جدیدتر نیاز دارند: قابلیت‌های <bdi lang="en">CUDA 13</bdi> (تبدیل به متن با کارت گرافیک در Parakeet و بخش <bdi lang="en">Summaries &amp; Chat</bdi> (خلاصه و گفت‌وگو)) به درایور NVIDIA نسخه‌ی <bdi lang="en">580.00</bdi> در ویندوز یا <bdi lang="en">580.65.06</bdi> در لینوکس نیاز دارند و تشخیص گوینده با Speakrs به درایور <bdi lang="en">527.41</bdi> در ویندوز یا <bdi lang="en">525.60.13</bdi> در لینوکس نیاز دارد.</p>
 
@@ -113,7 +119,7 @@
     <ul>
       <li><strong>ویندوز:</strong> چون فایل نصب امضای دیجیتال ندارد، ممکن است SmartScreen در ویندوز هشدار نشان دهد. پیش از اجرای <code>AvaNevis-Setup-0.5.6.exe</code>، <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/tag/v0.5.6">راهنمای نصب ویندوز</a> را بخوانید.</li>
       <li><strong>مک:</strong> فایل DMG مک با <bdi lang="en">Developer ID</bdi> امضا شده و به تأیید Apple رسیده است. به‌روزرسانی‌ها از داخل برنامه انجام می‌شوند. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.6/docs/guides/MACOS_INSTALLATION.md">راهنمای نصب مک</a> را بخوانید.</li>
-      <li><strong>لینوکس:</strong> از میان فایل AppImage، بسته‌ی آزمایشی <code>.deb</code> یا بسته‌ی <code>.pkg.tar.zst</code> برای Arch، CachyOS و Omarchy انتخاب کنید. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.6/docs/guides/LINUX_EXPERIMENTAL.md">راهنمای نصب لینوکس</a> را بخوانید.</li>
+      <li><strong>لینوکس:</strong> از میان فایل AppImage، بسته‌ی آزمایشی <code>.deb</code> یا بسته‌ی <code>.pkg.tar.zst</code> برای Arch،&rlm; CachyOS و Omarchy انتخاب کنید. <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/blob/v0.5.6/docs/guides/LINUX_EXPERIMENTAL.md">راهنمای نصب لینوکس</a> را بخوانید.</li>
     </ul>
     <p><a class="btn btn-primary" href="/fa/#download">رفتن به دانلودهای <bdi lang="en">v0.5.6</bdi></a></p>
     <p>برای مجوز اجزای همراه برنامه، <a class="text-link" href="https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/THIRD_PARTY_NOTICES.md">اطلاعیه‌های نرم‌افزارهای شخص ثالث</a> را ببینید.</p>
@@ -129,8 +135,8 @@
       <li><strong>ضبط دوکاناله و بی‌صدا کردن:</strong> AvaNevis صدای میکروفون و صدای کامپیوتر را به‌طور هم‌زمان روی دیسک می‌نویسد و هنگام توقف ضبط، هر دو کانال را در یک فایل ترکیب می‌کند. با دکمه‌های <strong><bdi lang="en">Mute mic</bdi> (بی‌صدا کردن میکروفون)</strong> یا <strong><bdi lang="en">Mute desktop</bdi> (بی‌صدا کردن صدای کامپیوتر)</strong> کنار نوارهای صدا می‌توانید هر کدام را بدون از دست رفتن هم‌زمانی یا ذخیره شدن سکوت قطع کنید.</li>
       <li><strong>زمان باقی‌مانده برای ضبط:</strong> صفحه‌ی ضبط نشان می‌دهد چه مدت دیگر می‌توانید ضبط کنید و نتیجه را ذخیره کنید. زیر ۶۰ دقیقه یک بار و زیر ۱۰ دقیقه دوباره هشدار می‌دهد. هشدار کمبود فضا هرگز ضبط را متوقف نمی‌کند.</li>
       <li><strong>قطع شدن صدای میکروفون:</strong> اگر به مدت ۵ ثانیه صدایی از میکروفون نرسد، نوارهای صدا ثابت می‌مانند و پیامی این موضوع را اعلام می‌کند. برچسب گوشه‌ی بالای سمت راست در همه‌ی صفحه‌ها نیز هشدار می‌دهد.</li>
-      <li><strong>بازیابی پس از بسته شدن ناگهانی:</strong> اگر برنامه به‌طور غیرمنتظره بسته شود، AvaNevis می‌تواند صدایی را که روی دیسک ذخیره شده است بازیابی کند. هر فایل قابل بازیابی دکمه‌ی <strong><bdi lang="en">Recover</bdi> (بازیابی)</strong> خود را زیر بخش <strong><bdi lang="en">Needs attention</bdi> (نیازمند بررسی)</strong> در کتابخانه دارد.</li>
-      <li><strong>وارد کردن فایل صدا یا ویدئو:</strong> می‌توانید یک فایل صوتی WAV، MP3، Opus یا M4A یا یک فایل ویدئویی MP4، MOV، M4V، MKV، WebM یا AVI انتخاب کنید. از فایل‌های ویدئویی، AvaNevis فقط نخستین کانال صوتی را وارد می‌کند و فایل اصلی دست‌نخورده می‌ماند.</li>
+      <li><strong>بازیابی پس از بسته شدن ناگهانی:</strong> اگر برنامه به‌طور غیرمنتظره بسته شود،&rlm; AvaNevis می‌تواند صدایی را که روی دیسک ذخیره شده است بازیابی کند. هر فایل قابل بازیابی دکمه‌ی <strong><bdi lang="en">Recover</bdi> (بازیابی)</strong> خود را زیر بخش <strong><bdi lang="en">Needs attention</bdi> (نیازمند بررسی)</strong> در کتابخانه دارد.</li>
+      <li><strong>وارد کردن فایل صدا یا ویدئو:</strong> می‌توانید یک فایل صوتی WAV،&rlm; MP3،&rlm; Opus یا M4A یا یک فایل ویدئویی MP4،&rlm; MOV،&rlm; M4V،&rlm; MKV،&rlm; WebM یا AVI انتخاب کنید. از فایل‌های ویدئویی،&rlm; AvaNevis فقط نخستین کانال صوتی را وارد می‌کند و فایل اصلی دست‌نخورده می‌ماند.</li>
     </ul>
 
     <h2 id="transcription">تبدیل محلی به متن با <bdi lang="en">Parakeet v3</bdi> و <bdi lang="en">TinyASR</bdi> و <bdi lang="en">Qwen3-ASR</bdi></h2>
@@ -169,7 +175,7 @@
       <li><strong>ضبط‌های اخیر در صفحه‌ی اصلی:</strong> صفحه‌ی اصلی ابتدا کارهای در حال اجرا و سپس ۱۰ فایل ضبط‌شده‌ی آخر را نشان می‌دهد. با باز کردن هر مورد، همه‌ی کارهایی را که در کتابخانه ممکن است می‌توانید انجام دهید. اگر فایل دیگری باز نباشد، یک ضبط جدید یا فایل واردشده به محض آماده شدن متنش خودکار باز می‌شود.</li>
       <li><strong>پخش صدا:</strong> متن با صدا همراه می‌شود و می‌توانید بخش به بخش جابه‌جا شوید. پنج سرعت پخش بین ۰٫۷۵ تا ۲ در دسترس است.</li>
       <li><strong>جزئیات ضبط:</strong> زیر عنوان، گزینه‌ی <strong><bdi lang="en">Transcript</bdi> (متن)</strong> یا <strong><bdi lang="en">Summary</bdi> (خلاصه)</strong> را انتخاب کنید تا ببینید کدام مدل آن را نوشته است.</li>
-      <li><strong>تبدیل دوباره‌ی صدا به متن:</strong> می‌توانید متن تازه‌ای با زبان دیگر یا مدل دیگر بسازید. متن قبلی تا آماده شدن متن جدید باقی می‌ماند. اگر قرار باشد نام گوینده‌ها یا ویرایش‌های شما از دست بروند، AvaNevis پیش از انجام کار می‌پرسد و پیشنهاد می‌دهد یک نسخه ذخیره کنید.</li>
+      <li><strong>تبدیل دوباره‌ی صدا به متن:</strong> می‌توانید متن تازه‌ای با زبان دیگر یا مدل دیگر بسازید. متن قبلی تا آماده شدن متن جدید باقی می‌ماند. اگر قرار باشد نام گوینده‌ها یا ویرایش‌های شما از دست بروند،&rlm; AvaNevis پیش از انجام کار می‌پرسد و پیشنهاد می‌دهد یک نسخه ذخیره کنید.</li>
       <li><strong>حذف‌شده‌های اخیر (<bdi lang="en">Recently Deleted</bdi>):</strong> هر فایل حذف‌شده تا ۳۰ روز همراه با متن، نام گوینده‌ها و خلاصه قابل بازیابی است. تا وقتی برای همیشه پاک نشود، همچنان فضا می‌گیرد. برای آزاد کردن زودتر فضا، گزینه‌ی <strong><bdi lang="en">Delete now</bdi> (حذف فوری)</strong> را بزنید.</li>
       <li><strong>موارد نیازمند بررسی:</strong> اگر AvaNevis نتواند از فایلی در پوشه‌ی ضبط‌های شما استفاده کند، کتابخانه آن را همراه با دلیلش در بخش <bdi lang="en">Needs attention</bdi> نمایش می‌دهد.</li>
       <li><strong>فونت‌ها:</strong> عنوان‌ها و متن‌ها از Cascadia Mono و متن‌های با خط عربی از Vazirmatn استفاده می‌کنند. هر دو فونت همراه برنامه هستند.</li>
@@ -186,7 +192,7 @@
     <h2 id="exports">خروجی گرفتن از متن و کتابخانه</h2>
     <p>از متن‌ها در ۵ قالب خروجی بگیرید یا از کل کتابخانه‌ی ضبط‌ها برای پشتیبان‌گیری و انتقال آرشیو بسازید.</p>
     <ul>
-      <li><strong>۵ قالب برای متن:</strong> هر متنی را با قالب Markdown، متن ساده، JSON، SRT یا VTT ذخیره کنید.</li>
+      <li><strong>۵ قالب برای متن:</strong> هر متنی را با قالب Markdown، متن ساده،&rlm; JSON،&rlm; SRT یا VTT ذخیره کنید.</li>
       <li><strong>خروجی قابل‌حمل ZIP64:</strong> شامل فایل‌های صوتی، متن‌ها، خلاصه‌ها، نام گوینده‌ها، تاریخچه‌ی گفت‌وگوها، تنظیمات قابل‌حمل و فهرست بررسی <bdi lang="en">SHA-256</bdi> است. ضبط‌های بخش <bdi lang="en">Recently Deleted</bdi>، مدل‌هایی که دوباره قابل دانلود هستند و نمایه‌های جست‌وجو که دوباره ساخته می‌شوند در آن قرار نمی‌گیرند. در <a class="text-link" href="/fa/privacy.html#recording-storage">سیاست حریم خصوصی</a> توضیح داده شده است که با نام پوشه‌ها و فایل‌های ناخوانا چطور رفتار می‌شود.</li>
     </ul>
 

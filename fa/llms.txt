@@ -1,6 +1,6 @@
 # AvaNevis
 
-> AvaNevis (آوانویس) یک ابزار رایگان و متن‌باز برای ضبط صدا و تبدیل گفتار به متن روی ویندوز، مک و لینوکس است. جلسه‌ها، فایل‌های صوتی و ویدئوها را روی کامپیوتر خودتان به متن تبدیل و خلاصه کنید. AvaNevis فایل‌های صوتی و متن‌ها را روی کامپیوتر خودتان نگه می‌دارد و هیچ داده‌ی مصرفی (telemetry) جمع‌آوری نمی‌کند.
+> AvaNevis (آوانویس) یک ابزار رایگان و متن‌باز برای ضبط صدا و تبدیل گفتار به متن روی ویندوز، مک و لینوکس است. جلسه‌ها، فایل‌های صوتی و ویدئوها را روی کامپیوتر خودتان به متن تبدیل و خلاصه کنید. AvaNevis فایل‌های صوتی و متن‌ها را روی کامپیوتر خودتان نگه می‌دارد و هیچ آمار استفاده‌ای (telemetry) جمع‌آوری نمی‌کند.
 
 نسخه‌ی v0.5.6 برنامه، صدای میکروفون و صدای کامپیوتر را بدون نیاز به ربات جلسه در دو کانال جداگانه ضبط می‌کند. ۷۰ زبان را آفلاین به متن تبدیل می‌کند. شما زبان‌ها را انتخاب می‌کنید و AvaNevis مدل مناسب را انتخاب می‌کند: Parakeet v3 برای انگلیسی و ۱۵ زبان اروپایی دیگر، TinyASR برای ۵۱ زبان از جمله فارسی، عربی، هندی، ژاپنی، کره‌ای و ترکی، و Qwen3-ASR برای چینی، کانتونی و فیلیپینی. افزونه‌ی اختیاری Speakrs 0.8.1 گوینده‌ها را در متن‌های Parakeet v3 و TinyASR روی کامپیوتر خودتان بر اساس صدا از هم جدا می‌کند.
 
@@ -19,7 +19,7 @@
 
 - [ویندوز (‎.exe)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.exe): ویندوز ۱۰ و ۱۱، معماری x64. فایل نصب، 197 MiB.
 - [مک (‎.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.dmg): macOS 15 و جدیدتر، Apple Silicon. ایمیج دیسک، 285 MiB.
-- [لینوکس (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.AppImage): معماری x86_64، حجم 259 MiB. نسخه‌ی بتای اصلی لینوکس (Linux Core Beta) از CachyOS و Omarchy 4 با Hyprland، Wayland و PipeWire پشتیبانی می‌کند. سایر توزیع‌ها و محیط‌های دسکتاپ آزمایشی هستند.
+- [لینوکس (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.AppImage): معماری x86_64، حجم 259 MiB. نسخه‌ی بتای لینوکس (Linux Core Beta) از CachyOS و Omarchy 4 با Hyprland، Wayland و PipeWire پشتیبانی می‌کند. سایر توزیع‌ها و محیط‌های دسکتاپ آزمایشی هستند.
 - [لینوکس (‎.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.deb): معماری x86_64، حجم 195 MiB، آزمایشی.
 - [لینوکس (‎.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.6/AvaNevis-Setup-0.5.6.pkg.tar.zst): برای Arch، CachyOS و Omarchy، حجم 239 MiB.
 - [دانلود ویندوز](https://avanevis.com/fa/#download-windows)، [دانلود مک](https://avanevis.com/fa/#download-macos) و [دانلود لینوکس](https://avanevis.com/fa/#download-linux): پیش‌نیازها، هشدارهای فایل نصب و مقدارهای SHA-256.
@@ -45,12 +45,12 @@
 
 ## مقایسه‌ها
 
-- [مقایسه AvaNevis با دیگر ابزارهای تبدیل صدا به متن](https://avanevis.com/fa/compare/)
-- [مقایسه AvaNevis و Otter.ai](https://avanevis.com/fa/compare/otter.html)
-- [مقایسه AvaNevis و Granola](https://avanevis.com/fa/compare/granola.html)
-- [مقایسه AvaNevis و Fireflies.ai](https://avanevis.com/fa/compare/fireflies.html)
-- [مقایسه AvaNevis و MacWhisper](https://avanevis.com/fa/compare/macwhisper.html)
-- [مقایسه AvaNevis و Fathom](https://avanevis.com/fa/compare/fathom.html)
+- [مقایسه‌ی AvaNevis با دیگر ابزارهای تبدیل صدا به متن](https://avanevis.com/fa/compare/)
+- [مقایسه‌ی AvaNevis و Otter.ai](https://avanevis.com/fa/compare/otter.html)
+- [مقایسه‌ی AvaNevis و Granola](https://avanevis.com/fa/compare/granola.html)
+- [مقایسه‌ی AvaNevis و Fireflies.ai](https://avanevis.com/fa/compare/fireflies.html)
+- [مقایسه‌ی AvaNevis و MacWhisper](https://avanevis.com/fa/compare/macwhisper.html)
+- [مقایسه‌ی AvaNevis و Fathom](https://avanevis.com/fa/compare/fathom.html)
 
 ## حریم خصوصی
 

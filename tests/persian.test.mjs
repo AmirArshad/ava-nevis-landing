@@ -22,8 +22,8 @@ const LETTER = /[\u0621-\u06d3]/;
 
 const all = (text, pattern) => [...text.matchAll(pattern)].map(match => match[1]);
 const urlOf = page => page.replace(/index\.html$/, '');
-const decode = text => text.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
-const body = html => html.slice(html.indexOf('<body>')).replace(/<script[\s\S]*?<\/script>/g, '');
+const decode = text => text.replace(/&nbsp;/g, ' ').replace(/&rlm;/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const body = html => html.slice(html.search(/<body[ >]/)).replace(/<script[\s\S]*?<\/script>/g, '');
 const plain = html => decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 const latinDigits = text => text.replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)).replace(/٫/g, '.').replace(/٬/g, ',');
 const numbers = html => {
@@ -41,6 +41,7 @@ for (const page of PAGES) {
     const en = await read(page);
     const fa = await read(`fa/${page}`);
     assert.match(fa, /<html lang="fa" dir="rtl">/, 'language and direction');
+    assert.ok(plain(body(en)).length > 1000 && plain(body(fa)).length > 1000, 'the whole page is compared');
     assert.deepEqual(all(body(fa), / id="([^"]+)"/g), all(body(en), / id="([^"]+)"/g), 'same ids in the same order');
     const blocks = html => all(body(html), /<(h[1-6]|p|li|tr|th|td|details|summary|section|article|picture|img|button)\b/g).join(' ');
     assert.equal(blocks(fa), blocks(en), 'same headings, paragraphs, lists and tables');
@@ -54,7 +55,7 @@ for (const page of PAGES) {
 
   test(`fa/${page}: is written in Persian`, async () => {
     const fa = await read(`fa/${page}`);
-    const visible = body(fa).replace(/<code[\s\S]*?<\/code>/g, '').replace(/<(\w+)[^>]* lang="(?!fa)[^"]*"[^>]*>[\s\S]*?<\/\1>/g, '');
+    const visible = body(fa).replace(/<code[\s\S]*?<\/code>/g, 'X').replace(/<(\w+)[^>]* lang="(?!fa)[^"]*"[^>]*>[\s\S]*?<\/\1>/g, 'X');
     const attributes = all(fa, / (?:alt|aria-label|data-caption|data-label)="([^"]+)"/g);
     const pieces = [...visible.split(/<[^>]+>/), ...attributes, ...all(fa, /<title>([^<]+)/g),
       ...['description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'].map(name => meta(fa, name))];
@@ -64,6 +65,9 @@ for (const page of PAGES) {
     const slips = [/[يكىة]/, /[٠-٩]/, /—/, /(?:^|\s)ن?می\s+[\u0621-\u06cc]/m, /[\u0621-\u06cc] ها(?:ی|یی)?(?=[\s.,،؛:]|$)/m, /[\u0621-\u06cc],/, /[\u0621-\u06cc]\s*\?/, /[\u0621-\u06cc] [،؛؟]/]
       .flatMap(pattern => { const hit = text.match(pattern); return hit ? [`${pattern}: ${text.slice(Math.max(0, hit.index - 20), hit.index + 25)}`] : []; });
     assert.deepEqual(slips, [], 'Persian letters, digits, half-spaces and punctuation');
+    /* Without a mark, two English pieces around a Persian comma swap places on the screen. */
+    const swapped = body(fa).replace(/<bdi[^>]*>[\s\S]*?<\/bdi>/g, '').replace(/<[^>]+>/g, '').match(/[A-Za-z0-9)][،؛·] ?[A-Za-z0-9(].{0,20}/g) || [];
+    assert.deepEqual(swapped, [], 'a comma between English words is followed by &rlm;');
   });
 
   test(`fa/${page}: can be found in Persian`, async () => {
@@ -91,7 +95,8 @@ for (const page of PAGES) {
     assert.match(main.description, LETTER, 'structured description');
     const faq = nodes.find(node => node['@type'] === 'FAQPage');
     if (faq) {
-      const shown = [...fa.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map(match => [match[1], match[2]].map(text => decode(text.replace(/<[^>]+>/g, ''))));
+      const section = fa.match(/<section[^>]* id="faq"[\s\S]*?<\/section>/)[0];
+      const shown = [...section.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map(match => [match[1], match[2]].map(text => decode(text.replace(/<[^>]+>/g, ''))));
       assert.deepEqual(faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text]), shown, 'FAQ data matches the page');
     }
   });
