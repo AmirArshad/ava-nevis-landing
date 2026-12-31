@@ -183,7 +183,7 @@ test('header navigation is in top-to-bottom page order without duplicate downloa
   for (const page of HTML_FILES) {
     const html = await read(page);
     const prefix = page === 'index.html' ? '' : '/';
-    const expected = [`${prefix}#privacy`, `${prefix}#how-it-works`, `${prefix}#faq`, '/models.html', '/setup.html'];
+    const expected = [`${prefix}#privacy`, `${prefix}#how-it-works`, `${prefix}#faq`, '/models.html', '/languages.html', '/setup.html'];
     const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] || '';
     assert.ok(footer.includes('href="/compare/">Compare</a>'), `${page}: comparison link in footer`);
     assert.ok(footer.includes('href="/models.html">Models</a>'), `${page}: models link in footer`);
