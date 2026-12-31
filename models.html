@@ -229,16 +229,16 @@
     <p>These figures come from our own tests with real desktop hardware and public test audio. Results depend on your CPU, GPU, audio quality and language.</p>
 
     <h3 id="tinyasr-benchmark">TinyASR beside Parakeet v3 and Qwen3-ASR</h3>
-    <p>Share of wrong words in about 30 short public clips of read speech (Google FLEURS) for each language, measured on a Mac. Lower is better.</p>
+    <p>Share of wrong words in about 30 short public clips of read speech (Google FLEURS) for each language, measured on a Mac. Lower is better. Qwen3-ASR is the 1.7B model.</p>
     <table class="model-table compact-table">
       <caption>Word error rate of TinyASR and the other model for the language</caption>
       <thead>
         <tr><th scope="col">Language</th><th scope="col">TinyASR</th><th scope="col">Other model</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Persian</th><td>5.0%</td><td>20.2% <span>Qwen3-ASR 1.7B</span></td></tr>
-        <tr><th scope="row">Arabic</th><td>4.3%</td><td>8.2% <span>Qwen3-ASR 1.7B</span></td></tr>
-        <tr><th scope="row">Turkish</th><td>4.1%</td><td>6.0% <span>Qwen3-ASR 1.7B</span></td></tr>
+        <tr><th scope="row">Persian</th><td>5.0%</td><td>20.2% <span>Qwen3-ASR</span></td></tr>
+        <tr><th scope="row">Arabic</th><td>4.3%</td><td>8.2% <span>Qwen3-ASR</span></td></tr>
+        <tr><th scope="row">Turkish</th><td>4.1%</td><td>6.0% <span>Qwen3-ASR</span></td></tr>
         <tr><th scope="row">Greek</th><td>8.2%</td><td>37.6% <span>Parakeet v3</span></td></tr>
         <tr><th scope="row">Latvian</th><td>5.1%</td><td>20.6% <span>Parakeet v3</span></td></tr>
         <tr><th scope="row">Lithuanian</th><td>6.7%</td><td>21.9% <span>Parakeet v3</span></td></tr>
@@ -246,7 +246,7 @@
         <tr><th scope="row">German</th><td>6.3%</td><td>3.9% <span>Parakeet v3</span></td></tr>
       </tbody>
     </table>
-    <p class="model-note">TinyASR also made fewer errors in Macedonian, Bulgarian, Estonian, Slovak and Slovenian. Parakeet v3 made fewer in French, Italian, Portuguese and Russian, and Qwen3-ASR in Chinese and Cantonese. Hindi, Indonesian, Japanese, Korean, Malay, Thai and Vietnamese were about equal with Qwen3-ASR 1.7B. The Persian figures come from a separate test with TinyASR’s default settings, and Parakeet v3 was tested in another build than the one in the app.</p>
+    <p class="model-note">TinyASR also made fewer errors in Macedonian, Bulgarian, Estonian, Slovak and Slovenian. Parakeet v3 made fewer in French, Italian, Portuguese and Russian, and Qwen3-ASR in Chinese and Cantonese. Hindi, Indonesian, Japanese, Korean, Malay, Thai and Vietnamese were about equal with Qwen3-ASR. The Persian figures come from a separate test with TinyASR’s default settings, and Parakeet v3 was tested in another build than the one in the app.</p>
     <p class="model-note">Meetings are harder than read speech. We tested meetings in English only, where TinyASR left out more words than Parakeet v3.</p>
 
     <h3>Parakeet v3 transcription and app performance</h3>
