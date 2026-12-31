@@ -135,7 +135,7 @@ Portable ZIP64 Export includes audio, transcripts, summaries, speaker labels, Ch
 
 ## Library, playback and deleted recordings
 
-- Recent recordings on Home: Home lists running work first, then your ten latest recordings. Open one there to do everything you can do in the Library. When no other recording is open, a new recording or imported file opens by itself once its transcript is ready.
+- Recent recordings on the Record page: the Record page lists running work first, then your ten latest recordings. Open one there to do everything you can do in the Library. When no other recording is open, a new recording or imported file opens by itself once its transcript is ready.
 - Playback: the transcript follows the audio, and you can step from passage to passage. Choose from five speeds between 0.75 and 2.
 - Recording details: select Transcript or Summary under the title to see which model wrote it.
 - Retranscribe: make a new transcript in another language or with another model. The old one stays until the new one is ready. If speaker names or text you edited would be lost, AvaNevis asks first and offers to save a copy.
