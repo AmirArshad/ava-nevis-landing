@@ -14,7 +14,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { LANGUAGES, ORIGIN, PAGES, TRANSLATIONS, fileOf, pathOf } from './site.mjs';
+import { LANGUAGES, NO_SPONSORS, ORIGIN, PAGES, TRANSLATIONS, fileOf, pathOf } from './site.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'https://github.com/AmirArshad/ava-nevis';
@@ -68,7 +68,7 @@ export function buildPage(html, language, page, { version, sponsors }) {
   const menu = [[`${start}#privacy`, words.privacy], [`${start}#how-it-works`, words.how], [`${start}#faq`, words.faq],
     ...['models', 'languages', 'setup'].map(name => [pathOf(language, `${name}.html`), words[name]])]
     .map(([href, text]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${text}</a>`);
-  const sponsor = (slot, link) => (sponsors ? link : `<!-- sponsors:${slot} -->`);
+  const sponsor = (slot, link) => (NO_SPONSORS.has(page) ? null : (sponsors ? link : `<!-- sponsors:${slot} -->`));
   part(/<a class="skip-link" href="(#[^"]+)">[\s\S]*?(?=<main[ >])/, ([, target]) => `<a class="skip-link" href="${target}">${words.skip}</a>
 
 <header class="site-nav" id="top">
@@ -89,9 +89,9 @@ export function buildPage(html, language, page, { version, sponsors }) {
     : `<a href="${pathOf(code, page)}" hreflang="${code}" lang="${code}">${name}</a>`)).join('\n          ')}
         </nav>
       </details>
-      ${sponsor('nav', `<a class="nav-sponsor" href="${SPONSORS}" ${NEW_TAB}>${words.sponsor}</a>`)}
-      <a class="nav-github" href="${REPO}" ${NEW_TAB}>GitHub</a>
-      <a class="btn btn-ghost btn-small nav-download" href="${start}#download">${words.download}</a>
+      ${[sponsor('nav', `<a class="nav-sponsor" href="${SPONSORS}" ${NEW_TAB}>${words.sponsor}</a>`),
+    `<a class="nav-github" href="${REPO}" ${NEW_TAB}>GitHub</a>`,
+    `<a class="btn btn-ghost btn-small nav-download" href="${start}#download">${words.download}</a>`].filter(Boolean).join('\n      ')}
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${words.menu}">
         <span></span><span></span><span></span>
       </button>
@@ -99,9 +99,9 @@ export function buildPage(html, language, page, { version, sponsors }) {
   </div>
 </header>
 <nav class="mobile-menu" id="mobile-menu" aria-label="${words.mobile}">
-  ${menu.join('\n  ')}
-  <a href="${REPO}" ${NEW_TAB}>GitHub</a>
-  ${sponsor('mobile-nav', `<a href="${SPONSORS}" ${NEW_TAB}>${words.support}</a>`)}
+  ${[...menu,
+    `<a href="${REPO}" ${NEW_TAB}>GitHub</a>`,
+    sponsor('mobile-nav', `<a href="${SPONSORS}" ${NEW_TAB}>${words.support}</a>`)].filter(Boolean).join('\n  ')}
 </nav>
 <script src="/lang.js"${language === 'en' ? '' : ' defer'}></script>
 
@@ -119,7 +119,7 @@ export function buildPage(html, language, page, { version, sponsors }) {
     link(pathOf(language, 'compare/index.html'), words.compare),
     outside(`${REPO}/tree/v${version}/docs`, words.docs), outside(`${REPO}/releases/tag/v${version}`, words.changelog),
     ...others.map(code => link(pathOf(code, page), LANGUAGES[code].name, ` hreflang="${code}" lang="${code}"`)),
-    link('mailto:support@avanevis.com', 'support@avanevis.com')].join('\n      ')}
+    link('mailto:support@avanevis.com', 'support@avanevis.com')].filter(Boolean).join('\n      ')}
     </nav>
     ${page === 'index.html' ? `<p>${words.licence} ${words.cookies}</p>` : `<p>${words.licence}</p>\n    <p>${words.cookies}</p>`}
   </div>

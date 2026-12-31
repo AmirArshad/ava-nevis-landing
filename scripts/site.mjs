@@ -10,6 +10,8 @@ export const ORIGIN = 'https://avanevis.com/';
 export const PAGES = ['index.html', 'models.html', 'languages.html', 'setup.html', 'privacy.html', 'support.html',
   'compare/index.html', 'compare/otter.html', 'compare/granola.html', 'compare/fireflies.html',
   'compare/macwhisper.html', 'compare/fathom.html'];
+/* Pages linked from the iPhone app never show sponsor links. */
+export const NO_SPONSORS = new Set(['privacy.html', 'support.html']);
 
 /* English first: it is the source, and the default for search engines. */
 export const LANGUAGES = {

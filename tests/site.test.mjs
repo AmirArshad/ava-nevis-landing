@@ -21,7 +21,8 @@ import { readFile, stat, readdir } from 'node:fs/promises';
 import { join, dirname, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { LANGUAGES, PAGES, TRANSLATIONS, fileOf, pathOf } from '../scripts/site.mjs';
+import { LANGUAGES, NO_SPONSORS, PAGES, TRANSLATIONS, fileOf, pathOf } from '../scripts/site.mjs';
+import { buildAll } from '../scripts/build-pages.mjs';
 import { FILES, INSTALLERS, PLACEHOLDER, fill, releaseFacts } from '../scripts/fill-release.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -819,7 +820,7 @@ test('v0.5.6 setup and upgrade steps are on setup.html and in llms-full.txt', as
 
 test('GitHub Sponsors placements are either cleanly inactive or cleanly active', async () => {
   const sponsorsUrl = 'https://github.com/sponsors/AmirArshad';
-  const allPages = HTML_FILES;
+  const allPages = HTML_FILES.filter(page => !NO_SPONSORS.has(page));
   const indexHtml = await read('index.html');
   const active = indexHtml.includes(sponsorsUrl);
   for (const language of TRANSLATIONS) {
@@ -846,6 +847,47 @@ test('GitHub Sponsors placements are either cleanly inactive or cleanly active',
       assert.equal(sponsorMatches.length, 0, `${page}: zero sponsor links while inactive`);
       for (const marker of expectedMarkers) {
         assert.ok(html.includes(marker), `${page}: marker present (${marker})`);
+      }
+    }
+  }
+});
+
+test('sponsor links are hidden on privacy and support pages and kept on all other pages', async () => {
+  const sponsorsUrl = 'https://github.com/sponsors/AmirArshad';
+  const hidden = ['privacy.html', 'support.html', 'fa/privacy.html', 'fa/support.html'];
+  assert.deepEqual(
+    Object.keys(LANGUAGES).flatMap(language => [...NO_SPONSORS].map(page => fileOf(language, page))).sort(),
+    [...hidden].sort(),
+    'exactly these four pages hide sponsor links'
+  );
+  const allSiteHtml = [
+    ...HTML_FILES,
+    ...TRANSLATIONS.flatMap(language => PAGES.map(page => fileOf(language, page)))
+  ];
+  const hiddenSet = new Set(hidden);
+  const active = (await read('index.html')).includes(sponsorsUrl);
+
+  for (const file of allSiteHtml) {
+    const html = await read(file);
+    const count = html.split(sponsorsUrl).length - 1;
+    if (hiddenSet.has(file)) {
+      assert.equal(count, 0, `${file}: no sponsor links anywhere`);
+      assert.ok(!html.includes('nav-sponsor'), `${file}: no nav-sponsor link`);
+      assert.ok(!html.includes('<!-- sponsors:'), `${file}: no sponsor slot markers`);
+    } else if (active) {
+      const expected = file === 'index.html' || file.endsWith('/index.html') && !file.includes('compare/') ? 4 : 3;
+      assert.equal(count, expected, `${file}: sponsor links kept`);
+    }
+  }
+
+  /* Neither the page builder nor toggling sponsors brings them back on the four pages. */
+  for (const sponsors of [true, false]) {
+    for (const { file, after } of await buildAll(ROOT, { sponsors })) {
+      if (hiddenSet.has(file)) {
+        assert.ok(!after.includes(sponsorsUrl), `${file} (sponsors=${sponsors}): no sponsor links`);
+        assert.ok(!after.includes('<!-- sponsors:'), `${file} (sponsors=${sponsors}): no sponsor markers`);
+      } else if (sponsors && !file.endsWith('.js') && !file.endsWith('.xml')) {
+        assert.ok(after.includes(sponsorsUrl), `${file} (sponsors=true): sponsor links present`);
       }
     }
   }

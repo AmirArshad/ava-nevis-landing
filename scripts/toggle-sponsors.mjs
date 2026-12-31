@@ -19,7 +19,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SPONSORS_URL = 'https://github.com/sponsors/AmirArshad';
 const linkOf = (style, words) => `<a${style} href="${SPONSORS_URL}" target="_blank" rel="noopener">${words}</a>`;
 
-/* The links outside the parts that build-pages.mjs writes. It takes its own from .github/FUNDING.yml. */
+/* The links outside the parts that build-pages.mjs writes. It takes its own from .github/FUNDING.yml and keeps NO_SPONSORS pages free of them. */
 const LINKS = [
   ...Object.keys(LANGUAGES).map(language => [fileOf(language, 'index.html'), 'open-source', ' class="text-link os-sponsor-link"', LANGUAGES[language].support]),
   ['404.html', 'nav', ' class="nav-sponsor"', LANGUAGES.en.sponsor],
