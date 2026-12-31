@@ -158,13 +158,13 @@
     <h2 id="speaker-model">تفکیک گوینده‌ها</h2>
     <p>افزونه‌ی اختیاری <strong><bdi lang="en">Speakrs 0.8.1</bdi></strong> گوینده‌ها را در متن‌های Parakeet v3 و TinyASR از هم جدا می‌کند، اما روی متن‌های Qwen3-ASR کار نمی‌کند. این افزونه روی CoreML در Apple Silicon و روی کارت گرافیک NVIDIA در ویندوز (درایور <bdi lang="en">527.41</bdi> یا جدیدتر) و لینوکس (درایور <bdi lang="en">525.60.13</bdi> یا جدیدتر) اجرا می‌شود. نام گوینده را یک بار تغییر دهید تا کنار همه‌ی گفته‌های او به‌روز شود.</p>
 
-    <h2 id="summary-models">مدل‌های <bdi lang="en">Summaries &amp; Chat</bdi> (خلاصه و گفت‌وگو)</h2>
-    <p>افزونه‌ی اختیاری <bdi lang="en">Summaries &amp; Chat</bdi> (خلاصه و گفت‌وگو)، ۷ مدل برگزیده‌ی GGUF را روی <code>llama.cpp b13368</code> با پنجره‌ی زمینه‌ی ۳۲٬۷۶۸ توکنی اجرا می‌کند؛ با <bdi lang="en">CUDA 13.5</bdi> در ویندوز و لینوکس یا Metal در Apple Silicon.&rlm; AvaNevis هر بار فقط یک مدل زبانی محلی را بارگذاری می‌کند و پیش از راه‌اندازی، حافظه‌ی در دسترس را بررسی می‌کند.</p>
+    <h2 id="summary-models">مدل‌های خلاصه و گفت‌وگو</h2>
+    <p>افزونه‌ی اختیاری «خلاصه و گفت‌وگو» (در برنامه: <bdi lang="en">Summaries &amp; Chat</bdi>)، ۷ مدل برگزیده‌ی GGUF را روی <code>llama.cpp b13368</code> با پنجره‌ی زمینه‌ی ۳۲٬۷۶۸ توکنی اجرا می‌کند؛ با <bdi lang="en">CUDA 13.5</bdi> در ویندوز و لینوکس یا Metal در Apple Silicon.&rlm; AvaNevis هر بار فقط یک مدل زبانی محلی را بارگذاری می‌کند و پیش از راه‌اندازی، حافظه‌ی در دسترس را بررسی می‌کند.</p>
     <p>خلاصه‌ها و پاسخ‌های گفت‌وگو را هوش مصنوعی می‌نویسد. هر مدلی ممکن است اشتباه کند و کیفیت نتیجه به زبان بستگی دارد. جزئیات مهم را با فایل ضبط‌شده مقایسه کنید.</p>
 
     <div class="table-scroll">
       <table class="model-table">
-        <caption>۷ مدل برگزیده‌ی Summaries &amp; Chat بر اساس سطح سخت‌افزار</caption>
+        <caption>۷ مدل برگزیده‌ی خلاصه و گفت‌وگو بر اساس سطح سخت‌افزار</caption>
         <thead>
           <tr>
             <th scope="col">سطح و مدل</th>
@@ -255,7 +255,7 @@
       <li><strong>پاسخ‌گویی برنامه (<bdi lang="en">Apple M4 Pro</bdi>):</strong> باز شدن برنامه از حالت بسته در <bdi lang="en">357 ms</bdi>، مصرف حافظه‌ی <bdi lang="en">155 MiB</bdi> هنگام بیکاری برنامه و بررسی تغییرات در نمایه‌ی جست‌وجوی ۱٬۰۰۰ ضبط در <bdi lang="en">5 ms</bdi>.</li>
     </ul>
 
-    <h3>تکمیل خلاصه‌ها در <bdi lang="en">Summaries &amp; Chat</bdi></h3>
+    <h3>تکمیل خلاصه‌ها در بخش خلاصه و گفت‌وگو</h3>
     <ul>
       <li><strong>تکمیل خلاصه‌ی ضبط‌های طولانی (لینوکس،&rlm; <bdi lang="en">RTX 4070</bdi>،&rlm; <code>llama.cpp b13171</code>):</strong> <bdi lang="en">Qwen3.5 9B</bdi> در ۲۴ آزمون از ۲۴ آزمون با متن طولانی، خلاصه را کامل نوشت و <bdi lang="en">Gemma 4 12B</bdi> در ۱۶ آزمون از ۱۶ آزمون.</li>
     </ul>
