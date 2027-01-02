@@ -29,6 +29,10 @@ Setup downloads the transcription models for your languages and a small file tha
 
 By default, the only network request an idle Direct build makes is a GitHub Releases update check. You can turn it off in Settings, under Updates. AvaNevis disables Electron spellcheck and background dictionary downloads on all platforms.
 
+Report under a summary or a Chat answer opens a draft in your own email app, addressed to support@avanevis.com. The draft holds only the app version, your operating system and the name of the model, with no audio and no text from a recording, and is sent only if you choose to send it.
+
+The app can show a system notification when a transcript, a summary or a model download finishes or fails. Notifications never contain the name or the text of a recording and can be turned off in Settings, under General.
+
 A deleted recording moves to Recently Deleted. You can restore it for 30 days, and it still uses storage until it is deleted permanently. AvaNevis checks for due recordings once a day while the app is open and needs a second check a day later, so a recording can stay longer than 30 days. Delete now and Delete all delete permanently at once. Chat answers keep the words they quoted.
 
 [Recording storage and deletion](https://avanevis.com/privacy.html#recording-storage)
