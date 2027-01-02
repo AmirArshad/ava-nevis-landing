@@ -21,7 +21,7 @@
 - [مک (‎.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.7/AvaNevis-Setup-0.5.7.dmg): macOS 15 و جدیدتر، Apple Silicon. ایمیج دیسک، 285 MiB.
 - [لینوکس (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.7/AvaNevis-Setup-0.5.7.AppImage): معماری x86_64، حجم 259 MiB. نسخه‌ی بتای لینوکس (Linux Core Beta) از CachyOS و Omarchy 4 با Hyprland، Wayland و PipeWire پشتیبانی می‌کند. پشتیبانی از توزیع‌ها و محیط‌های دسکتاپ دیگر آزمایشی است.
 - [لینوکس (‎.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.7/AvaNevis-Setup-0.5.7.deb): معماری x86_64، حجم 195 MiB، آزمایشی.
-- [لینوکس (‎.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.7/AvaNevis-Setup-0.5.7.pkg.tar.zst): برای Arch، CachyOS و Omarchy، حجم 239 MiB.
+- [لینوکس (‎.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.7/AvaNevis-Setup-0.5.7.pkg.tar.zst): برای Arch، CachyOS و Omarchy، حجم 240 MiB.
 - [دانلود ویندوز](https://avanevis.com/fa/#download-windows)، [دانلود مک](https://avanevis.com/fa/#download-macos) و [دانلود لینوکس](https://avanevis.com/fa/#download-linux): پیش‌نیازها، هشدارهای فایل نصب و مقدارهای SHA-256.
 - [مدل‌های محلی، زبان‌ها و آزمون‌ها](https://avanevis.com/fa/models.html): Parakeet v3، TinyASR، Qwen3-ASR 0.6B Q8_0 و 1.7B Q4_K، افزونه‌ی Speakrs 0.8.1، ۷ مدل خلاصه و گفت‌وگو و نتایج آزمون‌های محلی.
 - [TinyASR در AvaNevis](https://avanevis.com/fa/models.html#tinyasr): چیستی مدل، سازنده‌ی آن، شیوه‌ی اجرا روی ویندوز، مک و لینوکس و [مقایسه‌ی آن](https://avanevis.com/fa/models.html#tinyasr-benchmark) با Parakeet v3 و Qwen3-ASR.

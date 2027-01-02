@@ -21,7 +21,7 @@ Windows SmartScreen may warn you about the unsigned installer. The macOS DMG is 
 - [macOS (.dmg)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.7/AvaNevis-Setup-0.5.7.dmg): macOS 15 and later, Apple Silicon. Disk image, 285 MiB.
 - [Linux (AppImage)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.7/AvaNevis-Setup-0.5.7.AppImage): x86_64, 259 MiB. Linux Core Beta supports CachyOS and Omarchy 4 with Hyprland, Wayland and PipeWire. Other distributions and desktops are experimental.
 - [Linux (.deb)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.7/AvaNevis-Setup-0.5.7.deb): x86_64, 195 MiB, experimental.
-- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.7/AvaNevis-Setup-0.5.7.pkg.tar.zst): Arch, CachyOS and Omarchy, 239 MiB.
+- [Linux (.pkg.tar.zst)](https://github.com/AmirArshad/ava-nevis/releases/download/v0.5.7/AvaNevis-Setup-0.5.7.pkg.tar.zst): Arch, CachyOS and Omarchy, 240 MiB.
 - [Windows downloads](https://avanevis.com/#download-windows), [macOS downloads](https://avanevis.com/#download-macos), and [Linux downloads](https://avanevis.com/#download-linux): requirements, installer warnings and SHA-256 hashes.
 - [Local models, languages and benchmarks](https://avanevis.com/models.html): Parakeet v3, TinyASR, Qwen3-ASR 0.6B Q8_0 and 1.7B Q4_K, Speakrs 0.8.1, 7 Summaries & Chat models and measured local benchmarks.
 - [TinyASR in AvaNevis](https://avanevis.com/models.html#tinyasr): what it is, who makes it, how AvaNevis runs it on Windows, macOS and Linux, and [how it compares](https://avanevis.com/models.html#tinyasr-benchmark) with Parakeet v3 and Qwen3-ASR.

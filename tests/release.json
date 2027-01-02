@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-31",
-  "longDate": "31 December 2026",
+  "date": "2027-01-02",
+  "longDate": "2 January 2027",
   "installers": {
     "exe": [
-      "206172913",
-      "da1e5e4250a3d892eab452466093654bfcd693e4540de48a2d03f5803b06e4bc"
+      "206256101",
+      "a34f50c621b175173898d8639cba01c9b96ec3a050a86a5e0f4e9eeaf2aabd02"
     ],
     "dmg": [
-      "297796684",
-      "aa298a9eee1db83b13024f89422606190882e131c3e407988c9ccfe2fddeb43e"
+      "297887181",
+      "b3936befa3bfeee69e6f116b69d0f6b93f0be20ac810a61c27dd750dea868d80"
     ],
     "appimage": [
-      "270686964",
-      "c635a42c4df70e77196a3aa1099017500548077d6e78370e3e7a451bc047ae21"
+      "270797400",
+      "b46ce75d3548de312b5d053820ec0fe857231a89bc7f7fe1b82ef6e8a18682b8"
     ],
     "deb": [
-      "203899160",
-      "65083119e91fee6f938c2632a5872ca0c223e0bbcae13ceca798950a4e21b305"
+      "203977224",
+      "3a2064c83d41ac3e760b15ab097c97f2b8dd6e1408131df21bc28183a9ca0b71"
     ],
     "pkg": [
-      "250402662",
-      "045cac660bfcd6ad5f77b2fba96a3c3be504b7061c4be9012601afa3c58ab7c6"
+      "251091548",
+      "976650e8aaa16f5a6aa777595d8a30cdc248844ca2fbe32b6179cfcbacfcb689"
     ]
   }
 }
