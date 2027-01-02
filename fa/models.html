@@ -103,10 +103,10 @@
     <h1>مدل‌های محلی، زبان‌ها و نتایج آزمون‌ها</h1>
     <p class="meta">مربوط به <bdi lang="en">AvaNevis v0.5.7</bdi>.</p>
 
-    <p>همه‌ی مدل‌های AvaNevis روی کامپیوتر خودتان اجرا می‌شوند. تا پیش از شروع راه‌اندازی، هیچ فایلی دانلود نمی‌شود. برنامه ابتدا حجم و منبع دقیق هر دانلود را نشان می‌دهد و پیش از استفاده، هش <bdi lang="en">SHA-256</bdi> هر فایل مدل را با مقدار از پیش تعیین‌شده مقایسه می‌کند. مدل‌های گفتار و تفکیک گوینده‌ها از نسخه‌های دست‌نخورده‌ی میزبانی‌شده در <code>huggingface.co/avanevis</code> دانلود می‌شوند. اگر آن نسخه در دسترس نباشد، برنامه از نسخه‌ی ناشر اصلی استفاده می‌کند.</p>
+    <p>همه‌ی مدل‌های AvaNevis روی کامپیوتر شما اجرا می‌شوند. تا پیش از شروع راه‌اندازی، هیچ فایلی دانلود نمی‌شود. برنامه ابتدا حجم و منبع دقیق هر دانلود را نشان می‌دهد و پیش از استفاده، هش <bdi lang="en">SHA-256</bdi> هر فایل مدل را با مقدار از پیش تعیین‌شده مقایسه می‌کند. مدل‌های گفتار و تفکیک گوینده‌ها از نسخه‌های دست‌نخورده‌ی میزبانی‌شده در <code>huggingface.co/avanevis</code> دانلود می‌شوند. اگر آن نسخه در دسترس نباشد، برنامه از نسخه‌ی ناشر اصلی استفاده می‌کند.</p>
 
     <h2 id="transcription-models">مدل‌های تبدیل صدا به متن</h2>
-    <p>زبان‌هایی را که با آن‌ها ضبط می‌کنید انتخاب کنید تا AvaNevis برای هر کدام Parakeet v3،&rlm; TinyASR یا Qwen3-ASR را انتخاب کند. برای هر زبان می‌توانید در بخش <strong><bdi lang="en">Settings</bdi></strong> (تنظیمات) و گزینه‌ی <strong><bdi lang="en">Transcription</bdi></strong> (تبدیل به متن)، مدل دیگری انتخاب کنید.</p>
+    <p>زبان‌هایی را که با آن‌ها ضبط می‌کنید انتخاب کنید تا AvaNevis برای هر کدام Parakeet v3،&rlm; TinyASR یا Qwen3-ASR را انتخاب کند. برای هر زبان در بخش <strong><bdi lang="en">Settings</bdi></strong> (تنظیمات) و گزینه‌ی <strong><bdi lang="en">Transcription</bdi></strong> (تبدیل به متن)، مدل دیگری انتخاب کنید.</p>
 
     <div class="table-scroll">
       <table class="model-table">
@@ -147,7 +147,7 @@
         </tbody>
       </table>
     </div>
-    <p class="model-note">می‌توانید فهرستی از واژه‌های دلخواهتان را به Qwen3-ASR بدهید (تا ۱٬۰۰۰ کاراکتر، فقط روی کامپیوتر خودتان ذخیره می‌شود).</p>
+    <p class="model-note">فهرستی از واژه‌های دلخواهتان را به Qwen3-ASR بدهید (تا ۱٬۰۰۰ کاراکتر، فقط روی کامپیوتر شما ذخیره می‌شود).</p>
 
     <h2 id="tinyasr">TinyASR در AvaNevis</h2>
     <p>TinyASR خانواده‌ای از مدل‌های کوچک تشخیص گفتار است که بدون کارت گرافیک اجرا می‌شوند. هر مدل یک زبان یا چند زبان نزدیک به هم را پوشش می‌دهد. TinyASR یک پروژه‌ی مستقل است و ساخته‌ی AvaNevis نیست؛ با مجوز <bdi lang="en">Apache 2.0</bdi> با نام <a class="text-link" href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TelegramMessenger/TinyASR</a> منتشر می‌شود. AvaNevis مدل‌ها را از یک <a class="text-link" href="https://huggingface.co/avanevis/tinyasr" target="_blank" rel="noopener">نسخه‌ی دست‌نخورده</a> دانلود می‌کند.</p>
@@ -221,7 +221,7 @@
     </div>
     <p class="model-note">مدل‌های <bdi lang="en">Ministral 3 14B</bdi>،&rlm; <bdi lang="en">Qwen3.5 4B</bdi>،&rlm; <bdi lang="en">Gemma 4 E4B</bdi> و <bdi lang="en">Qwen 3.8 27B</bdi> دیگر برای نصب‌های جدید ارائه نمی‌شوند. نسخه‌های نصب‌شده همچنان کار می‌کنند، اما برنامه نشان می‌دهد که دیگر آن‌ها را پیشنهاد نمی‌کند.</p>
     <p class="model-note">کارت هر مدل در برنامه، نظر سازنده‌ی همان مدل را درباره‌ی زبان‌های پشتیبانی‌شده نشان می‌دهد. سازندگان <bdi lang="en">Qwen3.5 9B</bdi> و مدل‌های <bdi lang="en">Gemma 4</bdi> زبان‌های زیادی را فهرست کرده‌اند و <bdi lang="en">Inkling 2 Mini</bdi> در زبان انگلیسی بهترین عملکرد را دارد. سازندگان <bdi lang="en">Bonsai 2 9B</bdi>،&rlm; <bdi lang="en">Bonsai 2.5 27B</bdi> و <bdi lang="en">Qwen 4 35B-A3B</bdi> درباره‌ی زبان‌های غیر از انگلیسی چیزی نگفته‌اند، بنابراین نتیجه‌ها در آن زبان‌ها ممکن است متفاوت باشد. <a class="text-link" href="/fa/languages.html#summaries">زبان‌های خلاصه‌سازی</a> را ببینید.</p>
-    <p class="model-note">حافظه‌ی پیشنهادی فقط جنبه‌ی راهنمایی دارد؛&rlm; <bdi lang="en">Qwen 4 35B-A3B</bdi> هنگام راه‌اندازی به کارت گرافیک NVIDIA با دست‌کم <bdi lang="en">16 GiB</bdi> یا مک <bdi lang="en">Apple Silicon</bdi> با دست‌کم <bdi lang="en">24 GiB</bdi> حافظه نیاز دارد و فایل دوم خود را فقط هنگام نیاز از روی دیسک بارگذاری می‌کند. <a class="text-link" href="/fa/setup.html#requirements">نیازهای سخت‌افزاری و درایور</a> را ببینید.</p>
+    <p class="model-note">حافظه‌ی پیشنهادی فقط راهنماست؛&rlm; <bdi lang="en">Qwen 4 35B-A3B</bdi> هنگام راه‌اندازی به کارت گرافیک NVIDIA با دست‌کم <bdi lang="en">16 GiB</bdi> یا مک <bdi lang="en">Apple Silicon</bdi> با دست‌کم <bdi lang="en">24 GiB</bdi> حافظه نیاز دارد و فایل دوم خود را فقط هنگام نیاز از روی دیسک بارگذاری می‌کند. <a class="text-link" href="/fa/setup.html#requirements">نیازهای سخت‌افزاری و درایور</a> را ببینید.</p>
     <p class="model-note"><a class="text-link" href="#inkling-2-mini-rules">قوانین استفاده</a> از <bdi lang="en">Inkling 2 Mini</bdi> را سازنده‌ی آن تعیین کرده است.</p>
 
     <h2 id="benchmarks">نتایج آزمون مدل‌ها روی کامپیوتر</h2>
@@ -262,12 +262,12 @@
     </ul>
 
     <p><a class="btn btn-primary" href="/fa/#download">رفتن به دانلودهای <bdi lang="en">v0.5.7</bdi></a></p>
-    <p><a class="text-link" href="/fa/setup.html">مطالعه‌ی راهنمای نصب و سخت‌افزار مورد نیاز</a> · <a class="text-link" href="/fa/">بازگشت به صفحه‌ی اصلی AvaNevis</a></p>
+    <p><a class="text-link" href="/fa/setup.html">راهنمای نصب و سخت‌افزار مورد نیاز را بخوانید</a> · <a class="text-link" href="/fa/">بازگشت به صفحه‌ی اصلی AvaNevis</a></p>
 
     <details class="sha-details model-rules" id="inkling-2-mini-rules">
       <summary>قوانین استفاده از <bdi lang="en">Inkling 2 Mini</bdi></summary>
       <p><bdi lang="en">Inkling 2 Mini</bdi> ساخته‌ی <bdi lang="en">Thinking Machines Lab</bdi> است، نه AvaNevis. سازنده آن را با مجوز <bdi lang="en">Apache 2.0</bdi> منتشر می‌کند و قوانین استفاده‌ی خودش را دارد. طبق این قوانین، با دانلود یا استفاده از مدل آن‌ها را می‌پذیرید و مسئولیت نحوه‌ی استفاده‌ی خود را بر عهده دارید.</p>
-      <p>به‌طور خلاصه، از آن برای این کارها استفاده نکنید:</p>
+      <p>خلاصه اینکه از آن برای این کارها استفاده نکنید:</p>
       <ul>
         <li>نقض قانون یا آسیب زدن به دیگران، از جمله خشونت، سلاح، خودآزاری و هرگونه محتوای جنسی مربوط به کودکان،</li>
         <li>آزار و اذیت افراد، نفرت‌پراکنی یا ساخت محتوای جنسی درباره‌ی دیگران بدون رضایت آن‌ها،</li>
@@ -276,7 +276,7 @@
         <li>تصمیم‌گیری خودکار که بر حقوق افراد اثر می‌گذارد، مثلاً در کار، امور مالی، مسکن یا بهداشت و درمان، یا ارائه‌ی مشاوره‌ی پزشکی، حقوقی یا مالی بدون مجوز لازم.</li>
       </ul>
       <p>سازنده همچنین اعلام می‌کند که مدل ممکن است اطلاعات نادرست را با اطمینان بیان کند و کیفیت آن در زبان‌های غیر از انگلیسی ممکن است پایین‌تر باشد.</p>
-      <p>این خلاصه‌ی کوتاهی از سیاستی است که آخرین بار در ۱۵ ژوئیه ۲۰۲۶ به‌روزرسانی شده است. این خلاصه برخی از قوانین را در بر نمی‌گیرد و مشاوره‌ی حقوقی نیست. سازنده ممکن است سیاست را تغییر دهد و فقط سیاست فعلی سازنده معتبر است. متن کامل سیاست را در <a class="text-link" href="https://thinkingmachines.ai/model-acceptable-use-policy/" target="_blank" rel="noopener">سایت سازنده</a> یا <a class="text-link" href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener">کارت مدل</a> بخوانید.</p>
+      <p>این خلاصه‌ی کوتاهی از سیاستی است که آخرین بار در ۱۵ ژوئیه ۲۰۲۶ به‌روزرسانی شده است. این خلاصه شامل همه‌ی قوانین نیست و مشاوره‌ی حقوقی نیست. سازنده ممکن است سیاست را تغییر دهد و فقط سیاست فعلی سازنده معتبر است. متن کامل سیاست را در <a class="text-link" href="https://thinkingmachines.ai/model-acceptable-use-policy/" target="_blank" rel="noopener">سایت سازنده</a> یا <a class="text-link" href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener">کارت مدل</a> بخوانید.</p>
     </details>
   </article>
 </main>
