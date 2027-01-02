@@ -14,18 +14,18 @@
   var TEXT = {
     en: {
       downloads: {
-        windows: { button: 'Choose a Windows download', note: 'v0.5.6 · 197 MiB installer · Windows 10 and 11, x64' },
-        macos: { button: 'Choose a macOS download', note: 'v0.5.6 · 285 MiB disk image · macOS 15+, Apple Silicon' },
-        linux: { button: 'Choose a Linux download', note: 'v0.5.6 · 259 MiB AppImage · Linux x86_64 (Core Beta)' }
+        windows: { button: 'Choose a Windows download', note: 'v0.5.7 · 197 MiB installer · Windows 10 and 11, x64' },
+        macos: { button: 'Choose a macOS download', note: 'v0.5.7 · 285 MiB disk image · macOS 15+, Apple Silicon' },
+        linux: { button: 'Choose a Linux download', note: 'v0.5.7 · 259 MiB AppImage · Linux x86_64 (Core Beta)' }
       },
       copied: ['Copied', 'SHA-256 copied to clipboard.'],
       notCopied: ['Copy failed', 'Copy failed. Select the hash next to the button.']
     },
     fa: {
       downloads: {
-        windows: { button: 'دانلود برای ویندوز', note: 'v0.5.6 ·\u200f فایل نصب \u2066197 MiB\u2069 ·\u200f ویندوز ۱۰ و ۱۱ (x64)' },
-        macos: { button: 'دانلود برای مک', note: 'v0.5.6 ·\u200f فایل نصب \u2066285 MiB\u2069 ·\u200f macOS 15 به بعد،\u200f Apple Silicon' },
-        linux: { button: 'دانلود برای لینوکس', note: 'v0.5.6 ·\u200f فایل AppImage \u2066259 MiB\u2069 ·\u200f لینوکس x86_64 (Core Beta)' }
+        windows: { button: 'دانلود برای ویندوز', note: 'v0.5.7 ·\u200f فایل نصب \u2066197 MiB\u2069 ·\u200f ویندوز ۱۰ و ۱۱ (x64)' },
+        macos: { button: 'دانلود برای مک', note: 'v0.5.7 ·\u200f فایل نصب \u2066285 MiB\u2069 ·\u200f macOS 15 به بعد،\u200f Apple Silicon' },
+        linux: { button: 'دانلود برای لینوکس', note: 'v0.5.7 ·\u200f فایل AppImage \u2066259 MiB\u2069 ·\u200f لینوکس x86_64 (Core Beta)' }
       },
       copied: ['کپی شد', 'کد SHA-256 کپی شد.'],
       notCopied: ['کپی نشد', 'کپی نشد. کد کنار دکمه را خودتان انتخاب کنید.']
